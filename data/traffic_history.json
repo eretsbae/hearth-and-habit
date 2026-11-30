@@ -208,5 +208,15 @@
     },
     "live_posts": 59,
     "new_this_week": 1
+  },
+  {
+    "date": "2026-11-30",
+    "pageviews": {
+      "pv_7d": 913,
+      "pv_30d": 5518,
+      "pv_all": 13898
+    },
+    "live_posts": 62,
+    "new_this_week": 3
   }
 ]

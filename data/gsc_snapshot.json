@@ -1,386 +1,124 @@
 {
  "site": "sc-domain:hearth-habit.com",
- "start": "2026-10-24",
- "end": "2026-11-20",
+ "start": "2026-10-31",
+ "end": "2026-11-27",
  "total": [
   {
-   "clicks": 4,
-   "impressions": 599,
-   "ctr": 0.00667779632721202,
-   "position": 13.559265442404007
+   "clicks": 5,
+   "impressions": 782,
+   "ctr": 0.00639386189258312,
+   "position": 6.723785166240409
   }
  ],
- "query": [
-  {
-   "keys": [
-    "running toilet"
-   ],
-   "clicks": 0,
-   "impressions": 12,
-   "ctr": 0,
-   "position": 94.33333333333333
-  },
-  {
-   "keys": [
-    "what temperature do pipes freeze"
-   ],
-   "clicks": 0,
-   "impressions": 6,
-   "ctr": 0,
-   "position": 72.5
-  },
-  {
-   "keys": [
-    "running toilet fix"
-   ],
-   "clicks": 0,
-   "impressions": 3,
-   "ctr": 0,
-   "position": 98.33333333333333
-  },
-  {
-   "keys": [
-    "pipes freeze at what temp"
-   ],
-   "clicks": 0,
-   "impressions": 2,
-   "ctr": 0,
-   "position": 89.5
-  },
-  {
-   "keys": [
-    "portable ac vs dish rack"
-   ],
-   "clicks": 0,
-   "impressions": 2,
-   "ctr": 0,
-   "position": 13.5
-  },
-  {
-   "keys": [
-    "at what temp does pipes freeze"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 92
-  },
-  {
-   "keys": [
-    "at what temperature do pipes freeze"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 86
-  },
-  {
-   "keys": [
-    "at what temperature do pipes unfreeze"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 66
-  },
-  {
-   "keys": [
-    "at what temperature does the pipes freeze"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 95
-  },
-  {
-   "keys": [
-    "at what temperature would pipes freeze"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 93
-  },
-  {
-   "keys": [
-    "can you mow leaves"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 45
-  },
-  {
-   "keys": [
-    "how to fix a running toilet without a flapper"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 98
-  },
-  {
-   "keys": [
-    "is it ok to leave leaves on the lawn over winter"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 46
-  },
-  {
-   "keys": [
-    "is mowing leaves good for your lawn"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 68
-  },
-  {
-   "keys": [
-    "musty dampness"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 97
-  },
-  {
-   "keys": [
-    "musty smell in house"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 95
-  },
-  {
-   "keys": [
-    "pipe freeze temperature"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 96
-  },
-  {
-   "keys": [
-    "running toilet repair"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 78
-  },
-  {
-   "keys": [
-    "should i rake leaves before mowing"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 75
-  },
-  {
-   "keys": [
-    "what is pipe freezing temperature"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 33
-  },
-  {
-   "keys": [
-    "what temp do pipes freeze"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 92
-  },
-  {
-   "keys": [
-    "what temp would pipes freeze"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 86
-  },
-  {
-   "keys": [
-    "what temperature do water pipes freeze at"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 91
-  },
-  {
-   "keys": [
-    "what temperature will freeze pipes"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 90
-  },
-  {
-   "keys": [
-    "when do pipes freeze"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 97
-  },
-  {
-   "keys": [
-    "when does water freeze in pipes"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 81
-  }
- ],
+ "query": [],
  "page": [
   {
    "keys": [
     "https://www.hearth-habit.com/2026/10/should-you-shut-off-outdoor-faucet-from.html"
    ],
    "clicks": 1,
-   "impressions": 229,
-   "ctr": 0.004366812227074236,
-   "position": 6.851528384279476
+   "impressions": 425,
+   "ctr": 0.002352941176470588,
+   "position": 6.48
   },
   {
    "keys": [
     "https://www.hearth-habit.com/2026/07/why-bread-goes-moldy-faster-in-summer.html"
    ],
    "clicks": 0,
-   "impressions": 51,
+   "impressions": 52,
    "ctr": 0,
-   "position": 7.686274509803922
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/09/is-it-cheaper-to-preheat-oven-or-skip.html"
-   ],
-   "clicks": 1,
-   "impressions": 50,
-   "ctr": 0.02,
-   "position": 6.82
+   "position": 7.019230769230769
   },
   {
    "keys": [
     "https://www.hearth-habit.com/2026/11/fridge-and-freezer-storage-chart-how.html"
    ],
    "clicks": 0,
-   "impressions": 38,
+   "impressions": 44,
    "ctr": 0,
-   "position": 6
+   "position": 6.090909090909091
   },
   {
    "keys": [
     "https://www.hearth-habit.com/2026/10/how-long-can-party-food-sit-on-buffet.html"
    ],
    "clicks": 0,
-   "impressions": 33,
+   "impressions": 43,
    "ctr": 0,
-   "position": 8.151515151515152
+   "position": 8.209302325581396
   },
   {
    "keys": [
-    "https://www.hearth-habit.com/2026/10/at-what-temperature-do-pipes-freeze.html"
+    "https://www.hearth-habit.com/2026/09/is-it-cheaper-to-preheat-oven-or-skip.html"
    ],
-   "clicks": 0,
-   "impressions": 25,
-   "ctr": 0,
-   "position": 76.48
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/07/how-to-fix-running-toilet-in-15-minutes.html"
-   ],
-   "clicks": 0,
-   "impressions": 19,
-   "ctr": 0,
-   "position": 88.6842105263158
+   "clicks": 1,
+   "impressions": 41,
+   "ctr": 0.024390243902439025,
+   "position": 5.414634146341464
   },
   {
    "keys": [
     "https://www.hearth-habit.com/2026/08/why-did-my-electric-bill-double-with-no.html"
    ],
    "clicks": 0,
-   "impressions": 17,
+   "impressions": 27,
    "ctr": 0,
-   "position": 7.294117647058823
+   "position": 6.851851851851852
   },
   {
    "keys": [
-    "https://www.hearth-habit.com/2026/08/furnace-filter-turns-gray-in-two-weeks.html"
-   ],
-   "clicks": 1,
-   "impressions": 13,
-   "ctr": 0.07692307692307693,
-   "position": 4.3076923076923075
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/09/air-dry-or-heated-dry-which-one.html"
+    "https://www.hearth-habit.com/2026/09/why-does-my-water-bill-spike-in-winter.html"
    ],
    "clicks": 0,
-   "impressions": 13,
+   "impressions": 15,
    "ctr": 0,
-   "position": 9.923076923076923
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/09/should-you-rake-leaves-or-leave-them-on.html"
-   ],
-   "clicks": 0,
-   "impressions": 10,
-   "ctr": 0,
-   "position": 42.1
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/p/about-hearth-habit.html"
-   ],
-   "clicks": 1,
-   "impressions": 9,
-   "ctr": 0.1111111111111111,
-   "position": 3.6666666666666665
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/09/how-do-i-know-if-repair-is-actually.html"
-   ],
-   "clicks": 0,
-   "impressions": 9,
-   "ctr": 0,
-   "position": 7.333333333333333
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/07/phantom-power-how-much-your-idle.html"
-   ],
-   "clicks": 0,
-   "impressions": 8,
-   "ctr": 0,
-   "position": 6.625
+   "position": 4.666666666666666
   },
   {
    "keys": [
     "https://www.hearth-habit.com/2026/08/why-does-my-fridge-smell-but-i-cant.html"
    ],
    "clicks": 0,
-   "impressions": 8,
+   "impressions": 14,
    "ctr": 0,
-   "position": 4.875
+   "position": 5.357142857142857
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/2026/08/furnace-filter-turns-gray-in-two-weeks.html"
+   ],
+   "clicks": 1,
+   "impressions": 11,
+   "ctr": 0.09090909090909091,
+   "position": 4.454545454545455
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/2026/09/air-dry-or-heated-dry-which-one.html"
+   ],
+   "clicks": 0,
+   "impressions": 10,
+   "ctr": 0,
+   "position": 8.5
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/p/about-hearth-habit.html"
+   ],
+   "clicks": 1,
+   "impressions": 8,
+   "ctr": 0.125,
+   "position": 2.625
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/2026/07/phantom-power-how-much-your-idle.html"
+   ],
+   "clicks": 0,
+   "impressions": 7,
+   "ctr": 0,
+   "position": 6.285714285714286
   },
   {
    "keys": [
@@ -393,21 +131,57 @@
   },
   {
    "keys": [
-    "https://www.hearth-habit.com/"
+    "https://www.hearth-habit.com/2026/09/how-do-i-know-if-repair-is-actually.html"
    ],
    "clicks": 0,
-   "impressions": 5,
+   "impressions": 7,
    "ctr": 0,
-   "position": 5.8
+   "position": 7.142857142857143
   },
   {
    "keys": [
     "https://www.hearth-habit.com/2026/08/is-it-safe-to-refreeze-meat-that-thawed.html"
    ],
    "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 5.833333333333333
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/2026/08/which-appliance-in-your-house-is.html"
+   ],
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 8.5
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/2026/09/should-you-rake-leaves-or-leave-them-on.html"
+   ],
+   "clicks": 0,
    "impressions": 5,
    "ctr": 0,
-   "position": 5
+   "position": 14.2
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/2026/10/at-what-temperature-do-pipes-freeze.html"
+   ],
+   "clicks": 0,
+   "impressions": 5,
+   "ctr": 0,
+   "position": 6.4
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/"
+   ],
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 5.25
   },
   {
    "keys": [
@@ -420,12 +194,12 @@
   },
   {
    "keys": [
-    "https://www.hearth-habit.com/2026/08/which-appliance-in-your-house-is.html"
+    "https://www.hearth-habit.com/2026/08/what-to-do-with-clothes-you-wore-once.html"
    ],
    "clicks": 0,
    "impressions": 4,
    "ctr": 0,
-   "position": 8.5
+   "position": 9.5
   },
   {
    "keys": [
@@ -438,15 +212,6 @@
   },
   {
    "keys": [
-    "https://www.hearth-habit.com/2026/09/why-does-my-water-bill-spike-in-winter.html"
-   ],
-   "clicks": 0,
-   "impressions": 4,
-   "ctr": 0,
-   "position": 5.5
-  },
-  {
-   "keys": [
     "https://www.hearth-habit.com/2026/09/why-onions-and-garlic-keep-sprouting.html"
    ],
    "clicks": 0,
@@ -456,57 +221,21 @@
   },
   {
    "keys": [
-    "https://www.hearth-habit.com/p/contact.html"
+    "https://www.hearth-habit.com/2026/10/does-setting-water-heater-to-120f.html"
    ],
    "clicks": 0,
    "impressions": 4,
    "ctr": 0,
-   "position": 4.75
+   "position": 6.25
   },
   {
    "keys": [
-    "https://www.hearth-habit.com/2026/08/what-to-do-with-clothes-you-wore-once.html"
+    "https://www.hearth-habit.com/2026/07/the-right-thermostat-settings-for-every.html"
    ],
    "clicks": 0,
    "impressions": 3,
    "ctr": 0,
-   "position": 9
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/08/why-do-my-greens-wilt-two-days-after-i.html"
-   ],
-   "clicks": 0,
-   "impressions": 3,
-   "ctr": 0,
-   "position": 9
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/09/musty-smell-in-house-how-to-find-source.html"
-   ],
-   "clicks": 0,
-   "impressions": 3,
-   "ctr": 0,
-   "position": 89.66666666666667
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/10/does-setting-water-heater-to-120f.html"
-   ],
-   "clicks": 0,
-   "impressions": 3,
-   "ctr": 0,
-   "position": 5.333333333333333
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/10/why-does-my-circuit-breaker-trip-only.html"
-   ],
-   "clicks": 0,
-   "impressions": 3,
-   "ctr": 0,
-   "position": 10
+   "position": 8
   },
   {
    "keys": [
@@ -519,12 +248,12 @@
   },
   {
    "keys": [
-    "https://www.hearth-habit.com/2026/07/the-right-thermostat-settings-for-every.html"
+    "https://www.hearth-habit.com/2026/11/why-does-my-shower-grout-turn-pink-or.html"
    ],
-   "clicks": 0,
+   "clicks": 1,
    "impressions": 2,
-   "ctr": 0,
-   "position": 7.5
+   "ctr": 0.5,
+   "position": 1
   },
   {
    "keys": [
@@ -546,16 +275,25 @@
   },
   {
    "keys": [
-    "https://www.hearth-habit.com/2026/09/clutter-keeps-coming-back-match-problem.html"
+    "https://www.hearth-habit.com/2026/08/why-do-my-greens-wilt-two-days-after-i.html"
    ],
    "clicks": 0,
    "impressions": 2,
    "ctr": 0,
-   "position": 7
+   "position": 4
   },
   {
    "keys": [
-    "https://www.hearth-habit.com/2026/10/"
+    "https://www.hearth-habit.com/2026/09/musty-smell-in-house-how-to-find-source.html"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 39
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/2026/10/gas-bill-higher-this-winter-without.html"
    ],
    "clicks": 0,
    "impressions": 2,
@@ -564,21 +302,21 @@
   },
   {
    "keys": [
-    "https://www.hearth-habit.com/p/privacy-policy.html"
+    "https://www.hearth-habit.com/p/contact.html"
    ],
    "clicks": 0,
    "impressions": 2,
    "ctr": 0,
-   "position": 7.5
+   "position": 7
   },
   {
    "keys": [
-    "https://www.hearth-habit.com/p/terms-of-use.html"
+    "https://www.hearth-habit.com/2026/07/caulking-101-where-to-caulk-what-to-buy.html"
    ],
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 1,
    "ctr": 0,
-   "position": 6
+   "position": 4
   },
   {
    "keys": [
@@ -597,6 +335,15 @@
    "impressions": 1,
    "ctr": 0,
    "position": 11
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/2026/07/how-late-can-you-seed-grass-in-fall-and.html"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 1
   },
   {
    "keys": [
@@ -627,15 +374,6 @@
   },
   {
    "keys": [
-    "https://www.hearth-habit.com/2026/08/what-to-do-with-clothes-you-wore-once.html?m=1"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 1
-  },
-  {
-   "keys": [
     "https://www.hearth-habit.com/2026/09/is-it-worth-buying-separate-cleaners.html"
    ],
    "clicks": 0,
@@ -654,12 +392,21 @@
   },
   {
    "keys": [
-    "https://www.hearth-habit.com/2026/10/gas-bill-higher-this-winter-without.html"
+    "https://www.hearth-habit.com/2026/09/why-leftover-rice-makes-people-sick.html"
    ],
    "clicks": 0,
    "impressions": 1,
    "ctr": 0,
    "position": 1
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/2026/10/"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 5
   },
   {
    "keys": [
@@ -672,6 +419,15 @@
   },
   {
    "keys": [
+    "https://www.hearth-habit.com/2026/10/why-does-my-circuit-breaker-trip-only.html"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "keys": [
     "https://www.hearth-habit.com/2026/11/fall-to-spring-yard-calendar-month-by.html"
    ],
    "clicks": 0,
@@ -681,274 +437,40 @@
   },
   {
    "keys": [
+    "https://www.hearth-habit.com/2026/11/house-cleaning-schedule-by-room-what-to.html"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "keys": [
     "https://www.hearth-habit.com/2026/11/winter-home-prep-checklist-what-to-do.html"
    ],
    "clicks": 0,
    "impressions": 1,
    "ctr": 0,
    "position": 77
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/p/privacy-policy.html"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 8
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/p/terms-of-use.html"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 6
   }
  ],
- "page_query": [
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/07/how-to-fix-running-toilet-in-15-minutes.html",
-    "running toilet"
-   ],
-   "clicks": 0,
-   "impressions": 12,
-   "ctr": 0,
-   "position": 94.33333333333333
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/10/at-what-temperature-do-pipes-freeze.html",
-    "what temperature do pipes freeze"
-   ],
-   "clicks": 0,
-   "impressions": 6,
-   "ctr": 0,
-   "position": 72.5
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/07/how-to-fix-running-toilet-in-15-minutes.html",
-    "running toilet fix"
-   ],
-   "clicks": 0,
-   "impressions": 3,
-   "ctr": 0,
-   "position": 98.33333333333333
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/09/air-dry-or-heated-dry-which-one.html",
-    "portable ac vs dish rack"
-   ],
-   "clicks": 0,
-   "impressions": 2,
-   "ctr": 0,
-   "position": 13.5
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/10/at-what-temperature-do-pipes-freeze.html",
-    "pipes freeze at what temp"
-   ],
-   "clicks": 0,
-   "impressions": 2,
-   "ctr": 0,
-   "position": 89.5
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/07/how-to-fix-running-toilet-in-15-minutes.html",
-    "how to fix a running toilet without a flapper"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 98
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/07/how-to-fix-running-toilet-in-15-minutes.html",
-    "running toilet repair"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 78
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/09/musty-smell-in-house-how-to-find-source.html",
-    "musty dampness"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 97
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/09/musty-smell-in-house-how-to-find-source.html",
-    "musty smell in house"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 95
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/09/should-you-rake-leaves-or-leave-them-on.html",
-    "can you mow leaves"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 45
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/09/should-you-rake-leaves-or-leave-them-on.html",
-    "is it ok to leave leaves on the lawn over winter"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 46
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/09/should-you-rake-leaves-or-leave-them-on.html",
-    "is mowing leaves good for your lawn"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 68
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/09/should-you-rake-leaves-or-leave-them-on.html",
-    "should i rake leaves before mowing"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 75
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/10/at-what-temperature-do-pipes-freeze.html",
-    "at what temp does pipes freeze"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 92
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/10/at-what-temperature-do-pipes-freeze.html",
-    "at what temperature do pipes freeze"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 86
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/10/at-what-temperature-do-pipes-freeze.html",
-    "at what temperature do pipes unfreeze"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 66
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/10/at-what-temperature-do-pipes-freeze.html",
-    "at what temperature does the pipes freeze"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 95
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/10/at-what-temperature-do-pipes-freeze.html",
-    "at what temperature would pipes freeze"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 93
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/10/at-what-temperature-do-pipes-freeze.html",
-    "pipe freeze temperature"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 96
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/10/at-what-temperature-do-pipes-freeze.html",
-    "what is pipe freezing temperature"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 33
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/10/at-what-temperature-do-pipes-freeze.html",
-    "what temp do pipes freeze"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 92
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/10/at-what-temperature-do-pipes-freeze.html",
-    "what temp would pipes freeze"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 86
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/10/at-what-temperature-do-pipes-freeze.html",
-    "what temperature do water pipes freeze at"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 91
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/10/at-what-temperature-do-pipes-freeze.html",
-    "what temperature will freeze pipes"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 90
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/10/at-what-temperature-do-pipes-freeze.html",
-    "when do pipes freeze"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 97
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/10/at-what-temperature-do-pipes-freeze.html",
-    "when does water freeze in pipes"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 81
-  }
- ]
+ "page_query": []
 }

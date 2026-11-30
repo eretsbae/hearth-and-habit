@@ -1,5 +1,5 @@
 {
- "date": "2026-11-23",
+ "date": "2026-11-30",
  "posts": [
   {
    "slug": "furnace-filter-basics",
@@ -37,8 +37,8 @@
    "last_crawl": "2026-10-13T21:20:50Z",
    "google_canonical": "https://www.hearth-habit.com/2026/07/caulking-101-where-to-caulk-what-to-buy.html",
    "clicks": 0,
-   "impressions": 0,
-   "best_position": null
+   "impressions": 1,
+   "best_position": 4
   },
   {
    "slug": "15-minute-weekly-home-reset",
@@ -102,8 +102,8 @@
    "last_crawl": "2026-10-13T09:28:47Z",
    "google_canonical": "https://www.hearth-habit.com/2026/07/the-right-thermostat-settings-for-every.html",
    "clicks": 0,
-   "impressions": 2,
-   "best_position": 7.5
+   "impressions": 3,
+   "best_position": 8
   },
   {
    "slug": "low-effort-lawn-care-bare-minimum",
@@ -180,8 +180,8 @@
    "last_crawl": "2026-11-01T01:52:37Z",
    "google_canonical": "https://www.hearth-habit.com/2026/10/at-what-temperature-do-pipes-freeze.html",
    "clicks": 0,
-   "impressions": 80,
-   "best_position": 74.6
+   "impressions": 84,
+   "best_position": 71.3
   },
   {
    "slug": "why-does-dishwasher-smell-after-running-empty",
@@ -206,7 +206,7 @@
    "last_crawl": "2026-10-24T03:10:52Z",
    "google_canonical": "https://www.hearth-habit.com/2026/08/what-to-do-with-clothes-you-wore-once.html",
    "clicks": 0,
-   "impressions": 15,
+   "impressions": 16,
    "best_position": 6.3
   },
   {
@@ -219,8 +219,8 @@
    "last_crawl": "2026-10-13T06:55:13Z",
    "google_canonical": "https://www.hearth-habit.com/2026/08/why-does-my-house-get-messy-again-two.html",
    "clicks": 0,
-   "impressions": 8,
-   "best_position": 7
+   "impressions": 9,
+   "best_position": 6.3
   },
   {
    "slug": "separate-cleaners-for-every-surface-worth-it",
@@ -255,11 +255,11 @@
    "url": "https://www.hearth-habit.com/2026/08/why-did-my-electric-bill-double-with-no.html",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
-   "last_crawl": "2026-10-13T21:42:30Z",
+   "last_crawl": "2026-11-24T23:45:48Z",
    "google_canonical": "https://www.hearth-habit.com/2026/08/why-did-my-electric-bill-double-with-no.html",
    "clicks": 0,
-   "impressions": 21,
-   "best_position": 7.2
+   "impressions": 33,
+   "best_position": 7.1
   },
   {
    "slug": "cost-to-run-space-heater-8-hours",
@@ -284,8 +284,8 @@
    "last_crawl": "2026-10-13T06:41:36Z",
    "google_canonical": "https://www.hearth-habit.com/2026/08/which-appliance-in-your-house-is.html",
    "clicks": 0,
-   "impressions": 9,
-   "best_position": 46.8
+   "impressions": 11,
+   "best_position": 39.8
   },
   {
    "slug": "why-bread-molds-faster-in-summer",
@@ -297,8 +297,8 @@
    "last_crawl": "2026-10-11T09:50:47Z",
    "google_canonical": "https://www.hearth-habit.com/2026/07/why-bread-goes-moldy-faster-in-summer.html",
    "clicks": 0,
-   "impressions": 60,
-   "best_position": 7.8
+   "impressions": 73,
+   "best_position": 7.5
   },
   {
    "slug": "why-greens-wilt-fast-how-to-store-them",
@@ -310,7 +310,7 @@
    "last_crawl": "2026-10-13T20:12:09Z",
    "google_canonical": "https://www.hearth-habit.com/2026/08/why-do-my-greens-wilt-two-days-after-i.html",
    "clicks": 0,
-   "impressions": 5,
+   "impressions": 6,
    "best_position": 8
   },
   {
@@ -323,8 +323,8 @@
    "last_crawl": "2026-11-02T23:04:07Z",
    "google_canonical": "https://www.hearth-habit.com/2026/08/is-it-safe-to-refreeze-meat-that-thawed.html",
    "clicks": 0,
-   "impressions": 5,
-   "best_position": 5
+   "impressions": 6,
+   "best_position": 5.8
   },
   {
    "slug": "cast-iron-in-dishwasher-once",
@@ -349,8 +349,8 @@
    "last_crawl": "2026-11-20T11:34:56Z",
    "google_canonical": "https://www.hearth-habit.com/2026/08/why-does-my-fridge-smell-but-i-cant.html",
    "clicks": 0,
-   "impressions": 12,
-   "best_position": 6
+   "impressions": 19,
+   "best_position": 6.3
   },
   {
    "slug": "how-long-do-leftovers-really-last",
@@ -375,8 +375,8 @@
    "last_crawl": "2026-10-13T08:04:07Z",
    "google_canonical": "https://www.hearth-habit.com/2026/07/how-late-can-you-seed-grass-in-fall-and.html",
    "clicks": 0,
-   "impressions": 0,
-   "best_position": null
+   "impressions": 1,
+   "best_position": 1
   },
   {
    "slug": "brown-patch-lawn-still-watering",
@@ -414,8 +414,8 @@
    "last_crawl": "2026-11-02T23:22:51Z",
    "google_canonical": "https://www.hearth-habit.com/2026/09/air-dry-or-heated-dry-which-one.html",
    "clicks": 0,
-   "impressions": 19,
-   "best_position": 18.9
+   "impressions": 20,
+   "best_position": 18
   },
   {
    "slug": "stop-losing-time-before-leaving-house",
@@ -479,8 +479,8 @@
    "last_crawl": "2026-09-30T02:48:37Z",
    "google_canonical": "https://www.hearth-habit.com/2026/09/is-it-cheaper-to-preheat-oven-or-skip.html",
    "clicks": 1,
-   "impressions": 65,
-   "best_position": 7.1
+   "impressions": 75,
+   "best_position": 6.6
   },
   {
    "slug": "winter-water-bill-spike-no-extra-usage",
@@ -492,8 +492,8 @@
    "last_crawl": "2026-11-20T23:54:52Z",
    "google_canonical": "https://www.hearth-habit.com/2026/09/why-does-my-water-bill-spike-in-winter.html",
    "clicks": 0,
-   "impressions": 7,
-   "best_position": 16
+   "impressions": 19,
+   "best_position": 8.8
   },
   {
    "slug": "leftover-rice-food-poisoning-risk",
@@ -505,8 +505,8 @@
    "last_crawl": "2026-09-23T12:57:34Z",
    "google_canonical": "https://www.hearth-habit.com/2026/09/why-leftover-rice-makes-people-sick.html",
    "clicks": 0,
-   "impressions": 3,
-   "best_position": 34.7
+   "impressions": 4,
+   "best_position": 26.2
   },
   {
    "slug": "furnace-smells-like-burning-dust-first-time-on",
@@ -528,11 +528,11 @@
    "url": "https://www.hearth-habit.com/2026/09/should-you-rake-leaves-or-leave-them-on.html",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
-   "last_crawl": "2026-10-14T10:25:58Z",
+   "last_crawl": "2026-11-23T12:19:42Z",
    "google_canonical": "https://www.hearth-habit.com/2026/09/should-you-rake-leaves-or-leave-them-on.html",
    "clicks": 0,
-   "impressions": 24,
-   "best_position": 47.6
+   "impressions": 26,
+   "best_position": 44.8
   },
   {
    "slug": "how-long-frozen-turkey-takes-to-thaw-in-fridge",
@@ -570,8 +570,8 @@
    "last_crawl": "2026-10-13T21:22:25Z",
    "google_canonical": "https://www.hearth-habit.com/2026/09/musty-smell-in-house-how-to-find-source.html",
    "clicks": 0,
-   "impressions": 18,
-   "best_position": 82.4
+   "impressions": 19,
+   "best_position": 78.1
   },
   {
    "slug": "why-is-my-electric-bill-so-high-checklist",
@@ -593,7 +593,7 @@
    "url": "https://www.hearth-habit.com/2026/09/leftovers-thawing-and-fridge-storage.html",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
-   "last_crawl": "2026-10-09T18:35:37Z",
+   "last_crawl": "2026-11-25T23:25:42Z",
    "google_canonical": "https://www.hearth-habit.com/2026/09/leftovers-thawing-and-fridge-storage.html",
    "clicks": 0,
    "impressions": 4,
@@ -622,8 +622,8 @@
    "last_crawl": "2026-11-16T12:19:25Z",
    "google_canonical": "https://www.hearth-habit.com/2026/10/should-you-shut-off-outdoor-faucet-from.html",
    "clicks": 3,
-   "impressions": 241,
-   "best_position": 7.4
+   "impressions": 450,
+   "best_position": 6.8
   },
   {
    "slug": "last-mow-height-before-winter",
@@ -639,6 +639,19 @@
    "best_position": null
   },
   {
+   "slug": "moss-taking-over-shady-lawn",
+   "title": "Why Does Moss Keep Taking Over the Shady Part of My Lawn?",
+   "pillar": "yard-outdoor",
+   "url": "https://www.hearth-habit.com/2026/11/why-does-moss-keep-taking-over-shady.html",
+   "verdict": "PASS",
+   "coverage": "Submitted and indexed",
+   "last_crawl": "2026-11-24T05:12:03Z",
+   "google_canonical": "https://www.hearth-habit.com/2026/11/why-does-moss-keep-taking-over-shady.html",
+   "clicks": 0,
+   "impressions": 0,
+   "best_position": null
+  },
+  {
    "slug": "water-heater-120-vs-140-does-it-save-money",
    "title": "Does Setting the Water Heater to 120°F Instead of 140°F Actually Save Money?",
    "pillar": "energy-savings",
@@ -648,8 +661,8 @@
    "last_crawl": "2026-10-26T21:46:18Z",
    "google_canonical": "https://www.hearth-habit.com/2026/10/does-setting-water-heater-to-120f.html",
    "clicks": 0,
-   "impressions": 3,
-   "best_position": 5.3
+   "impressions": 5,
+   "best_position": 5.2
   },
   {
    "slug": "frost-free-freezer-frost-buildup",
@@ -674,8 +687,8 @@
    "last_crawl": "2026-10-19T21:01:29Z",
    "google_canonical": "https://www.hearth-habit.com/2026/10/how-long-can-party-food-sit-on-buffet.html",
    "clicks": 0,
-   "impressions": 35,
-   "best_position": 9.3
+   "impressions": 46,
+   "best_position": 9.1
   },
   {
    "slug": "why-brown-sugar-turns-hard",
@@ -699,9 +712,9 @@
    "coverage": "Submitted and indexed",
    "last_crawl": "2026-11-20T22:20:06Z",
    "google_canonical": "https://www.hearth-habit.com/2026/11/why-does-my-shower-grout-turn-pink-or.html",
-   "clicks": 0,
-   "impressions": 0,
-   "best_position": null
+   "clicks": 1,
+   "impressions": 2,
+   "best_position": 1
   },
   {
    "slug": "diy-home-energy-audit-room-by-room",
@@ -739,8 +752,8 @@
    "last_crawl": "2026-11-04T02:11:17Z",
    "google_canonical": "https://www.hearth-habit.com/2026/11/fridge-and-freezer-storage-chart-how.html",
    "clicks": 0,
-   "impressions": 38,
-   "best_position": 6
+   "impressions": 44,
+   "best_position": 6.1
   },
   {
    "slug": "house-cleaning-schedule-by-room-frequency",
@@ -752,8 +765,8 @@
    "last_crawl": "2026-11-04T02:36:48Z",
    "google_canonical": "https://www.hearth-habit.com/2026/11/house-cleaning-schedule-by-room-what-to.html",
    "clicks": 0,
-   "impressions": 0,
-   "best_position": null
+   "impressions": 1,
+   "best_position": 9
   },
   {
    "slug": "winter-home-prep-checklist-before-first-freeze",
@@ -767,6 +780,32 @@
    "clicks": 0,
    "impressions": 1,
    "best_position": 77
+  },
+  {
+   "slug": "why-do-windows-fog-up-inside-winter-mornings",
+   "title": "Why Do My Windows Fog Up on the Inside Every Winter Morning?",
+   "pillar": "home-maintenance",
+   "url": "https://www.hearth-habit.com/2026/11/why-do-my-windows-fog-up-on-inside.html",
+   "verdict": "NEUTRAL",
+   "coverage": "URL is unknown to Google",
+   "last_crawl": null,
+   "google_canonical": null,
+   "clicks": 0,
+   "impressions": 0,
+   "best_position": null
+  },
+  {
+   "slug": "rock-salt-near-lawn-and-garden-beds",
+   "title": "Is It Safe to Use Rock Salt Near the Lawn and Garden Beds?",
+   "pillar": "yard-outdoor",
+   "url": "https://www.hearth-habit.com/2026/11/is-it-safe-to-use-rock-salt-near-lawn.html",
+   "verdict": "NEUTRAL",
+   "coverage": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "google_canonical": null,
+   "clicks": 0,
+   "impressions": 0,
+   "best_position": null
   }
  ]
 }

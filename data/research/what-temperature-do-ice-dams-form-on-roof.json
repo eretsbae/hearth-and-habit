@@ -1,0 +1,134 @@
+{
+  "reader_situation": "A homeowner in a snowy part of the US or Canada sees snow on the roof, icicles starting at the eaves, and a cold week in the forecast, and wants to know whether the temperature is in the range where ice dams build, and what to do before water shows up on a ceiling.",
+  "direct_answer": "There is no single trigger temperature. Ice dams build when the outdoor air is below 32°F but the roof under the snow is above 32°F, so snow melts higher up and refreezes at the colder eaves. The 1967 Canadian Building Digest on roof ice says that for insulated buildings this melting will probably occur when it is above about 15°F outside; leaky or poorly insulated roofs, and sun on a snow-covered roof, can melt snow at much lower temperatures. The most damaging pattern is days above freezing and nights below. The fix is in the attic (air sealing, insulation, ventilation), not the gutters.",
+  "consensus": [
+    "Ice dams form when heat escaping into the attic melts roof snow that refreezes at the colder eaves",
+    "Big icicles and an ice ridge at the roof edge are warning signs",
+    "Use a roof rake from the ground to pull snow off the lower roof",
+    "Long-term fixes are air sealing, attic insulation and ventilation",
+    "Calcium chloride in a nylon stocking can melt a drainage channel; don't use rock salt"
+  ],
+  "gaps": [
+    "Most top results give no temperature at all, or a single cutoff copied from Wikipedia. The actual condition is two temperatures at once: outdoor air below freezing and the roof-snow interface above freezing (Chubb, BSD-135). The outdoor reading alone doesn't decide it.",
+    "The Canadian Building Digest (CBD-89) says the outdoor temperature at which roof snow melts depends on snow depth, wind, roof construction and indoor temperature, and that for insulated buildings it will probably occur above 15°F, while some buildings melt snow at very low temperatures. That gives a realistic band (roughly 15–32°F for an insulated house) rather than one number. It is a 1967 digest, so present it as such.",
+    "Sun can drive melting in deep cold: CBD-89 reports that in Ottawa, sunlight through a 6-inch snow cover on a clear day caused melting at the roof surface at an outdoor temperature as low as 10°F, with an attic at only 25°F. A south slope can also warm the attic and melt snow on the north slope.",
+    "More snow makes it worse, not better: snow insulates the roof, so for the same ceiling insulation a deeper snowpack raises the roof-snow interface temperature until melting begins (BSD-135). Very cold climates are less likely to have problems (BSD-135).",
+    "Ice dams at the eaves form only when the snow blanket extends to the eaves (CBD-89). If the lower roof is bare, meltwater runs off or forms only a thin layer of ice. That is why raking the bottom few feet works.",
+    "The melt-by-day, freeze-by-night cycle is what pushes water under shingles: NWS Grand Rapids says that after several days of these cycles it is common for water and ice to work up under the shingles into the attic.",
+    "Ventilation can't fix air leaks: BSD-135 says gross air leakage can't be ventilated away, adding vents can make the problem worse by giving leaking air an easier path out, and ventilation helps once most leaks are sealed.",
+    "Heat cables don't remove an ice dam; they only make drainage channels (IBHS). Their running cost is rarely stated. CBD-89 gives a 5–7 W per lineal foot rating and an on-whenever-it-snows operating rule except above 45°F, which allows a worked cost example at the registry electricity rate."
+  ],
+  "evidence": [
+    {
+      "claim": "Ice dams need part of the roof above freezing and a lower part below freezing",
+      "detail": "\"Ice dams form when one part of your roof is above freezing and a lower area—often the eave that overhangs your house—is below freezing.\" The main heat source is usually heat escaping from living space into the attic. Insufficient attic insulation, poor ventilation, leaky ductwork and recessed lighting can all warm the roof.",
+      "source_url": "https://www.chubb.com/us-en/individuals-families/resources/how-to-eliminate-ice-dams-on-roof.html",
+      "source_title": "How to prevent and eliminate ice dams on your roof (Chubb)"
+    },
+    {
+      "claim": "Warning signs of an ice dam",
+      "detail": "Large icicles at the roofline or gutters, especially if not seen elsewhere on the home or neighboring homes; visible ridges of ice at the roof edge; exposed patches on an otherwise snow-covered roof; water stains or bubbling paint on ceilings; damp spots on exterior walls; gutters sagging or pulling away.",
+      "source_url": "https://www.chubb.com/us-en/individuals-families/resources/how-to-eliminate-ice-dams-on-roof.html",
+      "source_title": "How to prevent and eliminate ice dams on your roof (Chubb)"
+    },
+    {
+      "claim": "Don't climb on the roof to break ice; steam is the preferred removal method",
+      "detail": "\"Under no circumstances should you climb on your roof to use an axe, shovel, or other tools to remove ice dams.\" Steam is the preferred removal method; hire an experienced, insured professional. Chemical ice melters can create channels but can damage roofing materials and harm landscaping. Prevention: seal gaps around vents, pipes, light fixtures and attic access doors; vent kitchen and bath fans outside, not into the attic; add attic floor insulation rated for the climate; ventilate with gable-end or unobstructed ridge and soffit vents; install ice and water shield. Working from ground level, a long-handled roof rake can keep freshly fallen snow off the bottom of the roof; \"Be sure to stand clear of falling snow and icicles.\"",
+      "source_url": "https://www.chubb.com/us-en/individuals-families/resources/how-to-eliminate-ice-dams-on-roof.html",
+      "source_title": "How to prevent and eliminate ice dams on your roof (Chubb)"
+    },
+    {
+      "claim": "Melting temperature depends on snow depth, wind, roof construction and indoor temperature; insulated buildings probably melt above 15°F",
+      "detail": "\"The outside temperature at which snow melting will take place on a roof surface depends on the depth of snow, the wind conditions, the roof construction, and the inside temperature conditions. On some buildings melting may take place at very low outside temperatures, but for insulated buildings it will probably occur at temperatures above 15°F.\" Ice damming needs snow on a sloping roof, outside air below freezing, heat loss or radiation to melt snow, and an open end of snow where ice can form. (Published May 1967.)",
+      "source_url": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd089_e.html",
+      "source_title": "CBD-89. Ice on Roofs (Canadian Building Digest, M.C. Baker, 1967)"
+    },
+    {
+      "claim": "Sun can melt roof snow at 10°F outside",
+      "detail": "\"At Ottawa enough sunlight can be transmitted through a 6-inch snow cover on a clear winter day to cause melting at the roof surface, even when the outside temperature is as low as 10°F, with an attic temperature of only 25°F.\" A south slope heated by sun can warm the attic and melt snow on the north slope, most noticeably with limited attic ventilation and steeper roofs.",
+      "source_url": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd089_e.html",
+      "source_title": "CBD-89. Ice on Roofs (Canadian Building Digest, M.C. Baker, 1967)"
+    },
+    {
+      "claim": "Ice dams at the eaves form only when the snow blanket extends to the eaves; above freezing the ice melts at the roof contact",
+      "detail": "\"ice dams at the eaves form only when there is a full or partial blanket of snow on the roof that extends to the eaves.\" When snow does not reach the eaves, water flows onto the bare roof to evaporate or form only a thin layer of ice. \"When the outside temperature rises above freezing, the ice rapidly melts at its contact with the roof and eaves.\" Valleys concentrate meltwater; gutters and snow guards may increase ice formation.",
+      "source_url": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd089_e.html",
+      "source_title": "CBD-89. Ice on Roofs (Canadian Building Digest, M.C. Baker, 1967)"
+    },
+    {
+      "claim": "Heating cable wattage and operating rule",
+      "detail": "\"Heating cables may be single-wire or two-wire types of varying lengths, usually power rated at from 5 to 7 watts per lineal foot.\" Laid zig-zag along the eaves with points about 2 feet apart, upper points at least 6 inches past the interior wall line. \"The usual recommendation for operation is that the power should be turned on whenever it snows, except when temperatures are above 45°F.\"",
+      "source_url": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd089_e.html",
+      "source_title": "CBD-89. Ice on Roofs (Canadian Building Digest, M.C. Baker, 1967)"
+    },
+    {
+      "claim": "Ice dams need snowfall and at least a month of below-freezing temperatures; very cold climates have fewer problems",
+      "detail": "\"Ice dams are a common roof performance problem in buildings that experience snowfall and at least a month of below freezing temperatures.\" \"The more snowfall, the more likely the problem. If the climate is very cold, there are less likely to be problems.\" Cause: the upper part of the roof is warmer than the lower. Causes listed: insufficient insulation or thermal bridging; air leaking into the space below the roof; a heat source in the roof such as a poorly insulated duct; differences in snow thickness, especially with sun.",
+      "source_url": "https://buildingscience.com/documents/digests/bsd-135-ice-dams",
+      "source_title": "BSD-135: Ice Dams (Building Science Corporation, John Straube, 2006)"
+    },
+    {
+      "claim": "Deeper snow raises the roof-snow interface temperature",
+      "detail": "\"For the same amount of insulation on the inside, an increase in snow depth will increase the temperature at the interface between the snow and the roof. Once enough snow has been accumulated, melting will begin.\" Once meltwater reaches the eaves, heat loss from the underside of the eaves and fascia ensures it refreezes. Exposed shingles or metal can be heated to 70°F above ambient air and melt adjacent snow.",
+      "source_url": "https://buildingscience.com/documents/digests/bsd-135-ice-dams",
+      "source_title": "BSD-135: Ice Dams (Building Science Corporation, John Straube, 2006)"
+    },
+    {
+      "claim": "Air leaks bypass insulation; ventilation cannot fix gross air leakage",
+      "detail": "Warm air leaking through the ceiling plane or from pressurized ducts bypasses insulation and directly warms the attic or roof underside. \"it is very difficult and bad practise to ventilate away gross air leakage. Once the majority of the air leaks have been sealed, ventilation may be beneficial.\" \"Adding ventilation openings is likely to increase the problem by allowing the leaking air more easy access to the outdoors.\" Caulk small gaps; use expanding foam for openings more than about 1 inch.",
+      "source_url": "https://buildingscience.com/documents/digests/bsd-135-ice-dams",
+      "source_title": "BSD-135: Ice Dams (Building Science Corporation, John Straube, 2006)"
+    },
+    {
+      "claim": "Minimum insulation to avoid ice dams",
+      "detail": "\"it is recommended that a minimum of R-30 should be provided below ventilated attic roof membranes, R-35 below ventilated cathedral ceilings, and R-40 below unventilated cathedral ceilings. These insulation levels should be increased for very cold climates (DOE Zone 6 or higher).\"",
+      "source_url": "https://buildingscience.com/documents/digests/bsd-135-ice-dams",
+      "source_title": "BSD-135: Ice Dams (Building Science Corporation, John Straube, 2006)"
+    },
+    {
+      "claim": "Melt-by-day, freeze-by-night cycles push water under shingles",
+      "detail": "\"They occur when heavy snow buildup melts during the day and then refreezes when temperatures drop overnight.\" \"After several days of melting-freezing cycles, it's common for the melted water and ice to work up under the shingles until water enters the attic and eventually does damage to the ceilings, wall and contents.\" Roof rakes let you stand on the ground and pull snow off the roof. Attic insulation should be at least R-30 (R-38 preferable in northern climates), with airflow from the soffits along the underside of the roof and out the roof vents.",
+      "source_url": "https://www.weather.gov/grr/roofIceDams",
+      "source_title": "Preventing Roof Ice Dams (National Weather Service, Grand Rapids)"
+    },
+    {
+      "claim": "Roof rake from the ground, heat cables only make channels",
+      "detail": "Ice dams form in cold weather with a layer of snow on the roof; house heat rises into the attic and warms the roof; the lower edge is coldest because it extends past the warm interior. \"From the ground, use a snow rake, ideally with wheels, to remove snow from the roof.\" Avoid areas where power lines enter the home, or hire a licensed, insured professional. Heating cables should be professionally installed and UL Listed, FM Approved or CSA Certified. \"These cables won't remove an ice dam, but they will create effective channels that allow water to drain off safely.\" Prevention: attic ventilation, more attic insulation, sealed ceiling openings. \"The wheels keep the blade of the rake above the roof cover to minimize scraping.\"",
+      "source_url": "https://ibhs.org/ibhs-news-releases/ice-dams-prevent-them-and-your-roof-will-thank-you/",
+      "source_title": "IBHS Offers Guidelines to Help You Stop Ice Dams (IBHS, January 2018)"
+    },
+    {
+      "claim": "Calcium chloride stocking method and icicle check",
+      "detail": "Using a roof rake, remove snow 3–4 feet from the edge of the roof. Use calcium chloride ice melt, not rock salt or sodium chloride, which can damage the roof. Fill a nylon stocking and place it vertically across the ice dam to melt a channel. Cover shrubs and plants near gutters and downspouts with lightweight tarps. If icicles are confined to the gutters with no water trapped behind them, an ice dam has likely not formed. Check for water stains or moisture in the attic or along ceilings of exterior walls. Ladders in snowy and icy conditions may be dangerous; if you cannot safely reach the roof, hire a contractor.",
+      "source_url": "https://www.travelers.com/resources/weather/winter-storms/how-to-prevent-and-remove-ice-dams",
+      "source_title": "How to Identify and Help Remove an Ice Dam (Travelers Risk Control)"
+    }
+  ],
+  "real_questions": [
+    "Ice dams form at what temperature? I keep reading 22°F but my icicles started on a 28°F day. (search-result paraphrase; forum threads did not surface in search)",
+    "Will ice dams stop if it stays really cold all week?",
+    "Should I knock the icicles down or chip the ice off the gutter?",
+    "Is it worth running heat cables all winter, and what do they cost to run?",
+    "I added insulation last year and still got ice dams. Why?"
+  ],
+  "original_asset": {
+    "type": "decision_table",
+    "spec": "A 'this week's weather × what's happening on your roof' checklist table. Rows: days above 32°F and nights below (NWS melt-freeze cycle); highs 15–32°F all day (CBD-89: insulated buildings probably melt roof snow above 15°F); clear and sunny below 15°F (CBD-89 Ottawa: melting at 10°F under 6 inches of snow with a 25°F attic); overcast and below 15°F (CBD-89: leaky or poorly insulated roofs can still melt at very low temperatures; BSD-135: very cold climates have fewer problems); above 32°F (CBD-89: ice melts quickly at the roof contact). Each row: what's likely happening and what to do (rake 3–4 ft from the ground per Travelers; check attic and exterior-wall ceilings). Plus a worked heat-cable running cost: 100 ft of cable × 5–7 W/ft (CBD-89) = 500–700 W; × 24 h = 12–16.8 kWh/day; × registry 17–18¢/kWh = about $2.04–$3.02/day, about $61–$91 for 30 days of snowy weather; with the reminder that cables only make channels (IBHS)."
+  },
+  "cautions": [
+    "Never climb on the roof to chip or chop ice (Chubb); ladders in snow and ice are dangerous (Travelers); stay clear of where power lines enter the house (IBHS)",
+    "No rock salt or sodium chloride on the roof (Travelers); chemical melters can harm roofing and plants (Chubb). Cover plants below",
+    "Heat cables: professionally installed and UL Listed, FM Approved or CSA Certified (IBHS); they don't remove a dam",
+    "CBD-89 is a 1967 digest; date it when citing the 15°F and 10°F figures, and the 5–7 W/ft cable rating (modern cables vary; check the label)",
+    "Don't present gutter cleaning as an ice-dam fix (registry: fix is attic air sealing, insulation, ventilation)",
+    "The widely quoted '22°F outdoor / 30°F under-roof' CRREL threshold appeared only in search snippets and Wikipedia; the CRREL PDFs could not be read, so it is left out"
+  ],
+  "sources": {
+    "https://www.chubb.com/us-en/individuals-families/resources/how-to-eliminate-ice-dams-on-roof.html": "How to prevent and eliminate ice dams on your roof (Chubb)",
+    "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd089_e.html": "CBD-89. Ice on Roofs (Canadian Building Digest, M.C. Baker, 1967)",
+    "https://buildingscience.com/documents/digests/bsd-135-ice-dams": "BSD-135: Ice Dams (Building Science Corporation, John Straube, 2006)",
+    "https://www.weather.gov/grr/roofIceDams": "Preventing Roof Ice Dams (National Weather Service, Grand Rapids)",
+    "https://ibhs.org/ibhs-news-releases/ice-dams-prevent-them-and-your-roof-will-thank-you/": "IBHS Offers Guidelines to Help You Stop Ice Dams (IBHS, January 2018)",
+    "https://www.travelers.com/resources/weather/winter-storms/how-to-prevent-and-remove-ice-dams": "How to Identify and Help Remove an Ice Dam (Travelers Risk Control)"
+  }
+}

@@ -16,6 +16,12 @@ sessions may be editing. Change only these files:
 
 `generator/claude_post.py` does the git work.
 
+This run is unattended and no later session continues it. Never checkpoint, write a handoff, or
+stop because the context is large: an uncommitted draft is deleted when the next run resets the
+worktree. Finish every step through finalize here. (On 2026-11-30 a session stopped at 166K
+context with a handoff and nothing was published, issue #55.) To save context, give the
+verifier subagent file paths, not pasted text, and don't re-read files you already read.
+
 ## The bar
 AdSense rejected the site six times for "low value content". A post earns its place only if it
 gives a reader specifics they won't get from the first search result, and if every specific traces

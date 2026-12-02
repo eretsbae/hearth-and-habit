@@ -1,0 +1,125 @@
+{
+  "reader_situation": "Readers are cold at night in winter and are deciding whether to buy or keep using a heated mattress pad (or electric blanket) instead of keeping the whole house warmer overnight. Most are on a gas, electric, propane or oil heating bill and want to know which choice actually costs less, and whether a heated pad is safe to sleep on.",
+  "direct_answer": "The pad is far cheaper per night: at Virginia Tech Extension's typical 100-watt rating it costs about 14 cents for 8 hours at the US average rate, while a 3°C (about 5°F) overnight setback can cut heating costs by up to about 6%. But the pad only saves money if you actually turn the thermostat down; added on top of the same setting it is a small extra cost. Heat-pump homes should keep the setback to three or four degrees, and avoid setbacks that bring on electric backup heat.",
+  "consensus": [
+    "A heated mattress pad or electric blanket uses little electricity compared with central heating.",
+    "Heating a bed is cheaper than heating a whole house or room.",
+    "Lowering the thermostat at night saves money.",
+    "Use the formula watts × hours ÷ 1000 × rate to estimate cost.",
+    "Don't fold electric bedding or use it with other heated products."
+  ],
+  "gaps": [
+    "The comparison most articles make is wrong-footed: the pad saves nothing by itself. Savings come only from the thermostat setback it lets you tolerate; a pad run while the thermostat stays put is pure added cost.",
+    "Per-degree numbers exist: SaskPower says each 1°C lowered overnight for 8 hours saves up to 2% of heating costs, and Quebec's government says a 3°C night setback saves up to 6%. DOE's registry figure is 7–10°F for 8 hours for up to about 10% a year.",
+    "Typical wattage is lower than many calculators assume: Virginia Tech Extension lists electric blankets at 60 W (single) and 100 W (double) nameplate; Springfield, Illinois's utility CWLP charts an electric blanket at 1 kWh per night. Nameplate is the maximum, so real use is typically lower.",
+    "Pre-warming only (about 30 minutes, then off, per a University of Rochester burn director quoted by UL) cuts the pad's energy to a sliver of all-night use and is also the safer pattern.",
+    "Break-even depends on the household's heating fuel: EIA's 2025–26 winter (Nov–Mar) household spending was about $686 for natural gas, $1,146 for electricity, $1,286 for propane and $1,749 for heating oil (April 2026 update), so the same percentage setback is worth very different dollar amounts.",
+    "Heat pumps are the exception to 'deeper setback saves more': Focus on Energy advises only three- or four-degree setbacks at night with heat pumps, and an electric co-op warns not to set back manually if it brings on the more expensive electric resistance backup heat.",
+    "Quebec's government says not to lower the setting more than three degrees Celsius because recovery time cancels part of the gains.",
+    "When away for long periods, Focus on Energy says never go below 55°F in the heating season — a pad is not a reason to let the house get cold."
+  ],
+  "evidence": [
+    {
+      "claim": "Typical nameplate wattage of electric blankets",
+      "detail": "Range of nameplate wattages for household appliances: 'Electric blanket- Single/Double = 60/100' watts. Daily kWh = Wattage × Hours Used per Day ÷ 1000.",
+      "source_url": "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/2901/2901-9014/2901-9014.html",
+      "source_title": "ENERGY SERIES: Estimating Appliance and Home Electronic Energy Use (Virginia Cooperative Extension)"
+    },
+    {
+      "claim": "Utility estimate of an electric blanket's nightly use",
+      "detail": "Bedroom: 'Electric blanket' 1 kWh / night, 11¢ / night at 11.30¢/kWh (CWLP rates as of November 2017).",
+      "source_url": "https://cwlp.com/ConservationHome/ConservationInformation/ApplianceChart.aspx",
+      "source_title": "Appliance Chart - City Water, Light, and Power (Springfield, IL)"
+    },
+    {
+      "claim": "Overnight setback savings per degree Celsius",
+      "detail": "For every degree (Celsius) you lower your thermostat overnight for an 8-hour period, you can save up to 2% on your heating costs.",
+      "source_url": "https://saskpower.com/Power-Savings-and-Programs/Home/Power-Savings-and-Tips/Heating-and-Cooling",
+      "source_title": "Heating and Cooling | SaskPower"
+    },
+    {
+      "claim": "3°C night setback savings and the limit",
+      "detail": "In winter, lowering the set temperature by 3°C during the night can save up to 6% in heating costs. Don't lower it by more than three degrees, because the time it takes the heating system to re-establish a comfortable temperature will cancel part of the gains.",
+      "source_url": "https://www.quebec.ca/en/housing-territory/heating-energy-consumption/reducing-energy-consumption-at-home/heating-ventilation-management/thermostats",
+      "source_title": "Thermostats | Gouvernement du Québec"
+    },
+    {
+      "claim": "Average US household winter heating-fuel spending by fuel",
+      "detail": "Winter Fuels Outlook 2025–26, average household expenditures November–March. Published October 15, 2025: natural gas $642, electricity $1,133, propane $1,210, heating oil $1,390. Updated April 7, 2026: natural gas $686, electricity $1,146, propane $1,286, heating oil $1,749.",
+      "source_url": "https://www.eia.gov/outlooks/steo/report/perspectives/2025/10-winterfuels/article.php",
+      "source_title": "Winter Fuels Outlook 2025–26 (U.S. Energy Information Administration)"
+    },
+    {
+      "claim": "Pre-warm the bed, then turn electric bedding off",
+      "detail": "University of Rochester burn director Derek E. Bell, MD: 'Turn the blanket on about half an hour before you're planning to retire for the night and switch it off before you climb into bed.'",
+      "source_url": "https://www.ul.com/insights/electric-blankets-are-cozy-are-they-safe",
+      "source_title": "Electric Blankets Are Cozy, But Are They Safe? | UL Solutions"
+    },
+    {
+      "claim": "Electric bedding safety rules",
+      "detail": "Never fold an electric blanket when using it; don't put bedding on top of it while in use; never use it along with a heating pad (heat can be trapped and cause burns); never use on sofa beds, pullout beds or mechanically adjustable beds; never route cords between mattress and box spring; check for worn areas, loose plugs, charred spots and discard damaged blankets; keep pets away; use blankets approved by a nationally recognized testing lab such as UL; never buy one secondhand; falling asleep on a bunched-up blanket is a common cause of burns.",
+      "source_url": "https://www.ul.com/insights/electric-blankets-are-cozy-are-they-safe",
+      "source_title": "Electric Blankets Are Cozy, But Are They Safe? | UL Solutions"
+    },
+    {
+      "claim": "Who should not use electric bedding",
+      "detail": "People with diabetes are more vulnerable to burns because they are less sensitive to heat; electric blankets are not recommended for infants, young children, or anyone paralyzed or incapable of understanding how to operate them safely; people with urinary incontinence should not use them.",
+      "source_url": "https://www.ul.com/insights/electric-blankets-are-cozy-are-they-safe",
+      "source_title": "Electric Blankets Are Cozy, But Are They Safe? | UL Solutions"
+    },
+    {
+      "claim": "Modern electric bedding runs lower heat than older models",
+      "detail": "Since the late 1980s, electric bedding in the U.S. has been designed to emit much less heat; older models put out higher wattages and contributed to household fires.",
+      "source_url": "https://www.ul.com/insights/electric-blankets-are-cozy-are-they-safe",
+      "source_title": "Electric Blankets Are Cozy, But Are They Safe? | UL Solutions"
+    },
+    {
+      "claim": "Recent federal warning on a defective electric blanket",
+      "detail": "July 16, 2026: CPSC warned consumers to stop using about 700 Melinora electric heated blankets sold on Amazon; the internal wire heating elements can overheat and melt through the polyester fabric; five reports of smoking, melting or burning, including one burn injury.",
+      "source_url": "https://www.cpsc.gov/Warnings/2026/CPSC-Warns-Consumers-to-Stop-Using-Melinora-Electric-Heated-Blankets-Immediately-Due-to-Risk-of-Serious-Injury-from-Burn-and-Fire-Hazards",
+      "source_title": "CPSC Warns Consumers to Stop Using Melinora Electric Heated Blankets Immediately | CPSC.gov"
+    },
+    {
+      "claim": "Heat pumps: small setbacks only; never below 55°F when away",
+      "detail": "Large setbacks like the preprogrammed ones are not suggested with a heat pump. Only decrease the indoor temperature by three or four degrees at night or when leaving in winter; most important for all-electric heat pump homes. When leaving for extended periods, reduce the temperature but never below 55°F in the heating season. A heat pump's output capacity is lower than a furnace's, so it runs longer.",
+      "source_url": "https://flipbook.focusonenergy.com/view/161641822/18/",
+      "source_title": "Electric Heat Pump Customer Buying & Operation Guide (Focus on Energy)"
+    },
+    {
+      "claim": "Setback that triggers resistance backup costs more",
+      "detail": "Do not set back the heat pump's thermostat manually if it causes the electric resistance heating to come on. This type of heating, which is often used as a backup to the heat pump, is more expensive.",
+      "source_url": "https://hilco.coop/energy-conservation/heat-pump-tips",
+      "source_title": "Heat Pump Tips - HILCO Electric Cooperative"
+    }
+  ],
+  "real_questions": [
+    "Is it cheaper to run an electric blanket all night than to keep the heat on?",
+    "How much does a heated mattress pad cost per month?",
+    "How low can I set the thermostat at night if I use a heated pad?",
+    "Does the furnace use more energy reheating the house in the morning?",
+    "Is it safe to sleep with a heated mattress pad on all night?",
+    "Can I use a heated pad with a heat pump setback?"
+  ],
+  "original_asset": {
+    "type": "worked_example",
+    "spec": "Winter (Nov–Mar, 151 nights) pad cost at 60 W and 100 W (Virginia Tech) all night vs 30-minute pre-warm, and CWLP's 1 kWh/night, at the registry's ~17.5¢/kWh; compared against up to 6% (3°C setback, Quebec/SaskPower) of EIA's 2025–26 household winter spending by fuel; plus the break-even setback for gas homes and the 3–4°F heat-pump limit."
+  },
+  "cautions": [
+    "Do not claim a pad is safe for infants, people with diabetes or reduced heat sensation, or people with incontinence (UL).",
+    "Never fold, cover, combine with a heating pad, or use on adjustable/sofa beds (UL).",
+    "Don't let the house go below 55°F in heating season when away (Focus on Energy); link the frozen-pipe post rather than give new pipe thresholds.",
+    "Savings percentages are 'up to' estimates for 8-hour overnight setbacks; present computed dollars as upper bounds.",
+    "Heat pump homes: setbacks of three or four degrees only; deeper ones can trigger costlier resistance backup."
+  ],
+  "sources": {
+    "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/2901/2901-9014/2901-9014.html": "ENERGY SERIES: Estimating Appliance and Home Electronic Energy Use (Virginia Cooperative Extension)",
+    "https://cwlp.com/ConservationHome/ConservationInformation/ApplianceChart.aspx": "Appliance Chart - City Water, Light, and Power (Springfield, IL)",
+    "https://saskpower.com/Power-Savings-and-Programs/Home/Power-Savings-and-Tips/Heating-and-Cooling": "Heating and Cooling | SaskPower",
+    "https://www.quebec.ca/en/housing-territory/heating-energy-consumption/reducing-energy-consumption-at-home/heating-ventilation-management/thermostats": "Thermostats | Gouvernement du Québec",
+    "https://www.eia.gov/outlooks/steo/report/perspectives/2025/10-winterfuels/article.php": "Winter Fuels Outlook 2025–26 (U.S. Energy Information Administration)",
+    "https://www.ul.com/insights/electric-blankets-are-cozy-are-they-safe": "Electric Blankets Are Cozy, But Are They Safe? | UL Solutions",
+    "https://www.cpsc.gov/Warnings/2026/CPSC-Warns-Consumers-to-Stop-Using-Melinora-Electric-Heated-Blankets-Immediately-Due-to-Risk-of-Serious-Injury-from-Burn-and-Fire-Hazards": "CPSC Warns Consumers to Stop Using Melinora Electric Heated Blankets Immediately | CPSC.gov",
+    "https://flipbook.focusonenergy.com/view/161641822/18/": "Electric Heat Pump Customer Buying & Operation Guide (Focus on Energy)",
+    "https://hilco.coop/energy-conservation/heat-pump-tips": "Heat Pump Tips - HILCO Electric Cooperative"
+  }
+}

@@ -1356,11 +1356,13 @@ topics:
   status: pending
 - title: Is It Cheaper to Run a Heated Mattress Pad or Turn Up the Thermostat at Night?
   pillar: energy-savings
-  status: pending
+  status: published
   season_months:
   - 11
   - 12
   - 1
+  published_slug: heated-mattress-pad-vs-turning-up-thermostat
+  written_by: claude-code
 - title: How Much Do Holiday Lights Actually Add to the Electric Bill?
   pillar: energy-savings
   status: pending

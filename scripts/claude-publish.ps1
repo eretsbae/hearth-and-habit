@@ -65,12 +65,17 @@ try {
     $claude = Get-Command claude -ErrorAction SilentlyContinue
     if (-not $claude) { Log '[exit] claude not on PATH'; exit 1 }
 
-    $prompt = 'Follow generator/CLAUDE_RUN.md in this directory exactly. Today is ' + (Get-Date -Format 'yyyy-MM-dd') + '. This run is unattended: never ask questions, make the reasonable choice and note it in the report.'
+    $prompt = 'Follow generator/CLAUDE_RUN.md in this directory exactly. Today is ' + (Get-Date -Format 'yyyy-MM-dd') + '. This run is unattended: never ask questions, make the reasonable choice and note it in the report. No later session will continue this one: never checkpoint, hand off, or stop for context size. Run every step through finalize in this session and end with the RESULT line.'
     $promptFile = Join-Path $logDir "$stamp.prompt.txt"
     $stdoutFile = Join-Path $logDir "$stamp.stdout.jsonl"
     $stderrFile = Join-Path $logDir "$stamp.stderr.txt"
     Set-Content -LiteralPath $promptFile -Value $prompt -Encoding ASCII
     $tools = 'Read,Edit,Write,Glob,Grep,WebFetch,WebSearch,Agent,Bash(python:*),Bash(git pull:*),Bash(git status:*),Bash(git log:*),Bash(git diff:*)'
+    # Turn off the owner's global Stop hook (~/.claude/hooks/auto_handoff.py) for this
+    # run. Above 150K context it blocks the stop and tells the session to write a
+    # handoff for "the next session". An unattended run has none: on 2026-11-30 the
+    # session wrote the handoff at 166K and exited before finalize (#55).
+    $env:AUTO_HANDOFF = '0'
     $argList = @('-p', '--model', $Model, '--allowedTools', ('"' + $tools + '"'),
                  '--permission-mode', 'acceptEdits', '--max-turns', "$MaxTurns",
                  '--output-format', 'stream-json', '--verbose')
@@ -84,11 +89,29 @@ try {
     $proc.WaitForExit()
     $rc = $proc.ExitCode
 
-    # The final RESULT line comes from the session's report (CLAUDE_RUN.md).
-    $result = Select-String -LiteralPath $stdoutFile -Pattern 'RESULT: (COMMITTED|NONE)[^"\\]*' -AllMatches -ErrorAction SilentlyContinue |
-              ForEach-Object { $_.Matches } | Select-Object -Last 1
+    # The verdict is a line of its own in the session's own text (CLAUDE_RUN.md): the
+    # whole line must be the RESULT. Do not grep the raw transcript: tool calls and
+    # file contents quote the RESULT format mid-sentence, which logged a run that
+    # never committed as COMMITTED (#55). The report is not always the last result
+    # event (a late subagent report or a Stop hook starts another turn), so scan the
+    # assistant text blocks and the result events, and keep the last match.
+    $result = $null
+    $events = Select-String -LiteralPath $stdoutFile -Pattern 'RESULT: ' -SimpleMatch -Encoding UTF8 -ErrorAction SilentlyContinue
+    foreach ($ev in $events) {
+        try {
+            $j = $ev.Line | ConvertFrom-Json
+            $texts = @()
+            if ($j.type -eq 'result') { $texts += [string]$j.result }
+            elseif ($j.type -eq 'assistant') { $texts += @($j.message.content | Where-Object { $_.type -eq 'text' } | ForEach-Object { [string]$_.text }) }
+            foreach ($line in (($texts -join "`n") -split "`r?`n")) {
+                if ($line.Trim() -match '^RESULT: (COMMITTED [a-z0-9-]+|NONE .+)$') { $result = $Matches[0] }
+            }
+        } catch { Log "[warn] could not parse a transcript line: $($_.Exception.Message)" }
+    }
     $cost = Select-String -LiteralPath $stdoutFile -Pattern '"total_cost_usd":\s*([0-9.]+)' -ErrorAction SilentlyContinue | Select-Object -Last 1
-    Log ("[exit] rc=$rc " + $(if ($result) { $result.Value } else { 'RESULT: (none found)' }) + $(if ($cost) { ' cost_usd_equiv=' + $cost.Matches[0].Groups[1].Value } else { '' }))
+    # No verdict means the session stopped early: fail the task instead of reporting 0.
+    if (-not $result -and $rc -eq 0) { $rc = 3 }
+    Log ("[exit] rc=$rc " + $(if ($result) { $result } else { 'RESULT: (none found)' }) + $(if ($cost) { ' cost_usd_equiv=' + $cost.Matches[0].Groups[1].Value } else { '' }))
 } catch {
     Log "[exception] $($_.Exception.Message)"
     $rc = 999

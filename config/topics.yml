@@ -1322,11 +1322,13 @@ topics:
   pinterest_pin_design: 2
 - title: Why Does My Garage Floor Get Wet and Sweaty on Warm Winter Days?
   pillar: home-maintenance
-  status: pending
+  status: published
   season_months:
   - 1
   - 2
   - 3
+  published_slug: garage-floor-wet-sweating-warm-winter-days
+  written_by: claude-code
 - title: Why Do My Windows Fog Up on the Inside Every Winter Morning?
   pillar: home-maintenance
   status: published

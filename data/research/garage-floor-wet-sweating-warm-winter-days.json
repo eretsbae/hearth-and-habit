@@ -1,0 +1,126 @@
+{
+  "reader_situation": "A homeowner walks into the garage on a mild, muggy winter or early-spring day after a cold spell and finds the whole concrete floor damp or beaded with water, with no leak in sight. They want to know where the water comes from, whether it means the slab is failing, and what actually stops it.",
+  "direct_answer": "It is condensation: a slab chilled by the cold spell stays colder than the dew point of the warm, humid air that follows, so water vapor condenses on it like on a cold glass. It stops when the slab warms above the dew point or the air dries out; if the floor stays wet while its surface is warmer than the dew point, the water is coming from below or from another source.",
+  "consensus": [
+    "Warm humid air meets a cold slab and condenses (the cold-glass comparison).",
+    "Run a dehumidifier or fan; heat the garage.",
+    "Tape plastic to the floor for 24 hours to tell condensation from moisture rising through the slab.",
+    "Seal or epoxy-coat the floor."
+  ],
+  "gaps": [
+    "Few articles give the reader a way to predict it: compare the slab's surface temperature (infrared thermometer) with the forecast dew point. Wagner Meters suggests a 10-degree margin to be safe.",
+    "Dew point, not relative humidity, is the number to watch; Penn State's comfort scale lets a reader translate a forecast dew point (60s = muggy) into a sweating risk.",
+    "Opening the garage door to 'air it out' on a muggy day lets in more of the air that is condensing; Wagner says to keep doors closed on warm, humid days.",
+    "Ordinary dehumidifiers frost up below 65°F (ENERGY STAR), which is exactly the condition in a cold garage; a low-temperature-rated model is needed.",
+    "Coatings don't stop condensation and make a wet floor slicker (Wagner); epoxy over a slab with too much moisture cracks and pops off (Family Handyman), and the plastic-sheet test isn't reliable for that decision.",
+    "Shaded areas stay cool longer and sweat more (GBA); coastal/Southern slabs are classic cases because winter dew points can reach 70°F or higher.",
+    "Safety: never warm or dry the garage by running a car or generator in an attached garage (CDC)."
+  ],
+  "evidence": [
+    {
+      "claim": "Definition of dew point",
+      "detail": "Penn State METEO 101: the dew point is the approximate temperature to which the water vapor in the air must be cooled (at constant pressure) in order for it to condense into liquid water drops; it is an absolute measure of the amount of water vapor in the air.",
+      "source_url": "https://courses.ems.psu.edu/meteo101/node/1947",
+      "source_title": "Making Do with Dew Points (Penn State METEO 101)"
+    },
+    {
+      "claim": "Cold surface collects dew",
+      "detail": "Penn State METEO 101 cold-glass example: the colder part of the glass has a lower evaporation rate, which allows tiny water drops to grow via net condensation ('dew'). If the dew point is below 32°F, frost forms instead of dew.",
+      "source_url": "https://courses.ems.psu.edu/meteo101/node/1947",
+      "source_title": "Making Do with Dew Points (Penn State METEO 101)"
+    },
+    {
+      "claim": "Dew point comfort scale",
+      "detail": "Penn State METEO 3: below 60°F dew point the air feels comfortable for most people; 60°F starts to feel a tad muggy; 65°F muggy or sticky; 70°F sultry and generally uncomfortable; 75°F or higher oppressive. Dew point is a more useful comfort gauge than relative humidity, which depends on temperature. Higher dew points mean higher condensation rates.",
+      "source_url": "https://courses.ems.psu.edu/meteo3/node/1984",
+      "source_title": "What to Do With Dew Points (Penn State METEO 3)"
+    },
+    {
+      "claim": "Worked dew point examples",
+      "detail": "Nebraska Extension psychrometric examples: air at 80°F and 50% relative humidity has a dew point of 59°F; air at 80°F and 70% relative humidity has a dew point of 69°F.",
+      "source_url": "https://extensionpubs.unl.edu/publication/g1849/2008/html/view",
+      "source_title": "Air Properties: Temperature and Relative Humidity (Nebraska Extension)"
+    },
+    {
+      "claim": "Sweating slab mechanism",
+      "detail": "Wagner Meters: if the surface of a floor slab is colder than the dew point of the air above it, moisture condenses on the surface ('sweating'), typically when warm, moist air flows into a building with relatively cool floors. Condensation stops when the slab surface stays warmer than the dew point; the main ways are drying the air and warming the slab.",
+      "source_url": "https://www.wagnermeters.com/concrete-moisture-test/concrete-info/concrete-chemistry/the-dangers-of-concrete-that-sweats/",
+      "source_title": "The Dangers of Concrete That Sweats! (Wagner Meters)"
+    },
+    {
+      "claim": "Fixes and their tradeoffs",
+      "detail": "Wagner Meters: dry the air with a dehumidifier or air conditioning; keep humid air out by closing doors and windows on warm, humid days; warm the surface with radiant heat or warm air aimed at the floor, although this can use a lot of energy; fans help dry a wet floor and bring floor and air temperatures closer together.",
+      "source_url": "https://www.wagnermeters.com/concrete-moisture-test/concrete-info/concrete-chemistry/the-dangers-of-concrete-that-sweats/",
+      "source_title": "The Dangers of Concrete That Sweats! (Wagner Meters)"
+    },
+    {
+      "claim": "10-degree margin and infrared thermometer",
+      "detail": "Wagner Meters (staff reply in comments): measure the concrete surface with an infrared thermometer; to be safe, the surface temperature should be at least 10 degrees higher than the calculated dew point to avoid condensation.",
+      "source_url": "https://www.wagnermeters.com/concrete-moisture-test/concrete-info/concrete-chemistry/the-dangers-of-concrete-that-sweats/",
+      "source_title": "The Dangers of Concrete That Sweats! (Wagner Meters)"
+    },
+    {
+      "claim": "Damp while warmer than dew point = moisture from below; slip and mold",
+      "detail": "Wagner Meters: if the floor stays damp even when its surface is warmer than the dew point, the moisture may be coming from inside or below the slab. Vapor retarders under the slab are critical to preventing sweating slab syndrome. Moisture on sealed concrete creates an even more dangerously slick surface; a sweaty slab left unchecked is an environment for mold.",
+      "source_url": "https://www.wagnermeters.com/concrete-moisture-test/concrete-info/concrete-chemistry/the-dangers-of-concrete-that-sweats/",
+      "source_title": "The Dangers of Concrete That Sweats! (Wagner Meters)"
+    },
+    {
+      "claim": "Cold front then warm humid air; shade; patience",
+      "detail": "Green Building Advisor (Allison Bailes): a cold front chills the ground, sidewalks and concrete slabs, then is replaced by warm, humid air with temperatures in the 60s or 70s°F, maybe 80°F; the dew point of that air can be 70°F or higher; condensation shows up more often on shaded surfaces because they stay cool longer. GBA editor Martin Holladay (comment): a polyethylene layer under the slab wouldn't help this; there is no fix other than patience until the slab warms up and dries out.",
+      "source_url": "https://greenbuildingadvisor.com/article/sweaty-southern-slabs",
+      "source_title": "Sweaty Southern Slabs (Green Building Advisor)"
+    },
+    {
+      "claim": "Dehumidifiers below 65°F",
+      "detail": "ENERGY STAR: if the space typically falls below 65°F, consider a product specified for use at lower temperatures; frost can form on the coils below 65°F, causing the compressor to cycle without removing moisture; switch off and let it defrost. Some units have an anti-frost sensor. Some units accept a hose to a floor drain; keep drain hoses away from electrical cords. Certified models use 20% less energy. The optimum RH level for a building is generally 30–50%; anything above this range may promote mold growth.",
+      "source_url": "https://www.energystar.gov/products/dehumidifiers",
+      "source_title": "Dehumidifiers (ENERGY STAR)"
+    },
+    {
+      "claim": "Dehumidifier sizing",
+      "detail": "ENERGY STAR capacity guide (pints per day, spaces under 2,000 sq ft / over 2,000 sq ft): slightly to moderately damp 20–30 / 30+; very damp 25–40 / 40+; wet 30–50 / 50+. Better to oversize than undersize.",
+      "source_url": "https://www.energystar.gov/products/dehumidifiers",
+      "source_title": "Dehumidifiers (ENERGY STAR)"
+    },
+    {
+      "claim": "Coating a damp slab; plastic test unreliable",
+      "detail": "Family Handyman: the widely used plastic sheeting test (taping plastic film to the concrete and checking for droplets after 24 hours) isn't reliable; calcium chloride test kits are better; maximum water vapor penetration is 3 lbs per 1,000 sq ft, above which don't apply epoxy or any paint-type coating. Too much moisture causes epoxy paint to crack and pop off.",
+      "source_url": "https://www.familyhandyman.com/garage/epoxy-garage-flooring-tips/",
+      "source_title": "Do This Before Using Epoxy Floor Paint in Your Garage (Family Handyman)"
+    },
+    {
+      "claim": "Never run a car or generator in an attached garage",
+      "detail": "CDC: never run your car or truck inside a garage attached to a house, even with the garage door open. Never use a generator inside your home or garage, even if doors and windows are open; use it outdoors more than 20 feet from windows, doors and vents. Don't use portable flameless chemical heaters indoors.",
+      "source_url": "https://www.cdc.gov/co/faqs.htm",
+      "source_title": "Carbon Monoxide (CO) Poisoning Basics (CDC)"
+    }
+  ],
+  "real_questions": [
+    "Is my slab cracked or is groundwater coming up?",
+    "Should I open the garage door to dry it out?",
+    "Will an epoxy coating or sealer stop the sweating?",
+    "Will a dehumidifier work in a cold garage?",
+    "Why only near the door / in the shaded half?"
+  ],
+  "original_asset": {
+    "type": "decision_table_and_worked_example",
+    "spec": "A 'slab temperature minus forecast dew point' check: reader measures slab surface with an infrared thermometer and reads the forecast dew point; table rows by margin (at or below 0°F = sweating; 1–9°F = borderline, inside Wagner's 10-degree safety margin; 10°F or more = should stay dry; wet despite positive margin = water from below or elsewhere). Worked example with Nebraska Extension's 80°F/50% → 59°F dew point and a hypothetical 45°F slab reading: 45 − 59 = −14°F; slab needs 69°F or dew point 35°F to reach the 10° margin. Plus a dew-point forecast row mapped to Penn State's comfort scale."
+  },
+  "cautions": [
+    "CDC: never run a car or generator inside an attached garage to warm or dry it, even with the door open.",
+    "Wet sealed or epoxy-coated concrete is especially slick (Wagner).",
+    "Keep dehumidifier drain hoses away from electrical cords (ENERGY STAR).",
+    "The 10-degree margin is a manufacturer staff rule of thumb, not a code requirement."
+  ],
+  "sources": {
+    "https://courses.ems.psu.edu/meteo101/node/1947": "Making Do with Dew Points (Penn State METEO 101)",
+    "https://courses.ems.psu.edu/meteo3/node/1984": "What to Do With Dew Points (Penn State METEO 3)",
+    "https://extensionpubs.unl.edu/publication/g1849/2008/html/view": "Air Properties: Temperature and Relative Humidity (Nebraska Extension)",
+    "https://www.wagnermeters.com/concrete-moisture-test/concrete-info/concrete-chemistry/the-dangers-of-concrete-that-sweats/": "The Dangers of Concrete That Sweats! (Wagner Meters)",
+    "https://greenbuildingadvisor.com/article/sweaty-southern-slabs": "Sweaty Southern Slabs (Green Building Advisor)",
+    "https://www.energystar.gov/products/dehumidifiers": "Dehumidifiers (ENERGY STAR)",
+    "https://www.familyhandyman.com/garage/epoxy-garage-flooring-tips/": "Do This Before Using Epoxy Floor Paint in Your Garage (Family Handyman)",
+    "https://www.cdc.gov/co/faqs.htm": "Carbon Monoxide (CO) Poisoning Basics (CDC)"
+  }
+}

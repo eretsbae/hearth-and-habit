@@ -2,7 +2,7 @@
 
 이 파일은 자동 생성됩니다 (`generator/make_pin.py --manifest`). 수동 편집해도 다음 실행 때 덮어써집니다.
 
-핀 64개 준비됨 · 게시 완료 62개(수동 38 · API 24) · 대기 2개
+핀 65개 준비됨 · 게시 완료 64개(수동 38 · API 26) · 대기 1개
 
 ## 게시 방식
 
@@ -152,14 +152,14 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
   - 링크: https://www.hearth-habit.com/2026/11/diy-home-energy-audit-room-by-room.html
   - 설명: A room-by-room DIY home energy audit: what to check in each room, what typical loads cost a year at 18 cents per kWh, and which fixes pay back within months.
 
-- [ ] **Is It Cheaper to Run a Heated Mattress Pad or Turn Up the Thermostat at Night?**
+- [x] **Is It Cheaper to Run a Heated Mattress Pad or Turn Up the Thermostat at Night?**
   - 이미지: `content/pins/heated-mattress-pad-vs-turning-up-thermostat.png`
   - 링크: https://www.hearth-habit.com/2026/12/is-it-cheaper-to-run-heated-mattress.html
   - 설명: A 100-watt heated pad costs about 14 cents a night, but it only saves money if you turn the heat down. Winter math by heating fuel, plus the heat-pump catch.
 
 ## 보드: Home Maintenance & Repairs
 
-(14개)
+(15개)
 
 - [x] **How Often Should You Change Your Furnace Filter? (And Which MERV Rating to Buy)**
   - 이미지: `content/pins/furnace-filter-basics.png`
@@ -226,10 +226,15 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
   - 링크: https://www.hearth-habit.com/2026/11/why-do-my-windows-fog-up-on-inside.html
   - 설명: Morning window fog means the glass is colder than your room air's dew point. See how much humidity your windows can carry at tonight's low, and which fix works.
 
-- [ ] **How Cold Does It Have to Be for Ice Dams to Form on Your Roof?**
+- [x] **How Cold Does It Have to Be for Ice Dams to Form on Your Roof?**
   - 이미지: `content/pins/what-temperature-do-ice-dams-form-on-roof.png`
   - 링크: https://www.hearth-habit.com/2026/12/how-cold-does-it-have-to-be-for-ice.html
   - 설명: There's no single ice dam temperature. They build when air is below 32°F but the roof under the snow is warmer. A weather-by-weather checklist for your roof.
+
+- [ ] **Why Does My Garage Floor Get Wet and Sweaty on Warm Winter Days?**
+  - 이미지: `content/pins/garage-floor-wet-sweating-warm-winter-days.png`
+  - 링크: https://www.hearth-habit.com/2026/12/why-does-my-garage-floor-get-wet-and.html
+  - 설명: A sweaty garage floor on a mild winter day is usually condensation on a slab colder than the dew point. Check it with one subtraction and see what stops it.
 
 ## 보드: Kitchen & Food Habits
 

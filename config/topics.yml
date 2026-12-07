@@ -1379,10 +1379,12 @@ topics:
   pinterest_pin_design: 2
 - title: How Much Do Holiday Lights Actually Add to the Electric Bill?
   pillar: energy-savings
-  status: pending
+  status: published
   season_months:
   - 11
   - 12
+  published_slug: how-much-do-holiday-lights-add-to-electric-bill
+  written_by: claude-code
 - title: How Long Can Cooked Food Stay in a Cooler When the Power Goes Out?
   pillar: kitchen-habits
   status: pending

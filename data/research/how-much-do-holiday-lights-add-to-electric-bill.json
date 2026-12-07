@@ -1,0 +1,99 @@
+{
+  "reader_situation": "A homeowner putting up (or already running) holiday lights and decorations wants to know what the display will add to December's electric bill, and whether switching to LEDs or adding a timer is worth it.",
+  "direct_answer": "For most homes a few dollars a season: 300 incandescent mini-lights at 144 W run 5 hours a night for 30 nights use 21.6 kWh, about $3.67 at 17 cents per kWh, and an LED string set uses a small fraction of that. The bill moves only when the display includes incandescent C7/C9 bulbs (6 W each), inflatables running all night, long nightly hours, or a high local rate.",
+  "consensus": [
+    "LED holiday lights use far less electricity than incandescent lights",
+    "Cost = watts x hours / 1000 x price per kWh",
+    "Use a timer and turn lights off when not needed",
+    "Small displays cost little; big displays cost more"
+  ],
+  "gaps": [
+    "Bulb type matters far more than LED vs. incandescent in general: a standard incandescent C7 bulb draws 6.0 W versus 0.48 W for an incandescent mini-light and 0.08 W for an LED C7 (WAPA), so one 125-bulb C7 roofline (750 W) outweighs several trees of mini-lights.",
+    "Once the lights are LED, an inflatable (about 120-150 W, fan running continuously) becomes the biggest load in the display.",
+    "Hours assumptions swing published estimates: Connecticut's consumer counsel priced lights at 12 hours a day for 45 days; WAPA used 5 hours for 30 days; Avista used 5 hours for 30 days.",
+    "Many manufacturers do not publish their products' energy requirements (WAPA), so the box may not tell you; a plug-in watt meter measures actual use.",
+    "ENERGY STAR-certified strings are capped at 0.2 W per bulb, which gives a ceiling for estimating certified LED strings with no label.",
+    "Holiday light sets are labeled for 90 days per year of use (WAPA), relevant to leaving lights up year-round.",
+    "The same rate range (11 to over 40 cents per kWh) changes the answer by roughly 4x; show the math at several rates."
+  ],
+  "evidence": [
+    {
+      "claim": "Per-bulb wattage by type",
+      "detail": "0.08 watts per LED C7 multicolor bulb (compared with 0.48 watts for an incandescent mini-light and 6.0 watts for a standard incandescent C7 bulb).",
+      "source_url": "https://monroe.cce.cornell.edu/resources/holiday-lights-fact-sheet",
+      "source_title": "Holiday Lights Fact Sheet (Western Area Power Administration, 2013, via Cornell Cooperative Extension Monroe County)"
+    },
+    {
+      "claim": "Wattages and costs of comparable tree-lighting options",
+      "detail": "8-foot tree lit five hours per day for 30 days. LED mini-ice 280 bulbs = 13 watts ($0.22); LED C7 multicolor 300 bulbs = 24 watts ($0.40); incandescent premium 300 mini-lights = 108 watts ($1.79); incandescent standard 300 mini-lights = 144 watts ($2.39); incandescent C7 125 bulbs = 750 watts (6 watts per bulb) ($12.43). Energy cost at 11.05 cents per kWh. Fewer standard incandescent bulbs because they are much brighter than LED bulbs.",
+      "source_url": "https://monroe.cce.cornell.edu/resources/holiday-lights-fact-sheet",
+      "source_title": "Holiday Lights Fact Sheet (Western Area Power Administration, 2013, via Cornell Cooperative Extension Monroe County)"
+    },
+    {
+      "claim": "Manufacturers often don't publish energy use; tree comparison",
+      "detail": "Many manufacturers do not publish the energy requirements of their products. Two comparable 7.5-foot trees: 500 incandescent lamps used 210 watts; 900 LED lamps used less than 11 watts. LEDs produce less light, so about twice as many lamps gives similar brightness.",
+      "source_url": "https://monroe.cce.cornell.edu/resources/holiday-lights-fact-sheet",
+      "source_title": "Holiday Lights Fact Sheet (Western Area Power Administration, 2013, via Cornell Cooperative Extension Monroe County)"
+    },
+    {
+      "claim": "Light sets are labeled for 90 days a year; timers cut costs",
+      "detail": "Prolonged exposure to sunlight can damage wiring, which is why holiday light sets are labeled for 90 day per year use. Timers that reliably turn off lights during daylight hours and other times can further reduce energy costs. Inspect wires for defects before putting lights up.",
+      "source_url": "https://monroe.cce.cornell.edu/resources/holiday-lights-fact-sheet",
+      "source_title": "Holiday Lights Fact Sheet (Western Area Power Administration, 2013, via Cornell Cooperative Extension Monroe County)"
+    },
+    {
+      "claim": "ENERGY STAR decorative light strings: 0.2 W per bulb cap and ~92% savings",
+      "detail": "Products must meet stringent efficiency (no more than 0.2W per bulb) and quality (3-year warranty...) requirements. A decorative light string that has earned the ENERGY STAR uses about 92 percent less energy than an incandescent light string. Certified LED strings can last up to 10 times longer than traditional incandescent strands.",
+      "source_url": "https://www.energystar.gov/products/decorative_light_strings",
+      "source_title": "Decorative Light Strings | ENERGY STAR"
+    },
+    {
+      "claim": "100-count mini-light string wattage",
+      "detail": "A 100-count string of incandescent mini lights is 40 watts, while the same count of 5mm electric LED string lights is about 4.8 watts total. Method: total watts x 0.001, x 5 hours a day, x 30 days, x cents per kWh on your bill. Turn lights off before you go to bed.",
+      "source_url": "https://www.myavista.com/connect/articles/2021/12/how-holiday-decorations-can-affect-your-energy-bill",
+      "source_title": "How holiday decorations can affect your energy bill | Avista Connections"
+    },
+    {
+      "claim": "Connecticut consumer counsel's season estimate assumes 12 hours a day for 45 days",
+      "detail": "A regular string of 100 incandescent holiday lights would cost about $3.50 to run for about 12 hours a day for 45 days. Suggests a light timer, only running lights while home or hosting, and starting later in the season.",
+      "source_url": "https://portal.ct.gov/-/media/occ/holidaylightelectriccosts12262018pdf.pdf",
+      "source_title": "How Much Do Holiday Light Decorations Really Cost You? (Connecticut Office of Consumer Counsel, 2018)"
+    },
+    {
+      "claim": "Inflatable wattage and season cost",
+      "detail": "A large inflatable snow globe consumes about 150 watts. Three months at about sixteen hours per day: approximately $22 for the season; 24 hours a day for three months: around $30. Add a timer.",
+      "source_url": "https://www.entergy.com/blog/deflate-your-holiday-costs-with-inflatable-decorations/",
+      "source_title": "Deflate your holiday costs with inflatable decorations | Entergy"
+    },
+    {
+      "claim": "Inflatables run fans continuously; LED vs incandescent string watts; cord rule",
+      "detail": "Inflatables are kept upright by continuously running fans, typically drawing about 120-145 watts each. LED light strings around 5 watts for a 100-count strand; older incandescent versions 20-40 watts. Extension cords should be rated for outdoor use, and connections should be kept off the ground. Use timers.",
+      "source_url": "https://choptankelectric.coop/power-behind-pumpkin",
+      "source_title": "The Power Behind the Pumpkin | Choptank Electric Cooperative"
+    }
+  ],
+  "real_questions": [
+    "Do Christmas lights really raise the electric bill much?",
+    "Is it worth replacing working incandescent lights with LEDs?",
+    "How much does an inflatable cost to run all night?",
+    "How do I figure out the wattage if the box doesn't say?",
+    "Does a timer actually save anything?"
+  ],
+  "original_asset": {
+    "type": "worked_example",
+    "spec": "Season cost table (5 h x 30 nights = 150 hours) at 11, 17 and 40 cents per kWh for WAPA's tree options (13 W, 24 W, 144 W, 750 W) and a 150 W inflatable at 5 h/night and 24 h/day; plus a whole-display worked example before and after switching the lights to LED."
+  },
+  "cautions": [
+    "Use outdoor-rated extension cords and keep connections off the ground (Choptank).",
+    "Turn lights off at bedtime (Avista); inspect wiring before use; sets are labeled for 90 days/year (WAPA).",
+    "Do not state LED string prices or payback in dollars; no fetched source gives prices."
+  ],
+  "sources": {
+    "https://monroe.cce.cornell.edu/resources/holiday-lights-fact-sheet": "Holiday Lights Fact Sheet (Western Area Power Administration, 2013, via Cornell Cooperative Extension Monroe County)",
+    "https://www.energystar.gov/products/decorative_light_strings": "Decorative Light Strings | ENERGY STAR",
+    "https://www.myavista.com/connect/articles/2021/12/how-holiday-decorations-can-affect-your-energy-bill": "How holiday decorations can affect your energy bill | Avista Connections",
+    "https://portal.ct.gov/-/media/occ/holidaylightelectriccosts12262018pdf.pdf": "How Much Do Holiday Light Decorations Really Cost You? | Connecticut Office of Consumer Counsel",
+    "https://www.entergy.com/blog/deflate-your-holiday-costs-with-inflatable-decorations/": "Deflate your holiday costs with inflatable decorations | Entergy",
+    "https://choptankelectric.coop/power-behind-pumpkin": "The Power Behind the Pumpkin | Choptank Electric Cooperative"
+  }
+}

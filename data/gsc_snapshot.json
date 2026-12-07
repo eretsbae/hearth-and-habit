@@ -1,13 +1,13 @@
 {
  "site": "sc-domain:hearth-habit.com",
- "start": "2026-10-31",
- "end": "2026-11-27",
+ "start": "2026-11-07",
+ "end": "2026-12-04",
  "total": [
   {
-   "clicks": 5,
-   "impressions": 782,
-   "ctr": 0.00639386189258312,
-   "position": 6.723785166240409
+   "clicks": 11,
+   "impressions": 919,
+   "ctr": 0.011969532100108813,
+   "position": 6.577801958650707
   }
  ],
  "query": [],
@@ -16,73 +16,73 @@
    "keys": [
     "https://www.hearth-habit.com/2026/10/should-you-shut-off-outdoor-faucet-from.html"
    ],
-   "clicks": 1,
-   "impressions": 425,
-   "ctr": 0.002352941176470588,
-   "position": 6.48
+   "clicks": 6,
+   "impressions": 523,
+   "ctr": 0.011472275334608031,
+   "position": 6.227533460803059
   },
   {
    "keys": [
     "https://www.hearth-habit.com/2026/07/why-bread-goes-moldy-faster-in-summer.html"
    ],
    "clicks": 0,
-   "impressions": 52,
+   "impressions": 58,
    "ctr": 0,
-   "position": 7.019230769230769
+   "position": 6.793103448275862
   },
   {
    "keys": [
     "https://www.hearth-habit.com/2026/11/fridge-and-freezer-storage-chart-how.html"
    ],
    "clicks": 0,
-   "impressions": 44,
+   "impressions": 49,
    "ctr": 0,
-   "position": 6.090909090909091
+   "position": 6.122448979591836
   },
   {
    "keys": [
     "https://www.hearth-habit.com/2026/10/how-long-can-party-food-sit-on-buffet.html"
    ],
    "clicks": 0,
-   "impressions": 43,
+   "impressions": 44,
    "ctr": 0,
-   "position": 8.209302325581396
+   "position": 7.7727272727272725
   },
   {
    "keys": [
     "https://www.hearth-habit.com/2026/09/is-it-cheaper-to-preheat-oven-or-skip.html"
    ],
    "clicks": 1,
-   "impressions": 41,
-   "ctr": 0.024390243902439025,
-   "position": 5.414634146341464
+   "impressions": 37,
+   "ctr": 0.02702702702702703,
+   "position": 5.5675675675675675
   },
   {
    "keys": [
     "https://www.hearth-habit.com/2026/08/why-did-my-electric-bill-double-with-no.html"
    ],
    "clicks": 0,
-   "impressions": 27,
+   "impressions": 24,
    "ctr": 0,
-   "position": 6.851851851851852
+   "position": 6.916666666666667
   },
   {
    "keys": [
     "https://www.hearth-habit.com/2026/09/why-does-my-water-bill-spike-in-winter.html"
    ],
    "clicks": 0,
-   "impressions": 15,
+   "impressions": 24,
    "ctr": 0,
-   "position": 4.666666666666666
+   "position": 7.208333333333333
   },
   {
    "keys": [
     "https://www.hearth-habit.com/2026/08/why-does-my-fridge-smell-but-i-cant.html"
    ],
    "clicks": 0,
-   "impressions": 14,
+   "impressions": 22,
    "ctr": 0,
-   "position": 5.357142857142857
+   "position": 6.181818181818182
   },
   {
    "keys": [
@@ -91,29 +91,47 @@
    "clicks": 1,
    "impressions": 11,
    "ctr": 0.09090909090909091,
-   "position": 4.454545454545455
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/09/air-dry-or-heated-dry-which-one.html"
-   ],
-   "clicks": 0,
-   "impressions": 10,
-   "ctr": 0,
-   "position": 8.5
+   "position": 4.090909090909091
   },
   {
    "keys": [
     "https://www.hearth-habit.com/p/about-hearth-habit.html"
    ],
-   "clicks": 1,
-   "impressions": 8,
-   "ctr": 0.125,
-   "position": 2.625
+   "clicks": 2,
+   "impressions": 10,
+   "ctr": 0.2,
+   "position": 3.5
   },
   {
    "keys": [
-    "https://www.hearth-habit.com/2026/07/phantom-power-how-much-your-idle.html"
+    "https://www.hearth-habit.com/2026/08/which-appliance-in-your-house-is.html"
+   ],
+   "clicks": 0,
+   "impressions": 10,
+   "ctr": 0,
+   "position": 7
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/2026/09/should-you-rake-leaves-or-leave-them-on.html"
+   ],
+   "clicks": 0,
+   "impressions": 9,
+   "ctr": 0,
+   "position": 10.777777777777779
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/2026/08/is-it-safe-to-refreeze-meat-that-thawed.html"
+   ],
+   "clicks": 0,
+   "impressions": 8,
+   "ctr": 0,
+   "position": 5.625
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/"
    ],
    "clicks": 0,
    "impressions": 7,
@@ -122,93 +140,57 @@
   },
   {
    "keys": [
-    "https://www.hearth-habit.com/2026/08/why-does-my-house-get-messy-again-two.html"
-   ],
-   "clicks": 0,
-   "impressions": 7,
-   "ctr": 0,
-   "position": 7.857142857142857
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/09/how-do-i-know-if-repair-is-actually.html"
-   ],
-   "clicks": 0,
-   "impressions": 7,
-   "ctr": 0,
-   "position": 7.142857142857143
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/08/is-it-safe-to-refreeze-meat-that-thawed.html"
-   ],
-   "clicks": 0,
-   "impressions": 6,
-   "ctr": 0,
-   "position": 5.833333333333333
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/08/which-appliance-in-your-house-is.html"
-   ],
-   "clicks": 0,
-   "impressions": 6,
-   "ctr": 0,
-   "position": 8.5
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/09/should-you-rake-leaves-or-leave-them-on.html"
-   ],
-   "clicks": 0,
-   "impressions": 5,
-   "ctr": 0,
-   "position": 14.2
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/10/at-what-temperature-do-pipes-freeze.html"
-   ],
-   "clicks": 0,
-   "impressions": 5,
-   "ctr": 0,
-   "position": 6.4
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/"
-   ],
-   "clicks": 0,
-   "impressions": 4,
-   "ctr": 0,
-   "position": 5.25
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/07/does-turning-ac-off-while-youre-at-work.html"
-   ],
-   "clicks": 0,
-   "impressions": 4,
-   "ctr": 0,
-   "position": 8.25
-  },
-  {
-   "keys": [
     "https://www.hearth-habit.com/2026/08/what-to-do-with-clothes-you-wore-once.html"
    ],
    "clicks": 0,
-   "impressions": 4,
+   "impressions": 7,
    "ctr": 0,
-   "position": 9.5
+   "position": 8.857142857142858
   },
   {
    "keys": [
     "https://www.hearth-habit.com/2026/09/leftovers-thawing-and-fridge-storage.html"
    ],
    "clicks": 0,
-   "impressions": 4,
+   "impressions": 7,
    "ctr": 0,
-   "position": 7.25
+   "position": 8.142857142857142
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/2026/08/why-does-my-house-get-messy-again-two.html"
+   ],
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 10.5
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/2026/09/air-dry-or-heated-dry-which-one.html"
+   ],
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 7.833333333333333
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/2026/09/how-do-i-know-if-repair-is-actually.html"
+   ],
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 6.5
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/2026/10/at-what-temperature-do-pipes-freeze.html"
+   ],
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 6.166666666666667
   },
   {
    "keys": [
@@ -217,7 +199,7 @@
    "clicks": 0,
    "impressions": 4,
    "ctr": 0,
-   "position": 8.5
+   "position": 7
   },
   {
    "keys": [
@@ -230,6 +212,33 @@
   },
   {
    "keys": [
+    "https://www.hearth-habit.com/2026/10/why-does-my-freezer-build-up-frost-so.html"
+   ],
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 10.25
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/2026/07/does-turning-ac-off-while-youre-at-work.html"
+   ],
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 7.666666666666667
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/2026/07/phantom-power-how-much-your-idle.html"
+   ],
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 4.666666666666666
+  },
+  {
+   "keys": [
     "https://www.hearth-habit.com/2026/07/the-right-thermostat-settings-for-every.html"
    ],
    "clicks": 0,
@@ -239,12 +248,39 @@
   },
   {
    "keys": [
-    "https://www.hearth-habit.com/2026/10/why-does-my-freezer-build-up-frost-so.html"
+    "https://www.hearth-habit.com/2026/08/what-happens-if-you-put-cast-iron-in.html"
    ],
    "clicks": 0,
    "impressions": 3,
    "ctr": 0,
-   "position": 10.333333333333334
+   "position": 5.666666666666667
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/2026/09/why-leftover-rice-makes-people-sick.html"
+   ],
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 7
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/p/contact.html"
+   ],
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 6.666666666666667
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/p/terms-of-use.html"
+   ],
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 7.666666666666667
   },
   {
    "keys": [
@@ -257,21 +293,30 @@
   },
   {
    "keys": [
+    "https://www.hearth-habit.com/2026/07/the-15-minute-weekly-home-reset-simple.html"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 37.5
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/2026/07/your-dishwasher-is-probably-loaded.html"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "keys": [
     "https://www.hearth-habit.com/2026/08/does-closing-vents-in-unused-rooms-save.html"
    ],
    "clicks": 0,
    "impressions": 2,
    "ctr": 0,
    "position": 6
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/08/what-happens-if-you-put-cast-iron-in.html"
-   ],
-   "clicks": 0,
-   "impressions": 2,
-   "ctr": 0,
-   "position": 5
   },
   {
    "keys": [
@@ -293,21 +338,39 @@
   },
   {
    "keys": [
-    "https://www.hearth-habit.com/2026/10/gas-bill-higher-this-winter-without.html"
+    "https://www.hearth-habit.com/2026/10/"
    ],
    "clicks": 0,
    "impressions": 2,
    "ctr": 0,
-   "position": 5
+   "position": 4.5
   },
   {
    "keys": [
-    "https://www.hearth-habit.com/p/contact.html"
+    "https://www.hearth-habit.com/2026/10/why-does-my-circuit-breaker-trip-only.html"
    ],
    "clicks": 0,
    "impressions": 2,
    "ctr": 0,
-   "position": 7
+   "position": 5.5
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/p/privacy-policy.html"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 7.5
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/2026/07/"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 5
   },
   {
    "keys": [
@@ -347,15 +410,6 @@
   },
   {
    "keys": [
-    "https://www.hearth-habit.com/2026/07/the-15-minute-weekly-home-reset-simple.html"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 4
-  },
-  {
-   "keys": [
     "https://www.hearth-habit.com/2026/07/the-30-minute-sunday-meal-plan-that.html"
    ],
    "clicks": 0,
@@ -365,12 +419,39 @@
   },
   {
    "keys": [
+    "https://www.hearth-habit.com/2026/07/the-one-touch-rule-single-habit-that.html"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 7
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/2026/08/"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 2
+  },
+  {
+   "keys": [
     "https://www.hearth-habit.com/2026/08/how-long-do-leftovers-really-last.html"
    ],
    "clicks": 0,
    "impressions": 1,
    "ctr": 0,
    "position": 7
+  },
+  {
+   "keys": [
+    "https://www.hearth-habit.com/2026/09/"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 3
   },
   {
    "keys": [
@@ -392,21 +473,12 @@
   },
   {
    "keys": [
-    "https://www.hearth-habit.com/2026/09/why-leftover-rice-makes-people-sick.html"
+    "https://www.hearth-habit.com/2026/10/gas-bill-higher-this-winter-without.html"
    ],
    "clicks": 0,
    "impressions": 1,
    "ctr": 0,
-   "position": 1
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/10/"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 5
+   "position": 9
   },
   {
    "keys": [
@@ -419,24 +491,6 @@
   },
   {
    "keys": [
-    "https://www.hearth-habit.com/2026/10/why-does-my-circuit-breaker-trip-only.html"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 10
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/2026/11/fall-to-spring-yard-calendar-month-by.html"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 7
-  },
-  {
-   "keys": [
     "https://www.hearth-habit.com/2026/11/house-cleaning-schedule-by-room-what-to.html"
    ],
    "clicks": 0,
@@ -446,30 +500,12 @@
   },
   {
    "keys": [
-    "https://www.hearth-habit.com/2026/11/winter-home-prep-checklist-what-to-do.html"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 77
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/p/privacy-policy.html"
+    "https://www.hearth-habit.com/2026/11/why-does-moss-keep-taking-over-shady.html"
    ],
    "clicks": 0,
    "impressions": 1,
    "ctr": 0,
    "position": 8
-  },
-  {
-   "keys": [
-    "https://www.hearth-habit.com/p/terms-of-use.html"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 6
   }
  ],
  "page_query": []

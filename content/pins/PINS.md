@@ -2,7 +2,7 @@
 
 이 파일은 자동 생성됩니다 (`generator/make_pin.py --manifest`). 수동 편집해도 다음 실행 때 덮어써집니다.
 
-핀 65개 준비됨 · 게시 완료 64개(수동 38 · API 26) · 대기 1개
+핀 66개 준비됨 · 게시 완료 65개(수동 38 · API 27) · 대기 1개
 
 ## 게시 방식
 
@@ -85,7 +85,7 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
 
 ## 보드: Energy & Utility Savings
 
-(14개)
+(15개)
 
 - [x] **How to Cut Your Electric Bill Without Buying Anything: 9 No-Cost Habits That Work**
   - 이미지: `content/pins/cut-electric-bill-no-cost-habits.png`
@@ -156,6 +156,11 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
   - 이미지: `content/pins/heated-mattress-pad-vs-turning-up-thermostat.png`
   - 링크: https://www.hearth-habit.com/2026/12/is-it-cheaper-to-run-heated-mattress.html
   - 설명: A 100-watt heated pad costs about 14 cents a night, but it only saves money if you turn the heat down. Winter math by heating fuel, plus the heat-pump catch.
+
+- [ ] **How Much Do Holiday Lights Actually Add to the Electric Bill?**
+  - 이미지: `content/pins/how-much-do-holiday-lights-add-to-electric-bill.png`
+  - 링크: https://www.hearth-habit.com/2026/12/how-much-do-holiday-lights-actually-add.html
+  - 설명: A tree of 300 old mini-lights adds about $3.67 a season at 17 cents per kWh; 125 incandescent C7 bulbs add about $19. Price your own display in five steps.
 
 ## 보드: Home Maintenance & Repairs
 
@@ -231,7 +236,7 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
   - 링크: https://www.hearth-habit.com/2026/12/how-cold-does-it-have-to-be-for-ice.html
   - 설명: There's no single ice dam temperature. They build when air is below 32°F but the roof under the snow is warmer. A weather-by-weather checklist for your roof.
 
-- [ ] **Why Does My Garage Floor Get Wet and Sweaty on Warm Winter Days?**
+- [x] **Why Does My Garage Floor Get Wet and Sweaty on Warm Winter Days?**
   - 이미지: `content/pins/garage-floor-wet-sweating-warm-winter-days.png`
   - 링크: https://www.hearth-habit.com/2026/12/why-does-my-garage-floor-get-wet-and.html
   - 설명: A sweaty garage floor on a mild winter day is usually condensation on a slab colder than the dew point. Check it with one subtraction and see what stops it.

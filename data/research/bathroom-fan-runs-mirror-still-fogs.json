@@ -1,0 +1,138 @@
+{
+  "reader_situation": "Readers switch the bathroom exhaust fan on before or during a shower, yet the mirror is fogged when they step out and stays cloudy while they try to shave or do makeup. They want to know whether the fan is broken, too small, or just not able to beat a mirror that is colder than the steamy air, and which fix is worth paying for.",
+  "direct_answer": "Some fog during a hot shower is normal: the mirror is colder than the steamy air, so moisture condenses on it faster than any ordinary fan can exhaust it. The fan's job is to clear the room afterward. If the mirror stays fogged long after the shower, the usual reasons are a fan moving far less air than its label (a Pennsylvania field study measured installed fans at 71% of rated flow on average), a duct with too many bends, no gap under the door for replacement air, or a run time that is too short. If the fan is fine and you want a clear mirror during the shower, only warming the mirror (a defogger pad) does that.",
+  "consensus": [
+    "Turn the fan on before the shower and leave it on afterward.",
+    "Clean the fan grille and blades.",
+    "Crack the door or a window.",
+    "Upgrade to a bigger fan if the bathroom is large.",
+    "Use anti-fog sprays, shaving cream, or a heated mirror."
+  ],
+  "gaps": [
+    "Fog during the shower is not proof of a bad fan: condensation forms on any surface colder than the point at which the moist air becomes saturated, and Broan-NuTone says very cold mirrors can still fog with the fan running. The useful test is how quickly the room clears after the water is off.",
+    "Rated cfm is a factory number. In PHRC's study of 88 installed fans in 30 Pennsylvania homes, fans averaged 71% of rated flow (range 35% to 113%), and 11 delivered less than half their rating.",
+    "Duct details decide delivered airflow: PNNL says the first three feet from the fan should be straight and a 90-degree elbow right at the fan can significantly reduce airflow; PHRC adds that flex duct must be cut to length and pulled tight, and a fan installed with its outlet facing away from the exterior terminal causes severe turns that can drastically reduce airflow.",
+    "Air-change arithmetic shows why: HVI's 1 cfm per square foot equals roughly eight air changes per hour; a fan delivering 71% or 35% of its rating takes proportionally longer to replace the room's air.",
+    "Replacement air matters: HVI and Broan both say the bathroom door must be undercut, and the fan should sit away from the replacement-air source so moist air is drawn out first. PHRC, though, measured no difference in fan flow with the bathroom window open versus closed in its homes.",
+    "Run time: HVI says 20 minutes after use; PNNL says one hour after a shower for effective humidity control, on a timer. Energy Vanguard cautions that in very humid climates long run times can pull in humid outdoor air, and humidity-sensing switches in leaky houses may need such a high setting that they do little.",
+    "A mirror defogger pad is the only option that keeps the glass clear during the shower: pads hold the mirror near 102-104°F, wire to the lighting circuit, and draw 23-102 W depending on size, which costs well under a cent per use at the registry electricity rate. They are not rated for inside a shower, and ClearMirror cautions against exterior walls in extremely cold climates unless the wall is well insulated."
+  ],
+  "evidence": [
+    {
+      "claim": "Cold mirrors can still fog with the fan running; a tightly sealed bathroom may not let replacement air in fast enough.",
+      "detail": "\"If windows and mirrors are very cold, condensation can still form on these surfaces. And if your bathroom is sealed tightly, replacement air may not be entering the room fast enough to displace the moist air.\" Also: \"Be sure to undercut your door sufficiently to draw fresh air into the room.\"",
+      "source_url": "https://help.broan-nutone.com/en/bath-fans/Why-do-the-windows-and-mirrors-fog-even-when-the-fan-is-running-d899",
+      "source_title": "Why do the windows and mirrors fog even when the fan is running? (Broan-NuTone)"
+    },
+    {
+      "claim": "Fan placement and twisting ductwork reduce moisture removal.",
+      "detail": "\"Your fan should be located far from the replacement air source to ensure the moist air is drawn out first.\" \"too many twists and turns in the ducting will significantly reduce the ability of the blower to remove moist air. Make sure your ductwork is as short and straight as it can be, with gradual turns rather than tight corners where necessary.\"",
+      "source_url": "https://help.broan-nutone.com/en/bath-fans/Why-do-the-windows-and-mirrors-fog-even-when-the-fan-is-running-d899",
+      "source_title": "Why do the windows and mirrors fog even when the fan is running? (Broan-NuTone)"
+    },
+    {
+      "claim": "HVI sizing equals about eight air changes per hour; door undercut; exhaust away from supply; 20-minute run with a timer.",
+      "detail": "\"For bathrooms up to 100 square feet in area, HVI recommends that an exhaust fan provide 1 CFM per square foot (approximately eight air changes per hour)\". Over 100 sq ft: toilet 50, shower 50, tub 50, jetted tub 100 CFM. \"Bathroom doors need to be undercut to allow makeup air to enter the room.\" Exhaust located away from the supply. \"HVI recommends that the fan be left on for 20 minutes after use of the bathroom. A timer is a good solution\".",
+      "source_url": "https://hvi.org/resources/publications/bathroom-ventilation/",
+      "source_title": "Bathroom Ventilation (Home Ventilating Institute)"
+    },
+    {
+      "claim": "Installed airflow falls below the factory rating; buy a fan rated higher; 50 cfm minimum and ENERGY STAR's 70 cfm advice.",
+      "detail": "\"Duct work, termination choices, and installation may decrease the measured cubic feet per minute below the factory-rated value.\" EPA recommends installing a fan with a rating higher than the required measured amount. Minimum ≥ 50 cfm intermittent or ≥ 20 cfm continuous; for 50 cfm intermittent, ENERGY STAR recommends a fan rated at least 70 cfm.",
+      "source_url": "https://basc.pnnl.gov/resource-guides/bathroom-exhaust-fans",
+      "source_title": "Bathroom Exhaust Fans (Building America Solution Center, PNNL)"
+    },
+    {
+      "claim": "Duct installation rules, one-hour run time on a timer, maintenance, tissue check, sone limits.",
+      "detail": "\"the first three feet of duct extending from the fan exhaust port should be straight; an installation with a 90-degree elbow immediately adjacent to the fan exhaust port can significantly reduce airflow.\" Flex duct \"should be stretched tight\". \"leave the fan running for one hour after a shower for effective humidity control\" with a timer switch. Maintenance: \"vacuuming the fan cover and fan blades and verifying that the termination of the exhaust duct is not clogged with debris.\" Training image: \"Bathroom fan should have enough suction to hold a tissue.\" ASHRAE 62.2 requires 3 sones or less for intermittent bath fans. Operable windows should not be relied on for consistent ventilation. Also: \"Bathroom exhaust fans remove moisture from the home to help keep relative humidity levels down. This is important for discouraging condensation and the growth of mold, mildew, and dust mites.\"",
+      "source_url": "https://basc.pnnl.gov/resource-guides/bathroom-exhaust-fans",
+      "source_title": "Bathroom Exhaust Fans (Building America Solution Center, PNNL)"
+    },
+    {
+      "claim": "Installed fans averaged 71% of rated flow in a field study.",
+      "detail": "\"a performance evaluation of 88 exhaust fans in 30 different homes built by a local Pennsylvania builder\", measured with a powered flow hood: \"On average, fans tested performed at 71 percent of their rated flow with a range from 35 to 113 percent. Of the 88 fans, eleven (11) performed at less than half their rated airflow and six (6) fans yielded a flow rate greater than their rated flow.\" Opening the bathroom window made virtually no difference in measured flow.",
+      "source_url": "https://www.phrc.psu.edu/assets/docs/Publications/BB0713.pdf",
+      "source_title": "Obtaining Proper Ventilation: A Case Study in Residential Exhaust Fan Performance (PHRC Builder Brief 0713)"
+    },
+    {
+      "claim": "Installation tips from the study.",
+      "detail": "Use smooth duct (sheet metal); keep runs short and straight; avoid bends within the first two feet of the fan and avoid 180-degree S and U turns; a fan whose outlet faces away from the exterior terminal causes severe turns close to the fan housing \"which may drastically reduce overall airflow\"; cut flex duct to fit, \"Flex duct must be pulled tight to achieve the expected amount of airflow\"; seal connections with tape or mastic and clamps. Flex duct maker Hart & Cooley adds 5, 10 and 30 feet of equivalent length for each 45, 90 and 180 degree offset. Verbatim: \"Smooth duct has less resistance to airflow than flex duct because it does not have any ridges that increase friction.\" \"Any excess duct length will cause sagging and compression of the duct.\" \"Duct connections should be well-sealed with tape or preferably mastic and mechanically fastened to fittings with a UL 181 listed plastic or metal clamp\" so the clamp will not slip off \"resulting in air exhausted somewhere within the structure.\" Offsets: 180 degree (\"S\" shaped).",
+      "source_url": "https://www.phrc.psu.edu/assets/docs/Publications/BB0713.pdf",
+      "source_title": "Obtaining Proper Ventilation: A Case Study in Residential Exhaust Fan Performance (PHRC Builder Brief 0713)"
+    },
+    {
+      "claim": "Moist air condenses on surfaces colder than its saturation point.",
+      "detail": "Worked example: air that \"When cooled to 49°F the mixture becomes saturated; if cooled further, water will be removed by condensation on the window surface.\" \"The occurrence of visible condensation on the room-side surfaces ... depends upon the combination of the relative humidity maintained and the extent of the cooling produced at the surfaces in question.\"",
+      "source_url": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd001_e.html",
+      "source_title": "CBD-1. Humidity in Canadian Buildings (National Research Council Canada)"
+    },
+    {
+      "claim": "Warm moist air condenses on cold surfaces; a shower or bath adds moisture; use an exhaust vent while bathing.",
+      "detail": "\"If warm moist air comes into contact with a cold surface it will condense forming water, frost or ice on the surface.\" Household moisture list for a family of four: \"Shower or Bath 2.0\" pounds of moisture per day. \"While cooking, bathing and laundering, use an exhaust vent. Make sure the exhaust is vented to the outside and not into the attic or crawl space.\"",
+      "source_url": "https://www.montana.edu/extension/housing/documents/CONTROLLINGCONDENSATION.pdf",
+      "source_title": "Controlling Condensation in the Home (Montana State University Extension)"
+    },
+    {
+      "claim": "Bath fan controls can raise indoor humidity in humid climates; humidity-sensing switches may do little in leaky houses.",
+      "detail": "\"if you happen to live in a super-humid climate, like Corpus Christi or Savannah, running the bath fan at all may bring more humid air into the house than you're exhausting from the bathroom.\" Humidity-sensing switch: \"if you live in an old, leaky house, you may have to set it so high that it doesn't do much good.\" The author uses a countdown timer for 10, 20, 30 or 60 minutes.",
+      "source_url": "https://www.energyvanguard.com/blog/bath-fans-can-make-indoor-humidity-worse/",
+      "source_title": "Bath Fans Can Make Indoor Humidity Worse (Energy Vanguard)"
+    },
+    {
+      "claim": "18 x 24 in. defogger pad specs.",
+      "detail": "46 W, 120 V; regulated heat 104 F / 40 C; connects to the bathroom's 120V lighting circuit; \"will begin to defog the mirror within 5 minutes of operation\"; \"Mirror defoggers cannot be installed in a shower.\"; ideal for medium-sized mirrors; 1-year warranty.",
+      "source_url": "https://warmlyyours.com/en-US/products/code/FFM-1824",
+      "source_title": "Rectangular 18″ x 24″ Mirror Defogger (WarmlyYours FFM-1824)"
+    },
+    {
+      "claim": "12 x 18 in. defogger pad specs.",
+      "detail": "23 W, 120 V; regulated 104 F; connects to the bathroom's 120V lighting circuit; \"Not suitable for installation in the shower.\"; for smaller mirrors or a focal point on a larger surface.",
+      "source_url": "https://warmlyyours.com/en-US/products/mirror-defogger/goods-mirror-defoggers/rect-12-x-18-mirror-defogger/FFM-1218",
+      "source_title": "Rectangular 12″ x 18″ Mirror Defogger (WarmlyYours FFM-1218)"
+    },
+    {
+      "claim": "ClearMirror pad sizes, wattage and cautions.",
+      "detail": "12x12 uses 26 W, 14x14 35 W, 20x20 65 W, 20x30 102 W; 110/120 V; max operating temperature 102°F; wired to the same supply as the light fixture, fan or a separate switch; pad size determines the area kept fog free; \"Not for use in showers or steam showers.\"; \"Do not install on exterior walls in extremely cold climates unless the wall is well insulated.\"; 5-year replacement warranty. \"When turned on, the pad heats up, preventing condensation on the surface of the mirror.\"",
+      "source_url": "https://cdn.shopify.com/s/files/1/0761/2969/8070/files/Original_ClearMirror_Heaters.pdf",
+      "source_title": "Original ClearMirror Specifications (ClearMirror)"
+    },
+    {
+      "claim": "Warmup defogger heats up quickly and runs with the lighting circuit.",
+      "detail": "\"The electric heating pad is applied to the back of the mirror and turns on and off with the lighting circuit.\" \"Heats up in under 3 minutes\". 120 Vac. Multiple heaters can be combined behind large mirrors; do not trim the pad. 3-year warranty.",
+      "source_url": "https://www.warmup.com/wp-content/uploads/WSC-0803_Submittal-sheet_MirrorDefogger.pdf",
+      "source_title": "Mirror Defogger Specification Sheet WSC-0803 (Warmup)"
+    }
+  ],
+  "real_questions": [
+    "Is my bathroom fan broken if the mirror still fogs?",
+    "Should I turn the fan on before I get in the shower?",
+    "Would a bigger fan stop the mirror from fogging?",
+    "Does cracking the door or window help?",
+    "Are heated mirror defogger pads worth it and how much power do they use?",
+    "How do I tell if my bath fan is actually pulling air?"
+  ],
+  "original_asset": {
+    "type": "worked_example",
+    "spec": "Air-change time table: a 5 x 8 ft bathroom with an 8 ft ceiling (320 cubic feet) and a fan rated 50 cfm, at 100%, 71% (PHRC average) and 35% (PHRC low end) of rating: minutes per air change = 320 / delivered cfm. Plus a defogger cost line: watts x hours / 1000 x registry rate for the 23 W, 46 W and 102 W pads. Wrapped in a decision table of fixes (what each fixes, effort, when it's right)."
+  },
+  "cautions": [
+    "Fans must exhaust outdoors, never into attic, crawlspace or walls (PNNL, Montana State).",
+    "Defogger pads are not for inside showers or steam showers; they wire into the lighting circuit, so electrical work follows local code.",
+    "Do not claim a specific clear-time a working fan must hit; no source fetched gives one.",
+    "Do not present PHRC's single-builder sample as national data.",
+    "In very humid climates long fan runs can pull in humid air (Energy Vanguard)."
+  ],
+  "sources": {
+    "https://help.broan-nutone.com/en/bath-fans/Why-do-the-windows-and-mirrors-fog-even-when-the-fan-is-running-d899": "Why do the windows and mirrors fog even when the fan is running? (Broan-NuTone)",
+    "https://hvi.org/resources/publications/bathroom-ventilation/": "Bathroom Ventilation (Home Ventilating Institute)",
+    "https://basc.pnnl.gov/resource-guides/bathroom-exhaust-fans": "Bathroom Exhaust Fans (Building America Solution Center, PNNL)",
+    "https://www.phrc.psu.edu/assets/docs/Publications/BB0713.pdf": "Obtaining Proper Ventilation: A Case Study in Residential Exhaust Fan Performance (PHRC Builder Brief 0713)",
+    "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd001_e.html": "CBD-1. Humidity in Canadian Buildings (National Research Council Canada)",
+    "https://www.montana.edu/extension/housing/documents/CONTROLLINGCONDENSATION.pdf": "Controlling Condensation in the Home (Montana State University Extension)",
+    "https://www.energyvanguard.com/blog/bath-fans-can-make-indoor-humidity-worse/": "Bath Fans Can Make Indoor Humidity Worse (Energy Vanguard)",
+    "https://warmlyyours.com/en-US/products/code/FFM-1824": "Rectangular 18″ x 24″ Mirror Defogger (WarmlyYours FFM-1824)",
+    "https://warmlyyours.com/en-US/products/mirror-defogger/goods-mirror-defoggers/rect-12-x-18-mirror-defogger/FFM-1218": "Rectangular 12″ x 18″ Mirror Defogger (WarmlyYours FFM-1218)",
+    "https://cdn.shopify.com/s/files/1/0761/2969/8070/files/Original_ClearMirror_Heaters.pdf": "Original ClearMirror Specifications (ClearMirror)",
+    "https://www.warmup.com/wp-content/uploads/WSC-0803_Submittal-sheet_MirrorDefogger.pdf": "Mirror Defogger Specification Sheet WSC-0803 (Warmup)"
+  }
+}

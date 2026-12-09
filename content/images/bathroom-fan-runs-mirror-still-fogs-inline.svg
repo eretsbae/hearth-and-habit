@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect x="0" y="0" width="1200" height="630" fill="#F6EFE6"/>
+  <text x="600" y="78" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="38" font-weight="bold" fill="#2E2A24">Mirror still fogged with the fan on?</text>
+  <!-- step 1 -->
+  <rect x="60" y="130" width="330" height="130" rx="18" fill="#E4C7B2"/>
+  <text x="225" y="185" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#2E2A24">Fogs during shower:</text>
+  <text x="225" y="225" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="28" font-weight="bold" fill="#5C6E58">normal</text>
+  <!-- arrow -->
+  <path d="M400 195 L470 195" stroke="#2E2A24" stroke-width="5" fill="none"/>
+  <polygon points="470,182 492,195 470,208" fill="#2E2A24"/>
+  <!-- step 2 -->
+  <rect x="500" y="130" width="340" height="130" rx="18" fill="#D9A441"/>
+  <text x="670" y="185" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#2E2A24">Still fogged after?</text>
+  <text x="670" y="225" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="28" font-weight="bold" fill="#2E2A24">Tissue test the fan</text>
+  <!-- arrow down-left -->
+  <path d="M600 270 L420 380" stroke="#B85C38" stroke-width="5" fill="none"/>
+  <polygon points="415,368 400,392 428,390" fill="#B85C38"/>
+  <path d="M740 270 L900 380" stroke="#5C6E58" stroke-width="5" fill="none"/>
+  <polygon points="888,388 918,392 904,366" fill="#5C6E58"/>
+  <!-- fail branch -->
+  <rect x="60" y="400" width="500" height="160" rx="18" fill="#B85C38"/>
+  <text x="310" y="455" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="28" font-weight="bold" fill="#F6EFE6">Tissue drops</text>
+  <text x="310" y="500" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#F6EFE6">Clean fan, check vent and duct</text>
+  <!-- pass branch -->
+  <rect x="640" y="400" width="500" height="160" rx="18" fill="#5C6E58"/>
+  <text x="890" y="455" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="28" font-weight="bold" fill="#F6EFE6">Tissue holds, still damp</text>
+  <text x="890" y="500" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#F6EFE6">Door gap, timer, mirror pad</text>
+  <!-- small mirror icon -->
+  <rect x="960" y="140" width="150" height="110" rx="10" fill="#FBF7F1" stroke="#2E2A24" stroke-width="4"/>
+  <ellipse cx="1010" cy="185" rx="30" ry="16" fill="#E4C7B2" opacity="0.8"/>
+  <ellipse cx="1060" cy="215" rx="34" ry="18" fill="#E4C7B2" opacity="0.8"/>
+</svg>

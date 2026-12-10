@@ -2,7 +2,7 @@
 
 이 파일은 자동 생성됩니다 (`generator/make_pin.py --manifest`). 수동 편집해도 다음 실행 때 덮어써집니다.
 
-핀 66개 준비됨 · 게시 완료 65개(수동 38 · API 27) · 대기 1개
+핀 67개 준비됨 · 게시 완료 66개(수동 38 · API 28) · 대기 1개
 
 ## 게시 방식
 
@@ -21,7 +21,7 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
 
 ## 보드: Cleaning & Organization
 
-(12개)
+(13개)
 
 - [x] **The 15-Minute Weekly Home Reset: A Simple Routine That Keeps Your House Under Control**
   - 이미지: `content/pins/15-minute-weekly-home-reset.png`
@@ -82,6 +82,11 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
   - 이미지: `content/pins/shower-grout-pink-black-comes-back.png`
   - 링크: https://www.hearth-habit.com/2026/11/why-does-my-shower-grout-turn-pink-or.html
   - 설명: Pink grout film is a bacterium that feeds on soap residue, and black spots are mold. Here's why both return within days and the fan and drying fixes that work.
+
+- [ ] **Why Does My Bathroom Exhaust Fan Leave the Mirror Fogged Anyway?**
+  - 이미지: `content/pins/bathroom-fan-runs-mirror-still-fogs.png`
+  - 링크: https://www.hearth-habit.com/2026/12/why-does-my-bathroom-exhaust-fan-leave.html
+  - 설명: A fan can't keep a cold mirror clear mid-shower, but it should clear the room afterward. How to tell a weak fan from normal fog, and which fix to choose.
 
 ## 보드: Energy & Utility Savings
 
@@ -157,7 +162,7 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
   - 링크: https://www.hearth-habit.com/2026/12/is-it-cheaper-to-run-heated-mattress.html
   - 설명: A 100-watt heated pad costs about 14 cents a night, but it only saves money if you turn the heat down. Winter math by heating fuel, plus the heat-pump catch.
 
-- [ ] **How Much Do Holiday Lights Actually Add to the Electric Bill?**
+- [x] **How Much Do Holiday Lights Actually Add to the Electric Bill?**
   - 이미지: `content/pins/how-much-do-holiday-lights-add-to-electric-bill.png`
   - 링크: https://www.hearth-habit.com/2026/12/how-much-do-holiday-lights-actually-add.html
   - 설명: A tree of 300 old mini-lights adds about $3.67 a season at 17 cents per kWh; 125 incandescent C7 bulbs add about $19. Price your own display in five steps.

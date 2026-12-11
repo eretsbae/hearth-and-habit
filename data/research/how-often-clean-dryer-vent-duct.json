@@ -1,0 +1,100 @@
+{
+  "reader_situation": "A homeowner or renter who empties the lint screen every load wonders whether the duct behind the dryer and the hood outside also need cleaning, how often, and what changes that interval.",
+  "direct_answer": "Plan on cleaning the exhaust duct and outdoor hood once a year. NFPA, GE and PNNL's Building America guide all say yearly; Whirlpool's outer limit is every one to two years. Clean sooner if drying slows, clothes come out hot, or no air exits the outdoor hood, and treat long, upward or foil-duct runs as yearly-or-better systems.",
+  "consensus": [
+    "Clean the lint screen every load.",
+    "Clean the vent about once a year, more often with heavy use.",
+    "Failure to clean is the leading cause of dryer fires.",
+    "Long drying times are a warning sign."
+  ],
+  "gaps": [
+    "Official sources do not agree on one interval: NFPA, GE, PNNL and UL say yearly; Whirlpool says every one to two years or at least every two years; a 2007 USFA report said every couple of years, 2 to 3 years on average, depending on use, vent length and dryer type.",
+    "Few articles explain which households sit at the short end: vents more than 6 feet through floors or walls, stacked or older dryers without moisture sensors, long or upward runs, booster-fan systems.",
+    "The 35-foot equivalent-length rule and the per-elbow deductions let a reader judge their own run; top results rarely show the arithmetic.",
+    "A plastic or foil accordion duct is a replace-it problem, not a clean-it-more-often problem.",
+    "Fabric-softener residue on the lint screen is invisible and needs occasional washing.",
+    "The outdoor hood is part of the job: flap must open, no screen, no nests, no snow cover.",
+    "A new dryer on old venting can still dry slowly; Whirlpool's manual says to clean the vent when installing in a new location."
+  ],
+  "evidence": [
+    {
+      "claim": "NFPA: clean the vent pipe once a year, or more often if drying takes longer than normal",
+      "detail": "\"Once a year, or more often if you notice that it is taking longer than normal for your clothes to dry, clean lint out of the vent pipe or have a dryer lint removal service do it for you.\" Also: \"Clean the lint filter before or after each use. Remove accumulated lint around the drum.\" \"Make sure the air exhaust vent pipe is not restricted and the outdoor vent flap will open when the dryer is operating.\" \"Make sure the outdoor vent flap is not covered by snow.\" \"Rigid or flexible metal venting material should be used to sustain proper air flow and drying time.\" \"The leading cause of home clothes dryer and washer fires is failure to clean them.\" \"Do not operate the dryer without a lint filter.\" \"Gas dryers should be inspected by a professional to ensure that the gas line and connection are intact and free of leaks.\"",
+      "source_url": "https://www.energy.gov/sites/prod/files/2016/06/f32/NFPA_DryerWasherSafetyTips.pdf",
+      "source_title": "Clothes Dryer & Washing Machine Safety (NFPA)"
+    },
+    {
+      "claim": "GE: inspect and clean the exhaust ducting at least once a year; check hood flaps and nests",
+      "detail": "\"We recommend inspecting and cleaning the exhaust ducting on a Dryer at least once a year to prevent clogging.\" \"A partially clogged exhaust vent can lengthen the drying time.\" Steps: unplug the dryer, disconnect the duct, \"Vacuum the duct with a vacuum hose attachment and reconnect the duct.\" \"Check from the outside that the flaps of the hood move freely when operating.\" \"Make sure that there is not wildlife such as birds, mice or insects nesting inside the duct or hood.\"",
+      "source_url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=36348",
+      "source_title": "Dryer - How to Clean Exhaust / Vent Duct (GE Appliances)"
+    },
+    {
+      "claim": "Whirlpool: venting must be cleaned every one to two years or as needed; lint screen every use; softener residue; 4-inch metal; hood 12 inches clear",
+      "detail": "\"Venting going to the outside of the home must be cleaned every one to two years or as needed when dry performance has decreased.\" \"It is important to clean your lint screen after every use.\" \"If you use fabric softener regularly, your lint screen may have residue build-up that is typically not visible.\" \"This residue should be cleaned occasionally for better drying performance.\" \"If a dryer is heating but still has long dry times, the likely cause is a vent issue or restricted airflow.\" \"If you connected a new dryer to the old house venting, you may still have long dry times.\" \"Other materials, such as aluminum foil or plastic, are NOT recommended because they can easily collapse or be crushed.\" \"Use only 4\" diameter heavy metal exhaust vent material.\" \"Exhaust hoods must be at least 12\" (305 mm) from the ground or any object that may obstruct exhaust (such as flowers, rocks, bushes, or snow).\" \"Increased length and elbows can reduce airflow and encourage lint build-up.\" Vent runs longer than the chart can \"Reduce performance, resulting in longer drying times and increased energy usage.\"",
+      "source_url": "https://producthelp.whirlpool.com/Laundry/Dryers/Dryer_Product_Assistance/How_to_check_venting",
+      "source_title": "How to Check Venting (Whirlpool Product Help)"
+    },
+    {
+      "claim": "Whirlpool manual: clean exhaust vent at least every 2 years or when installing in a new location; no screws",
+      "detail": "\"Clean exhaust vent periodically, depending on use, but at least every 2 years, or when installing your dryer in a new location.\" \"Disconnect vent from the dryer and clean one section at a time until you reach the exhaust hood.\" \"Be sure the flapper on the outside end of vent moves freely.\" \"Do not use screws to secure vent. Lint may catch on screws.\" \"Use the fewest number of elbows and turns.\"",
+      "source_url": "https://www.manualsdir.com/manuals/221673/whirlpool-8299699.html?page=7",
+      "source_title": "Checking your vent - Whirlpool 8299699 User Manual"
+    },
+    {
+      "claim": "PNNL Building America: 35 ft max including fittings, minus 2.5 ft per 45 and 5 ft per 90; yearly professional cleaning; no screen; problem symptoms",
+      "detail": "\"The duct length from the wall to the outlet terminal should be no more than 35 feet, including equivalent length for any fittings.\" \"This length should be decreased by 2.5 feet for every 45-degree bend the duct makes and 5 feet for every 90-degree bend the duct makes.\" \"Or, follow the duct length recommendations specified by the manufacturer.\" \"The transition duct should be UL-2158A listed and should be no longer than 8 feet.\" \"Vinyl, nylon, and foil ducts are not recommended and if used will void the warranty of most dryers.\" \"Screws or similar fasteners that can protrude into the inside of the duct and catch lint must not be used.\" \"No screen should be installed in the duct terminus.\" \"If the duct route must be long or upward angled, consider installing an inline booster fan.\" \"Clean the lint filter before or after each load of laundry.\" \"At least once a year, have a professional technician clean the dryer exhaust duct.\" \"When complaints include issues such as the clothes are too damp, it's taking too long to dry, the clothes are getting too hot, or there's a burning smell, then the source of the problems may not be the dryer at all but may actually lie with the exhaust duct.\" \"Inspections often reveal crushed, kinked, or clogged ducts.\" \"If the duct is excessively long and/or is routed upward vertically, reroute to a shorter and/or more horizontal position or install an in-line booster fan to improve airflow.\" \"The ducts should be joined with clamps or foil tape, not screws or similar fasteners that can protrude into the inside of the duct and trap lint.\"",
+      "source_url": "https://basc.pnnl.gov/resource-guides/proper-clothes-dryer-venting",
+      "source_title": "Proper Clothes Dryer Venting (Building America Solution Center, PNNL)"
+    },
+    {
+      "claim": "CPSC: damp clothes or longer times may signal a blocked screen or duct; check exhaust air at the outside vent; replace plastic or foil accordion duct",
+      "detail": "\"Clean the lint screen/filter before or after drying each load of clothes. If clothing is still damp at the end of a typical drying cycle or drying requires longer times than normal, this may be a sign that the lint screen or the exhaust duct is blocked.\" \"Clean the dryer vent and exhaust duct periodically. Check the outside dryer vent while the dryer is operating to make sure exhaust air is escaping. If it is not, the vent or the exhaust duct may be blocked.\" \"Remember to reconnect the ducting to the dryer and outside vent before using the dryer again.\" \"Replace plastic or foil, accordion-type ducting material with rigid or corrugated semi-rigid metal duct.\" \"The flexible plastic or foil type duct can more easily trap lint and is more susceptible to kinks or crushing, which can greatly reduce the airflow.\" \"Clean behind the dryer, where lint can build up. Have a qualified service person clean the interior of the dryer chassis periodically.\"",
+      "source_url": "https://www.cpsc.gov/s3fs-public/5022.pdf",
+      "source_title": "Overheated Clothes Dryers Can Cause Fires (CPSC Publication 5022)"
+    },
+    {
+      "claim": "USFA 2007: residential dryer fire losses, January peak, failure to clean, every couple of years / 2-3 years average, more often for long vents and older or stacked dryers",
+      "detail": "Residential buildings, 2002-2004 average: \"approximately 12,700 fires, 15 deaths, 300 injuries, and $88 million in property loss each year.\" \"the peak month for clothes dryer fires is January.\" \"clothes dryer fires show a slight increase during the winter and spring months from November until the end of April.\" \"'Failure to clean' is the leading factor contributing to clothes dryer fires in residential buildings.\" \"If you notice heavy clothes such as blue jeans or towels taking a long time to dry, or clothes feel hotter than usual at the end of the cycle, then a clogged dryer vent exhaust is likely the problem.\" \"Disconnect, clean, and inspect the dryer duct and venting every couple of years, or hire a professional company to clean the dryer components. Some dryer vents may need more frequent inspection, such as in homes with complex construction where the dryer vents exceed 6 feet from the outside, or with smaller stack dryers and dryers that are older and do not have moisture sensors or high temperature safety limit controls.\" \"Depending on the frequency of use, how long the vent is, or the age and type of dryer used, dryer vents need inspection on average every 2 to 3 years.\" \"do not use wire screen or cloth of any kind to protect the exhaust opening. It can collect lint and clog areas of the dryer vent.\" \"Inspect your lint filter for rips each time you use it. If you see any rips, replace immediately.\" \"While much of the lint is trapped by the dryer's filter, lint also is carried through the venting system, together with moist air.\" \"When lint has to pass through an exhaust that is under a floor or through walls and is more than 6-feet long, it is almost impossible to propel all the lint out of the vent. As a result, lint can accumulate in pockets along the vent where they are harder to reach and clean.\"",
+      "source_url": "https://www.govinfo.gov/content/pkg/GOVPUB-HS5_200-PURL-gpo634/pdf/GOVPUB-HS5_200-PURL-gpo634.pdf",
+      "source_title": "Clothes Dryer Fires in Residential Buildings (U.S. Fire Administration, Topical Fire Research Series, January 2007)"
+    },
+    {
+      "claim": "UL: inspection frequency depends on use, duct geometry, dryer age and type; fire codes require maintenance per manufacturer instructions; flexible ducts max 8 ft",
+      "detail": "\"When not properly cleaned and maintained, by removing the lint from the filter after each use and having the exhaust vent inspected annually and cleaned, the risk of fire is increased.\" \"The frequency of inspections depends on various factors, such as how often the dryer is used, the geometry of the exhaust duct system, and the age and type of dryer.\" \"The International Fire Code (IFC) and the NFPA Fire Code (NFPA 1) require the lint trap, mechanical and heating components, and the exhaust duct system of a clothes dryer to be maintained in accordance with the manufacturer's operating instructions.\" \"Flexible types are a maximum 8 ft. long for use in single lengths only.\" \"Dryer-exhaust-duct power ventilators (DEDPV) are used to assist the exhaust from clothes dryers over longer length ducts.\"",
+      "source_url": "https://www.ul.com/news/mitigating-clothes-dryer-fires",
+      "source_title": "Mitigating Clothes Dryer Fires (UL Solutions)"
+    },
+    {
+      "claim": "Columbus building code memo: booster-fan dryer systems need an interlock or alarm and a label saying to service and clean",
+      "detail": "Code limits domestic dryer exhaust duct to 35 feet; exception when extended per the dryer manufacturer's installation instructions and verified by the code official. Booster fans \"shall be electrically interlocked with the clothes dryer or the appliance power source to prevent clothes dryer operation in the event of booster fan operation failure\"; label text: \"This clothes dryer exhaust system is equipped with a booster fan for safe operation. Should this clothes dryer fail to operate, check booster fan for operation. Service and clean as necessary.\"",
+      "source_url": "https://www.columbus.gov/files/sharedassets/city/v/2/building-and-zoning/cics/cic-14-domestic-clothes-dryer-exhaust-2026.pdf",
+      "source_title": "Construction Industry Communication #14: Domestic Clothes Dryer Exhaust (City of Columbus)"
+    }
+  ],
+  "real_questions": [
+    "Is cleaning the lint trap every load enough?",
+    "Do I really need to clean the vent every year if I live alone?",
+    "How do I know the duct is clogged without taking it apart?",
+    "Can I clean it myself or do I need a pro?",
+    "Does a new dryer fix slow drying?"
+  ],
+  "original_asset": "A pick-your-interval table built from the published intervals (NFPA/GE/PNNL/UL yearly; Whirlpool one to two years; USFA 2007 every couple of years, shorter for long vents, stacked or older dryers), plus a worked equivalent-length check using PNNL's 35 ft minus 2.5 ft per 45-degree and 5 ft per 90-degree bend.",
+  "cautions": [
+    "Unplug the dryer (and for gas dryers, do not disturb the gas connection) before disconnecting the duct; reconnect before use.",
+    "Do not put a screen over the outdoor opening.",
+    "The 2007 USFA report's 25-foot vent length reflects an older code; use PNNL's 35-foot figure or the manufacturer's chart.",
+    "Local code and the manufacturer's chart govern; the per-bend deductions are the general rule PNNL states."
+  ],
+  "sources": {
+    "https://www.energy.gov/sites/prod/files/2016/06/f32/NFPA_DryerWasherSafetyTips.pdf": "Clothes Dryer & Washing Machine Safety (NFPA)",
+    "https://products.geappliances.com/appliance/gea-support-search-content?contentId=36348": "Dryer - How to Clean Exhaust / Vent Duct (GE Appliances)",
+    "https://producthelp.whirlpool.com/Laundry/Dryers/Dryer_Product_Assistance/How_to_check_venting": "How to Check Venting (Whirlpool Product Help)",
+    "https://www.manualsdir.com/manuals/221673/whirlpool-8299699.html?page=7": "Checking your vent - Whirlpool 8299699 User Manual",
+    "https://basc.pnnl.gov/resource-guides/proper-clothes-dryer-venting": "Proper Clothes Dryer Venting (Building America Solution Center, PNNL)",
+    "https://www.cpsc.gov/s3fs-public/5022.pdf": "Overheated Clothes Dryers Can Cause Fires (CPSC Publication 5022)",
+    "https://www.govinfo.gov/content/pkg/GOVPUB-HS5_200-PURL-gpo634/pdf/GOVPUB-HS5_200-PURL-gpo634.pdf": "Clothes Dryer Fires in Residential Buildings (U.S. Fire Administration, Topical Fire Research Series, January 2007)",
+    "https://www.ul.com/news/mitigating-clothes-dryer-fires": "Mitigating Clothes Dryer Fires (UL Solutions)",
+    "https://www.columbus.gov/files/sharedassets/city/v/2/building-and-zoning/cics/cic-14-domestic-clothes-dryer-exhaust-2026.pdf": "Construction Industry Communication #14: Domestic Clothes Dryer Exhaust (City of Columbus)"
+  }
+}

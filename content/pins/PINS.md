@@ -2,7 +2,7 @@
 
 이 파일은 자동 생성됩니다 (`generator/make_pin.py --manifest`). 수동 편집해도 다음 실행 때 덮어써집니다.
 
-핀 67개 준비됨 · 게시 완료 66개(수동 38 · API 28) · 대기 1개
+핀 68개 준비됨 · 게시 완료 67개(수동 38 · API 29) · 대기 1개
 
 ## 게시 방식
 
@@ -21,7 +21,7 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
 
 ## 보드: Cleaning & Organization
 
-(13개)
+(14개)
 
 - [x] **The 15-Minute Weekly Home Reset: A Simple Routine That Keeps Your House Under Control**
   - 이미지: `content/pins/15-minute-weekly-home-reset.png`
@@ -83,10 +83,15 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
   - 링크: https://www.hearth-habit.com/2026/11/why-does-my-shower-grout-turn-pink-or.html
   - 설명: Pink grout film is a bacterium that feeds on soap residue, and black spots are mold. Here's why both return within days and the fan and drying fixes that work.
 
-- [ ] **Why Does My Bathroom Exhaust Fan Leave the Mirror Fogged Anyway?**
+- [x] **Why Does My Bathroom Exhaust Fan Leave the Mirror Fogged Anyway?**
   - 이미지: `content/pins/bathroom-fan-runs-mirror-still-fogs.png`
   - 링크: https://www.hearth-habit.com/2026/12/why-does-my-bathroom-exhaust-fan-leave.html
   - 설명: A fan can't keep a cold mirror clear mid-shower, but it should clear the room afterward. How to tell a weak fan from normal fog, and which fix to choose.
+
+- [ ] **How Often Should You Actually Clean the Dryer Vent, Not Just the Lint Trap?**
+  - 이미지: `content/pins/how-often-clean-dryer-vent-duct.png`
+  - 링크: https://www.hearth-habit.com/2026/12/how-often-should-you-actually-clean.html
+  - 설명: Lint screen every load; duct and outdoor hood once a year. Where Whirlpool and USFA allow longer, which setups need it sooner, and a 35-foot length check.
 
 ## 보드: Energy & Utility Savings
 

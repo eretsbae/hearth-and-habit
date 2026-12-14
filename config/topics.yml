@@ -1403,7 +1403,9 @@ topics:
   pinterest_pin_design: 2
 - title: How Long Can Cooked Food Stay in a Cooler When the Power Goes Out?
   pillar: kitchen-habits
-  status: pending
+  status: published
+  published_slug: cooked-food-cooler-power-outage
+  written_by: claude-code
 - title: Is It Safe to Use Rock Salt Near the Lawn and Garden Beds?
   pillar: yard-outdoor
   status: published

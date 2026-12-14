@@ -1,0 +1,122 @@
+{
+  "reader_situation": "The power is out, often in a winter storm, and the reader has a fridge full of cooked leftovers (soup, casseroles, rice, pasta). They have moved them, or plan to move them, into a cooler with ice and want to know how long the food stays safe there and how to tell if it went bad.",
+  "direct_answer": "A cooler has no fixed safe time. Cooked food in it stays safe as long as a thermometer shows the food at 40°F or below. Once the food has been above 40°F for 2 hours or more, it has to be thrown out, and reheating does not fix it.",
+  "consensus": [
+    "A closed refrigerator keeps food safe for about 4 hours without power; a full freezer about 48 hours and a half-full one about 24 hours",
+    "Keep fridge and freezer doors closed as much as possible",
+    "Move perishables to a cooler with ice or frozen gel packs when the outage runs long",
+    "Throw out perishable food that has been above 40°F for 2 hours or more",
+    "Never taste food to decide if it is safe; when in doubt, throw it out"
+  ],
+  "gaps": [
+    "Top results give fridge and freezer hours but never give a holding time for a cooler, because there isn't one: a cooler is only safe while a thermometer in it shows 40°F or below (Clemson)",
+    "The 4-hour figure is a fridge-without-power window; the 2-hour figure is time above 40°F. Readers mix them up, and Virginia Tech's keep/discard chart uses a 4-hour header while FDA and Clemson use 2 hours above 40°F for leftovers and casseroles; use the stricter 2 hours",
+    "Moving food to a cooler does not reset the clock: CDC says to throw out refrigerated leftovers after 4 hours without power or without a cold source, so the transfer has to happen before that point",
+    "Reheating does not rescue cooked food that sat warm: UNL says cooking kills Staphylococcus aureus but its toxin is very resistant to heat; SDSU says B. cereus's emetic toxin is heat stable up to 250°F and that toxin-destroying temperatures are never reached in a home kitchen",
+    "Snow and the back porch are not a fridge: Illinois Extension says not to put perishable food outside or use snow in coolers; Virginia Tech says it exposes food to animals and unsafe temperature fluctuations",
+    "Smell and look do not show safety: Clemson says foods may look and smell fine after 2 hours warm while bacteria multiply; the registry says pathogens generally do not change smell or taste",
+    "Practical check logic follows from the 2-hour rule: if a check shows food above 40°F and you can't show it was at or below 40°F within the past 2 hours, it has to go"
+  ],
+  "evidence": [
+    {
+      "claim": "Closed refrigerator and freezer holding times without power",
+      "detail": "\"If the doors stay closed, food will stay safe up to: 4 hours in a refrigerator, 48 hours in a full freezer, 24 hours in a half-full freezer.\"",
+      "source_url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html",
+      "source_title": "Keep Food Safe After a Disaster or Emergency | Food Safety | CDC"
+    },
+    {
+      "claim": "When to move refrigerated food into a cooler",
+      "detail": "\"If the power has been out for 4 hours, and a cooler and ice are available, put refrigerated perishable foods in the cooler. To keep them at 40°F or below, add ice or a cold source like frozen gel packs.\"",
+      "source_url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html",
+      "source_title": "Keep Food Safe After a Disaster or Emergency | Food Safety | CDC"
+    },
+    {
+      "claim": "Leftovers without a cold source are discarded after 4 hours",
+      "detail": "\"Throw out perishable food in your refrigerator (meat, fish, cut fruits and vegetables, eggs, milk, and leftovers) after 4 hours without power or without a cold source like ice.\"",
+      "source_url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html",
+      "source_title": "Keep Food Safe After a Disaster or Emergency | Food Safety | CDC"
+    },
+    {
+      "claim": "Check temperatures of food kept in coolers; preparation items",
+      "detail": "\"Check temperatures of food kept in coolers or your refrigerator with an added cold source. Throw out food that has thawed or is above 40°.\" Also: \"Freeze containers of water and gel packs to help keep food at 40°F or below.\" and \"Buy dry ice or block ice to keep food cold in the refrigerator if you think the power could be out for a long time.\" and \"Never taste food to know if it is safe to eat. When in doubt, throw it out.\" and \"Have a cooler and frozen gel packs ready in case you have to remove food from the refrigerator to keep it cold.\"",
+      "source_url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html",
+      "source_title": "Keep Food Safe After a Disaster or Emergency | Food Safety | CDC"
+    },
+    {
+      "claim": "FDA two-hour discard rule includes leftovers",
+      "detail": "\"Discard any perishable food (such as meat, poultry, fish, eggs or leftovers) that has been above 40° F for two hours or more.\" Also: \"The refrigerator will keep food cold for about 4 hours if it is unopened.\" and \"Have a refrigerator thermometer.\"",
+      "source_url": "https://www.fda.gov/food/food-safety-during-emergencies/power-outages-key-tips-consumers-about-food-safety",
+      "source_title": "Power Outages: Key Tips for Consumers About Food Safety | FDA"
+    },
+    {
+      "claim": "Clemson: cooler with thermometer; casseroles, stews, soups discarded after 2 hours above 40°F",
+      "detail": "\"If it appears the power will be off for more than six hours, transfer refrigerated perishable foods to an insulated cooler filled with ice or frozen gel packs. Keep a thermometer in the cooler to be sure the food stays at 40°F or below.\" Discard table header: \"The following foods should be discarded if kept over two hours at above 40°F\", listing \"Casseroles, stews, or soups\".",
+      "source_url": "https://hgic.clemson.edu/factsheet/food-safety-in-power-outages/",
+      "source_title": "Food Safety in Power Outages | Home & Garden Information Center"
+    },
+    {
+      "claim": "Clemson: looks and smell are not a safety test; opening lets cold escape",
+      "detail": "\"Never Taste Food to Determine Its Safety: Some foods may look and smell fine, but if they've been at room temperature longer than two hours, bacteria able to cause foodborne illness can begin to multiply very rapidly.\" Also: \"every time you open it, needed cold air escapes, causing the foods inside to reach unsafe temperatures.\" Also: \"Dry ice registers -216°F, so rubber gloves or tongs must be used when handling it.\"",
+      "source_url": "https://hgic.clemson.edu/factsheet/food-safety-in-power-outages/",
+      "source_title": "Food Safety in Power Outages | Home & Garden Information Center"
+    },
+    {
+      "claim": "Illinois Extension: coolers with ice blocks; never use snow or put food outside",
+      "detail": "\"Use coolers with lids and ice, ice packs, or ice blocks to store food.\" \"When power goes out in winter, do not place perishable food outside.\" \"Do not attempt to keep food cool by sticking it in snow, and avoid using snow to fill coolers, refrigerators, or freezers.\" \"Keep the door closed as much as possible and use perishable foods first.\"",
+      "source_url": "https://extension.illinois.edu/food-safety/power-outages",
+      "source_title": "Power Outages | Food Safety | Illinois Extension | Illinois"
+    },
+    {
+      "claim": "Virginia Tech: leftovers listed as discard; snow storage exposes food to animals and temperature swings",
+      "detail": "Chart header \"Exposed to temperatures over 40°F for 4 hours or more?\" with \"Leftovers (casserole, soup, pizza, pasta, rice, cooked vegetables, etc.)\" marked \"Discard\". \"storing your food outside in the snow to keep it cold, this can expose food to animals and unsafe temperature fluctuations\". \"Never taste food to determine whether it is still good to eat; when in doubt, throw it out!\" Also: \"consider leaving containers of water outside if you expect freezing conditions and use them as ice packs to keep your food cold for longer\"",
+      "source_url": "https://pubs.ext.vt.edu/FST/fst-518.html",
+      "source_title": "Which Foods Should I Keep or Discard During a Power Outage? | VCE Publications | Virginia Tech"
+    },
+    {
+      "claim": "Cooking kills Staph aureus but not its toxin",
+      "detail": "\"Thorough cooking destroys the Staphylococcus aureus bacteria, but the toxin is very resistant to heat, refrigeration, and freezing.\"",
+      "source_url": "https://food.unl.edu/staphylococcus-aureus",
+      "source_title": "Staphylococcus aureus | UNL Food | Nebraska"
+    },
+    {
+      "claim": "Home reheating cannot destroy heat-stable toxins",
+      "detail": "B. cereus \"emetic toxin (cereulide) is heat stable up to 121°C (250°F)\". \"The thermal application needed to destroy the heat stabile toxins will most likely never be attained in a residential setting and could be considered unsafe.\"",
+      "source_url": "https://extension.sdstate.edu/re-heating-and-re-eating-food",
+      "source_title": "Re-heating and Re-eating Food"
+    },
+    {
+      "claim": "Times assume the door stays closed; food above 40°F cannot be saved",
+      "detail": "\"It is important to note that these times are based on a closed refrigerator or freezer!\" \"food that has been refrigerated or frozen that then reaches above 40°F cannot be saved because it can cause foodborne illness\"",
+      "source_url": "https://extension.umd.edu/resource/am-i-losing-refrigerator-full-food-after-power-outage-fs-2025-0791",
+      "source_title": "Am I Losing a Refrigerator Full of Food After a Power Outage? (FS-2025-0791) | University of Maryland Extension"
+    }
+  ],
+  "real_questions": [
+    "How long will leftovers last in a cooler with ice?",
+    "Can I just put the food outside in the snow?",
+    "If I reheat the soup to boiling, is it safe again?",
+    "The fridge was off 6 hours but the food still feels cold — can I keep it?",
+    "Does time in the cooler count against the 3-4 day leftover limit?"
+  ],
+  "original_asset": {
+    "type": "decision_table",
+    "spec": "Cooler check log rule: a decision table by what the thermometer shows and when the food was last confirmed at or below 40°F, plus a worked example of the 2-hour budget arithmetic (last good reading time + 2 hours = discard deadline), built from FDA/Clemson 2-hour rule and CDC 4-hour fridge rule."
+  },
+  "cautions": [
+    "Never tell readers to judge by smell, look or taste",
+    "Reheating does not make food that sat warm safe (heat-stable toxins)",
+    "Don't use snow or outdoor storage",
+    "Dry ice needs gloves or tongs",
+    "Use the stricter 2-hour rule for cooked leftovers"
+  ],
+  "sources": {
+    "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html": "Keep Food Safe After a Disaster or Emergency | Food Safety | CDC",
+    "https://www.fda.gov/food/food-safety-during-emergencies/power-outages-key-tips-consumers-about-food-safety": "Power Outages: Key Tips for Consumers About Food Safety | FDA",
+    "https://hgic.clemson.edu/factsheet/food-safety-in-power-outages/": "Food Safety in Power Outages | Home & Garden Information Center",
+    "https://extension.illinois.edu/food-safety/power-outages": "Power Outages | Food Safety | Illinois Extension | Illinois",
+    "https://pubs.ext.vt.edu/FST/fst-518.html": "Which Foods Should I Keep or Discard During a Power Outage? | VCE Publications | Virginia Tech",
+    "https://food.unl.edu/staphylococcus-aureus": "Staphylococcus aureus | UNL Food | Nebraska",
+    "https://extension.sdstate.edu/re-heating-and-re-eating-food": "Re-heating and Re-eating Food",
+    "https://extension.umd.edu/resource/am-i-losing-refrigerator-full-food-after-power-outage-fs-2025-0791": "Am I Losing a Refrigerator Full of Food After a Power Outage? (FS-2025-0791) | University of Maryland Extension"
+  }
+}

@@ -2,7 +2,7 @@
 
 이 파일은 자동 생성됩니다 (`generator/make_pin.py --manifest`). 수동 편집해도 다음 실행 때 덮어써집니다.
 
-핀 68개 준비됨 · 게시 완료 67개(수동 38 · API 29) · 대기 1개
+핀 69개 준비됨 · 게시 완료 68개(수동 38 · API 30) · 대기 1개
 
 ## 게시 방식
 
@@ -88,7 +88,7 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
   - 링크: https://www.hearth-habit.com/2026/12/why-does-my-bathroom-exhaust-fan-leave.html
   - 설명: A fan can't keep a cold mirror clear mid-shower, but it should clear the room afterward. How to tell a weak fan from normal fog, and which fix to choose.
 
-- [ ] **How Often Should You Actually Clean the Dryer Vent, Not Just the Lint Trap?**
+- [x] **How Often Should You Actually Clean the Dryer Vent, Not Just the Lint Trap?**
   - 이미지: `content/pins/how-often-clean-dryer-vent-duct.png`
   - 링크: https://www.hearth-habit.com/2026/12/how-often-should-you-actually-clean.html
   - 설명: Lint screen every load; duct and outdoor hood once a year. Where Whirlpool and USFA allow longer, which setups need it sooner, and a 35-foot length check.
@@ -253,7 +253,7 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
 
 ## 보드: Kitchen & Food Habits
 
-(13개)
+(14개)
 
 - [x] **Why Bread Goes Moldy Faster in Summer (It's Not the Heat Alone)**
   - 이미지: `content/pins/why-bread-molds-faster-in-summer.png`
@@ -319,6 +319,11 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
   - 이미지: `content/pins/fridge-freezer-storage-chart-how-long-food-lasts.png`
   - 링크: https://www.hearth-habit.com/2026/11/fridge-and-freezer-storage-chart-how.html
   - 설명: Fridge days and freezer months for meat, seafood, eggs, dairy and leftovers in one chart, plus a power-outage keep-or-toss table and a dated label example.
+
+- [ ] **How Long Can Cooked Food Stay in a Cooler When the Power Goes Out?**
+  - 이미지: `content/pins/cooked-food-cooler-power-outage.png`
+  - 링크: https://www.hearth-habit.com/2026/12/how-long-can-cooked-food-stay-in-cooler.html
+  - 설명: Cooked food in a cooler stays safe while a thermometer shows 40°F or below. Here's the 2-hour budget, why reheating won't save it, and why snow fails.
 
 ## 보드: Yard & Outdoor Basics
 

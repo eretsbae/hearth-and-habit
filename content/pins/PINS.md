@@ -2,7 +2,7 @@
 
 이 파일은 자동 생성됩니다 (`generator/make_pin.py --manifest`). 수동 편집해도 다음 실행 때 덮어써집니다.
 
-핀 69개 준비됨 · 게시 완료 68개(수동 38 · API 30) · 대기 1개
+핀 70개 준비됨 · 게시 완료 69개(수동 38 · API 31) · 대기 1개
 
 ## 게시 방식
 
@@ -320,14 +320,14 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
   - 링크: https://www.hearth-habit.com/2026/11/fridge-and-freezer-storage-chart-how.html
   - 설명: Fridge days and freezer months for meat, seafood, eggs, dairy and leftovers in one chart, plus a power-outage keep-or-toss table and a dated label example.
 
-- [ ] **How Long Can Cooked Food Stay in a Cooler When the Power Goes Out?**
+- [x] **How Long Can Cooked Food Stay in a Cooler When the Power Goes Out?**
   - 이미지: `content/pins/cooked-food-cooler-power-outage.png`
   - 링크: https://www.hearth-habit.com/2026/12/how-long-can-cooked-food-stay-in-cooler.html
   - 설명: Cooked food in a cooler stays safe while a thermometer shows 40°F or below. Here's the 2-hour budget, why reheating won't save it, and why snow fails.
 
 ## 보드: Yard & Outdoor Basics
 
-(11개)
+(12개)
 
 - [x] **Low-Maintenance Lawn Care: The Bare-Minimum Yearly Schedule**
   - 이미지: `content/pins/low-effort-lawn-care-bare-minimum.png`
@@ -383,3 +383,8 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
   - 이미지: `content/pins/rock-salt-near-lawn-and-garden-beds.png`
   - 링크: https://www.hearth-habit.com/2026/11/is-it-safe-to-use-rock-salt-near-lawn.html
   - 설명: Not really. Rock salt hurts plants as spray and as salty meltwater in the soil. Six steps keep it out of beds, plus how many gallons a 6-inch spring flush takes.
+
+- [ ] **Why Does My Lawn Have Brown Circles After the Snow Melts?**
+  - 이미지: `content/pins/lawn-brown-circles-after-snow-melts.png`
+  - 링크: https://www.hearth-habit.com/2026/12/why-does-my-lawn-have-brown-circles.html
+  - 설명: Brown circles after snowmelt are usually snow mold, and most regrow. How to tell it from voles, dog spots, and winterkill, and why spring fungicide won't help.

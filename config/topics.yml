@@ -1425,7 +1425,49 @@ topics:
   pinterest_pin_design: 2
 - title: Why Does My Lawn Have Brown Circles After the Snow Melts?
   pillar: yard-outdoor
+  status: published
+  season_months:
+  - 3
+  - 4
+  published_slug: lawn-brown-circles-after-snow-melts
+  written_by: claude-code
+- title: Why Does My Sump Pump Run Every Few Minutes When It Hasn't Rained?
+  pillar: home-maintenance
   status: pending
   season_months:
   - 3
   - 4
+- title: Why Does Frost Form on the Inside of My Attic Roof Sheathing in Winter?
+  pillar: home-maintenance
+  status: pending
+  season_months:
+  - 1
+  - 2
+- title: How Often Should You Flush a Tank Water Heater, and What Happens If You Never Do?
+  pillar: home-maintenance
+  status: pending
+- title: Why Does My Washing Machine Leave Gray Lint Spots on Dark Clothes?
+  pillar: cleaning-organization
+  status: pending
+- title: How Long Can You Leave Wet Laundry in the Washer Before It Has to Be Rewashed?
+  pillar: cleaning-organization
+  status: pending
+- title: Is It Cheaper to Wash Clothes in Cold Water, and Does It Still Get Them Clean?
+  pillar: energy-savings
+  status: pending
+- title: How Much Does a Second Refrigerator in the Garage Really Cost to Run?
+  pillar: energy-savings
+  status: pending
+- title: How Long Does Homemade Chicken Stock Keep in the Fridge Before It's Unsafe?
+  pillar: kitchen-habits
+  status: pending
+- title: Why Does My Stainless Steel Pan Get Rainbow Stains, and Are They Safe?
+  pillar: kitchen-habits
+  status: pending
+- title: When Is the Soil Warm Enough to Plant Vegetable Seeds Outdoors in Spring?
+  pillar: yard-outdoor
+  status: pending
+  season_months:
+  - 3
+  - 4
+  - 5

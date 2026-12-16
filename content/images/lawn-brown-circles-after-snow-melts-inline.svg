@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#F6EFE6"/>
+  <text x="600" y="80" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="38" fill="#2E2A24">Snow mold patch width (UMN Extension)</text>
+  <text x="160" y="170" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#2E2A24">Pink snow mold: 2 to 8 inches</text>
+  <rect x="213" y="190" width="160" height="56" rx="10" fill="#B85C38"/>
+  <text x="400" y="320" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#2E2A24">Gray snow mold: 1 inch to 3 feet</text>
+  <rect x="187" y="340" width="933" height="56" rx="10" fill="#5C6E58"/>
+  <line x1="373" y1="186" x2="373" y2="470" stroke="#D9A441" stroke-width="6" stroke-dasharray="14 10"/>
+  <line x1="160" y1="470" x2="1120" y2="470" stroke="#2E2A24" stroke-width="4"/>
+  <line x1="160" y1="460" x2="160" y2="490" stroke="#2E2A24" stroke-width="4"/>
+  <line x1="480" y1="460" x2="480" y2="490" stroke="#2E2A24" stroke-width="4"/>
+  <line x1="800" y1="460" x2="800" y2="490" stroke="#2E2A24" stroke-width="4"/>
+  <line x1="1120" y1="460" x2="1120" y2="490" stroke="#2E2A24" stroke-width="4"/>
+  <text x="160" y="525" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#2E2A24">0</text>
+  <text x="480" y="525" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#2E2A24">1 ft</text>
+  <text x="800" y="525" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#2E2A24">2 ft</text>
+  <text x="1120" y="525" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#2E2A24">3 ft</text>
+  <text x="393" y="580" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#2E2A24">Past 8 inches: outside UMN's pink range</text>
+</svg>

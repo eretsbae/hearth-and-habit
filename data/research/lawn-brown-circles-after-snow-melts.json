@@ -1,0 +1,61 @@
+{
+  "reader_situation": "A homeowner in a snowy region sees round brown or straw-colored patches, or winding dead trails, in the lawn as the snow melts and wants to know what caused them, whether the grass is dead, and what to do now.",
+  "direct_answer": "Round, matted, straw-colored patches that appear as snow melts are usually snow mold, a fungus that grows under snow on ground that isn't fully frozen. Usually only the leaves are killed and the crowns survive, so gentle raking and patience is the fix; spring fungicide is not. Winding trails are voles, brown low spots may be winterkill, and spots where the dog goes are urine.",
+  "consensus": [
+    "Snow mold causes circular patches after snowmelt",
+    "There are gray and pink snow molds",
+    "Rake the matted grass and it usually recovers",
+    "Prevent with fall mowing, no late heavy nitrogen, leaf removal",
+    "Reseed areas that don't recover"
+  ],
+  "gaps": [
+    "Patch width separates the two snow molds only partly: UMN gives pink 2 to 8 inches and gray 1 inch to 3 feet, so a patch wider than 8 inches is outside pink's range, but a small patch could be either; color, border and sclerotia decide",
+    "Gray snow mold usually kills leaves only; crowns stay alive, which is why most patches regrow",
+    "Fungicides for snow mold are fall preventives; USU says they are not useful as a curative treatment, so spraying after melt doesn't fix existing patches",
+    "Vole damage is not circles but trails about 2 inches wide and sometimes many feet long, and it fills in with spring growth",
+    "Snow piles and drifts are prone to snow mold; don't throw or pile snow on problem areas",
+    "Brown low spots with poor drainage point to winterkill (crown hydration in late winter or early spring), which needs a plug test, not raking",
+    "Purdue's plug test: cut plugs from damaged and healthy areas, keep them watered in a sunny window, and watch for regrowth (their example grew one week indoors)",
+    "Dog urine spots need water to dilute salts; dead sod is cut out with 0.5 to 1 inch of soil and reseeded, with perennial ryegrass more effective than Kentucky bluegrass for spot seeding"
+  ],
+  "evidence": [
+    {"claim": "Snow mold conditions and appearance", "detail": "Extended snow cover on ground that is not completely frozen is conducive to snow molds; circular, straw-colored patches appear as snow melts; pink or gray fungal growth over the patch or on the edge", "source_url": "https://yardandgarden.extension.iastate.edu/encyclopedia/snow-mold", "source_title": "Snow Mold (Iowa State University Extension)"},
+    {"claim": "Snow mold patch sizes and sclerotia (ISU)", "detail": "Gray snow mold patches a few inches to a few feet in diameter; pink snow mold patches less than six inches across; gray snow mold forms small, pinhead-sized round sclerotia on leaves and crowns; patches can keep enlarging if the grass remains cool and wet; raking the affected areas gently can help dry them out and prevent further fungal growth; prevention: avoid excess fall nitrogen, mow at the recommended height in fall, keep thatch to 1/2 inch or less, rake leaves, use snow fences or spread out large snow piles so they melt", "source_url": "https://yardandgarden.extension.iastate.edu/encyclopedia/snow-mold", "source_title": "Snow Mold (Iowa State University Extension)"},
+    {"claim": "Snow mold recovery and prevention (ISU)", "detail": "Damage is usually not serious; affected areas green up, though more slowly than the rest of the lawn; gently raking affected areas may help dry them out and prevent further fungal growth; areas that don't green up will need to be overseeded; avoid excess fall nitrogen, mow until fall growth stops, remove leaves, don't throw or pile snow on problem areas", "source_url": "https://yardandgarden.extension.iastate.edu/faq/why-arent-snow-covered-lawn-areas-greening-spring", "source_title": "Why aren't snow-covered lawn areas greening up in the spring? (Iowa State)"},
+    {"claim": "Pink and gray snow mold features (UMN)", "detail": "Pink snow mold: round patches of tan to gray matted down grass, 2 to 8 inches wide; appear pale pink in the sun and may have a gray border. Gray snow mold: round gray patches of matted grass, 1 inch to 3 feet wide; silvery-gray and brittle when dry; cobweb-like fungal growth in wet conditions; tan to dark brown hard balls the size of bee-bees on blades. Disease occurs in wet conditions at close to freezing temperatures, early spring most common", "source_url": "https://apps.extension.umn.edu/garden/diagnose/plant/turf/circular.html", "source_title": "What's wrong with my plant? Distinct circular patches (University of Minnesota Extension)"},
+    {"claim": "Gray snow mold usually infects leaves; fungicides are preventive only (USU)", "detail": "Spots range from 1 inch to 2-3 feet; circular patches visible after snowmelt; white to gray mycelium disappears after drying; typically only leaves are infected and plants regrow as soon as temperatures rise; sclerotia oversummer and cause new infections the following fall in the same location; mow until late fall; avoid compacted snow and large piles; fungicides applied in fall; these fungicides are not useful as a curative treatment", "source_url": "https://extension.usu.edu/planthealth/ipm/notes_orn/list-turf/d_gray-snow-mold.php", "source_title": "Gray Snow Mold (Utah State University Extension)"},
+    {"claim": "Snow mold usually kills only leaves (ISU 1996)", "detail": "Usually only the leaves are killed and the plant crowns are still alive; winter injury is a further possibility; if brown areas do not respond to water and fertilizer, reseeding may be necessary; avoid lush green growth going into winter and no fertilizing after September", "source_url": "https://yardandgarden.extension.iastate.edu/article/1996/5-3-1996/brown.html", "source_title": "Spring Is Here, But Why Is My Lawn Still Brown? (Iowa State, 1996)"},
+    {"claim": "Vole trails after snowmelt (Purdue)", "detail": "Surface runways revealed by melting snow measure about 2 inches wide and sometimes many feet in length; voles are active in winter under snow; the runs do not significantly damage the turfgrass; with spring growth these paths fill in; mow tall grasses in fall so they don't create vole habitat", "source_url": "https://turf.purdue.edu/melting-snow-reveals-tiny-trails", "source_title": "Melting Snow Reveals Tiny Trails (Purdue Turfgrass Science)"},
+    {"claim": "Winter damage to lawns (Illinois)", "detail": "Vole damage appears as runways or winding trails of damaged grass; lawns usually fill in as conditions warm in spring, severe damage may require some overseeding; areas receiving drifting snow or piles of deposited snow are prone to snow mold; mow lawns at a final height of about two inches", "source_url": "https://extension.illinois.edu/lawns/preventing-winter-damage-lawns", "source_title": "Preventing Winter Damage to Lawns (University of Illinois Extension)"},
+    {"claim": "Dog urine spots (CSU)", "detail": "Concentrated deposits can injure or kill the turfgrass in that spot; the turf may or may not be dead; increase irrigation amount and/or frequency to dilute salts; the only product that can neutralize urine's effects is water; dead sod and 0.5-1 inch of soil can be removed; spot seed with Kentucky bluegrass (marginally effective) or perennial ryegrass (more effective)", "source_url": "https://extension.colostate.edu/resource/dog-urine-damage-on-lawns-causes-cures-and-prevention", "source_title": "Dog Urine Damage on Lawns: Causes, Cures, and Prevention (CSU Extension)"},
+    {"claim": "Winterkill locations and plug test (Purdue)", "detail": "Low spots with poor drainage are among susceptible areas; crown hydration: plant cells rupture after a thaw and the plant dies, most common in late winter and early spring; written for Indiana; crown survival is critical to winter survival; take plugs from damaged and healthy areas, place in a sunny window or under lights, keep them watered and watch for recovery (figure example grown indoors for one week); tall fescue and perennial ryegrass are more successful than Kentucky bluegrass for spring seeding; consider seeding before the ground completely thaws; seed planted now lies dormant until soil temperatures warm in April; rake small areas to get seed-soil contact", "source_url": "https://turf.purdue.edu/cool-season-turf-winterkill-potential-losses-and-a-pathway-to-recovery/", "source_title": "Cool-Season Turf Winterkill: Potential Losses and a Pathway to Recovery (Purdue)"},
+    {"claim": "Winterkill: snowmelt pooling in low areas (Penn State)", "detail": "Poorly drained soils that retain excessive moisture enhance susceptibility; melting snow can move to low lying areas and freeze, resulting in severe damage; turf can look normal after ice melts, giving a false sense of recovery", "source_url": "https://turfpestlab.psu.edu/pest-profiles/winterkill", "source_title": "Winterkill (Penn State Turfgrass Pest Diagnostic Lab)"}
+  ],
+  "real_questions": [
+    "Will the brown circles come back on their own?",
+    "Should I spray fungicide on snow mold in spring?",
+    "Are these circles dead grass or dormant?",
+    "What are the winding dead lines in my lawn after the snow?",
+    "Should I rake the matted patches?",
+    "Is snow mold dangerous to pets or people?"
+  ],
+  "original_asset": {"type": "decision_table", "spec": "Symptom-to-cause table: shape, width, color and location from UMN, ISU, USU, Purdue, CSU, Penn State, with the first test and the spring action for each; plus the 8-inch line from UMN's pink snow mold maximum (2 to 8 inches) versus gray's 1 inch to 3 feet, shown as a width diagram."},
+  "cautions": [
+    "Don't recommend spring fungicide; USU says snow mold fungicides are not curative",
+    "No health claims about snow mold and people or pets (not in sources)",
+    "Ice-cover day counts in Purdue and Penn State disagree and are for golf turf species; leave them out",
+    "Don't fertilize heavily to force green-up claims not sourced; keep to sources' raking/overseeding"
+  ],
+  "sources": {
+    "https://yardandgarden.extension.iastate.edu/encyclopedia/snow-mold": "Snow Mold (Iowa State University Extension)",
+    "https://yardandgarden.extension.iastate.edu/faq/why-arent-snow-covered-lawn-areas-greening-spring": "Why aren't snow-covered lawn areas greening up in the spring? (Iowa State)",
+    "https://apps.extension.umn.edu/garden/diagnose/plant/turf/circular.html": "What's wrong with my plant? Distinct circular patches (University of Minnesota Extension)",
+    "https://extension.usu.edu/planthealth/ipm/notes_orn/list-turf/d_gray-snow-mold.php": "Gray Snow Mold (Utah State University Extension)",
+    "https://yardandgarden.extension.iastate.edu/article/1996/5-3-1996/brown.html": "Spring Is Here, But Why Is My Lawn Still Brown? (Iowa State, 1996)",
+    "https://turf.purdue.edu/melting-snow-reveals-tiny-trails": "Melting Snow Reveals Tiny Trails (Purdue Turfgrass Science)",
+    "https://extension.illinois.edu/lawns/preventing-winter-damage-lawns": "Preventing Winter Damage to Lawns (University of Illinois Extension)",
+    "https://extension.colostate.edu/resource/dog-urine-damage-on-lawns-causes-cures-and-prevention": "Dog Urine Damage on Lawns: Causes, Cures, and Prevention (CSU Extension)",
+    "https://turf.purdue.edu/cool-season-turf-winterkill-potential-losses-and-a-pathway-to-recovery/": "Cool-Season Turf Winterkill: Potential Losses and a Pathway to Recovery (Purdue)",
+    "https://turfpestlab.psu.edu/pest-profiles/winterkill": "Winterkill (Penn State Turfgrass Pest Diagnostic Lab)"
+  }
+}

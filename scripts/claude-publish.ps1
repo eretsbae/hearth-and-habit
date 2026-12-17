@@ -14,6 +14,11 @@
 # Task: hearth_publish_mwf (Mon/Wed/Fri 20:43 local), registered by
 # scripts/register-claude-publish.ps1. Logs: logs/claude-publish/ (git-ignored).
 #
+# Login wait (2026-12-17): before taking run.lock, wait up to 30 min for the claude
+# CLI login (company\tools\claude-auth-wait\wait_claude_auth.ps1); still logged out
+# -> exit 1 without starting claude. No retry of the claude run (finalize pushes).
+# Approval: C:\workspace\company\decisions\2026-12-17-drive-expert-link.md (R4).
+#
 # Usage (manual run, any PowerShell):
 #   powershell -NoProfile -ExecutionPolicy Bypass -File C:\workspace\hearth-and-habit\scripts\claude-publish.ps1
 #   ... -DryRun     prepare the worktree and print the command, do not start claude
@@ -40,6 +45,18 @@ function Log([string]$m) { [IO.File]::AppendAllText($log, ((Get-Date -Format 's'
 $extra = @("$env:USERPROFILE\.local\bin", "$env:LOCALAPPDATA\Programs\Python\Python312", "$env:LOCALAPPDATA\Programs\Python\Python312\Scripts")
 $env:PATH = (($extra | Where-Object { Test-Path $_ }) -join ';') + ';' + $env:PATH
 $env:PYTHONIOENCODING = 'utf-8'
+
+# Login wait (see the header note). One call, before run.lock, never on -DryRun.
+# Wait script missing -> run as before. It only reads `claude auth status`.
+$authWait  = 'C:\workspace\company\tools\claude-auth-wait\wait_claude_auth.ps1'
+$psExe     = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+$claudeAbs = Join-Path $env:USERPROFILE '.local\bin\claude.exe'
+if (-not $DryRun -and (Test-Path -LiteralPath $authWait) -and (Test-Path -LiteralPath $claudeAbs)) {
+    $aw = & $psExe -NoProfile -ExecutionPolicy Bypass -File $authWait -MaxMinutes 30 -IntervalSec 300 -ClaudeCmd $claudeAbs 2>&1
+    $awRc = $LASTEXITCODE
+    foreach ($l in @($aw)) { Log "[authwait] $l" }
+    if ($awRc -ne 0) { Log "[exit] rc=1 authwait: still logged out after 30 min, claude not started"; exit 1 }
+}
 
 $lock = Join-Path $logDir 'run.lock'
 if (Test-Path $lock) {

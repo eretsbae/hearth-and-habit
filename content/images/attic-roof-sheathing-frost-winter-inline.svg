@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect x="0" y="0" width="1200" height="630" fill="#F6EFE6"/>
+  <text x="600" y="72" font-family="Helvetica, Arial, sans-serif" font-size="38" fill="#2E2A24" text-anchor="middle">Where attic frost comes from</text>
+  <!-- roof deck -->
+  <polygon points="140,420 600,130 1060,420 1030,420 600,160 170,420" fill="#B85C38"/>
+  <!-- frost on underside -->
+  <polyline points="190,410 600,170 1010,410" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-dasharray="14 8"/>
+  <!-- ceiling / attic floor -->
+  <rect x="170" y="420" width="860" height="18" fill="#5C6E58"/>
+  <!-- insulation -->
+  <rect x="170" y="396" width="860" height="24" fill="#E4C7B2"/>
+  <!-- living space -->
+  <rect x="170" y="438" width="860" height="130" fill="#EADBC8"/>
+  <!-- chimney -->
+  <rect x="770" y="200" width="44" height="238" fill="#8C5A3C"/>
+  <!-- plumbing stack -->
+  <rect x="430" y="300" width="14" height="138" fill="#6F6A62"/>
+  <!-- gaps / warm air arrows -->
+  <g fill="none" stroke="#D9A441" stroke-width="6" stroke-linecap="round">
+    <path d="M300 520 L300 380"/>
+    <path d="M437 520 L437 330"/>
+    <path d="M792 520 L792 400 M830 410 L830 330"/>
+    <path d="M610 520 L610 300"/>
+  </g>
+  <g fill="#D9A441">
+    <polygon points="288,384 300,360 312,384"/>
+    <polygon points="425,334 437,310 449,334"/>
+    <polygon points="818,334 830,310 842,334"/>
+    <polygon points="598,304 610,280 622,304"/>
+  </g>
+  <!-- bath fan box -->
+  <rect x="278" y="420" width="44" height="18" fill="#2E2A24"/>
+  <!-- light fixture -->
+  <circle cx="610" cy="446" r="12" fill="#2E2A24"/>
+  <!-- labels -->
+  <text x="600" y="118" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#2E2A24" text-anchor="middle">Frost on cold roof deck</text>
+  <text x="285" y="500" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#2E2A24">Gap at bath fan</text>
+  <text x="455" y="330" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#2E2A24">Gap at pipe</text>
+  <text x="625" y="295" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#2E2A24">Gap at light</text>
+  <text x="850" y="370" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#2E2A24">Chimney gap</text>
+  <text x="600" y="600" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#2E2A24" text-anchor="middle">Warm, moist house air leaks up</text>
+</svg>

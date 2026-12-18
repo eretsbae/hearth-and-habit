@@ -1,0 +1,130 @@
+{
+  "reader_situation": "A homeowner in a cold climate pokes into the attic in midwinter and finds white frost on the underside of the roof boards and on the nail tips, and wants to know whether the roof is leaking, whether it's dangerous, and what to fix.",
+  "direct_answer": "Frost on the attic side of the roof deck is moisture from warm indoor air that leaked or was vented into the attic, condensing and freezing on sheathing and nails colder than that air's dew point. The fix is to stop the moist air at the ceiling (and get any fan or dryer duct venting outdoors), not to add roof vents.",
+  "consensus": [
+    "Frost forms when moist air meets a surface colder than its dew point.",
+    "Indoor air leaking through the ceiling is the usual moisture source.",
+    "Frost becomes a problem when it melts (\"attic rain\"): wet insulation, stains, mold.",
+    "Bathroom fans should vent outdoors, not into the attic.",
+    "Air sealing matters more than adding vents."
+  ],
+  "gaps": [
+    "Where the frost is concentrated points to the leak: Travelers Canada separates localized frost (improperly sealed exhaust vents, attic hatches, fixture boxes) from generalized frost made worse by high indoor humidity; a building envelope specialist told CBC the heaviest buildup marks where the air is leaking.",
+    "A thin layer is not an emergency: Travelers says small amounts of frost are normal, and the CBC-interviewed specialist said less than a quarter inch probably won't cause problems.",
+    "Adding roof vents can make it worse: Travelers says attic rain is not a result of a lack of roof vents and extra venting may only make the problem worse; PNNL's guide says exhaust vent area should never exceed intake.",
+    "Chimneys and furnace flues can't be foamed: ENERGY STAR says codes usually require 1 inch clearance from metal flues and 2 inches from masonry chimneys to combustibles, sealed with aluminum flashing and high-temperature caulk.",
+    "Fibrous insulation stuffed into gaps does not air seal (PNNL), and Travelers says construction tapes are not adequate and will fail on the attic air barrier.",
+    "Some attic conditions call for a contractor first: ENERGY STAR lists fans and dryers venting into the attic, wet insulation, moldy rafters, knob-and-tube wiring, and many unsealed recessed lights; vermiculite must be tested before it is disturbed.",
+    "The 30-50% winter indoor humidity range (PNNL) lowers the dew point, but humidity control supports sealing rather than replacing it."
+  ],
+  "evidence": [
+    {
+      "claim": "Condensation forms on surfaces colder than the air's dew point, often as frost in cold weather; frost itself generally is not the problem, the melt is.",
+      "detail": "\"Condensation can occur on building materials when their surface temperatures drop below the dewpoint of the air\"; \"condensation often occurs as frost\"; \"Frost itself generally does not cause the issues discussed above.\" When it warms, \"the deposited moisture returns to a liquid state and this moisture must be safely stored by the material(s) until it can be dried.\"",
+      "source_url": "https://basc.pnnl.gov/resource-guides/condensation-control-attics-and-roofs-cold-weather",
+      "source_title": "Condensation Control in Attics and Roofs in Cold Weather (Building America Solution Center, PNNL)"
+    },
+    {
+      "claim": "Indoor air reaches the attic through holes in the air barrier, driven by a pressure difference; warm air's own buoyancy is enough.",
+      "detail": "\"A pressure differential is needed to force interior air through holes in the air barrier\"; \"Even the natural buoyancy of warm humid air within the building is enough to create this pressure differential.\" Unbalanced mechanical ventilation or leaky ducts installed in the attic can worsen it.",
+      "source_url": "https://basc.pnnl.gov/resource-guides/condensation-control-attics-and-roofs-cold-weather",
+      "source_title": "Condensation Control in Attics and Roofs in Cold Weather (Building America Solution Center, PNNL)"
+    },
+    {
+      "claim": "Repeated condensation damages wood sheathing; humidity of 30-50% in the heating season is the common recommendation.",
+      "detail": "\"Repeated episodes or long periods of condensation can cause serious structural damage due to rot, swelling, and delamination\" of OSB and plywood; moisture from condensation \"can quickly lead to mold growth.\" \"Reduce indoor air humidity. This lowers the dewpoint, which makes condensation less likely\"; \"Most sources recommend an indoor relative humidity of between 30% and 50% during the heating season.\"",
+      "source_url": "https://basc.pnnl.gov/resource-guides/condensation-control-attics-and-roofs-cold-weather",
+      "source_title": "Condensation Control in Attics and Roofs in Cold Weather (Building America Solution Center, PNNL)"
+    },
+    {
+      "claim": "Vent ratio and baffle guidance; seal leaks before insulating.",
+      "detail": "\"1 square foot of net free area (NFA) per 150 (up to 300) square feet of attic floor space\"; \"The exhaust vent area should never exceed the intake area\"; \"Baffles should maintain 2 inches of clearance between roof deck and top of insulation.\" \"Identify any sources of air leakage and seal those before insulating and installing finish materials.\"",
+      "source_url": "https://basc.pnnl.gov/resource-guides/condensation-control-attics-and-roofs-cold-weather",
+      "source_title": "Condensation Control in Attics and Roofs in Cold Weather (Building America Solution Center, PNNL)"
+    },
+    {
+      "claim": "Exhaust fans must not vent into the attic, and gaps around the fan housing leak moist air that can condense there.",
+      "detail": "\"Do not vent exhaust fans into the attic.\" Unsealed fans \"could also potentially allow warm, moisture-laden air into unconditioned attics where it can condense on cold surfaces.\" Bath fan: \"If gaps are larger than a half inch, they can be sealed from the attic side.\" \"Do not use pieces of fibrous insulation; this insulation does not air seal.\"",
+      "source_url": "https://basc.pnnl.gov/resource-guides/air-sealing-bathroom-and-kitchen-exhaust-fans",
+      "source_title": "Air Sealing Bathroom and Kitchen Exhaust Fans (Building America Solution Center, PNNL)"
+    },
+    {
+      "claim": "Attic frost is water vapor from moist indoor air escaping through the ceiling, collecting on the back of roof plywood and nail points; staining means a long-term problem.",
+      "detail": "\"The frost is the result of water vapor condensing.\" Cold surfaces such as \"the back side of roof plywood\" and nail points collect it. \"In almost all cases, moist indoor air is escaping through some portion of the ceiling,\" \"such as around chimney penetrations, dryer and bathroom ducting, and poorly sealed electrical fixtures in the ceiling.\" Frost \"may be uniformly distributed throughout the attic, with no obvious source of moisture.\" \"Water staining in this area can indicate a long-term problem.\" An energy rater with a blower door can depressurize the house and scan the ceiling with an infrared camera.",
+      "source_url": "https://yournorthernhome.cchrc.org/?p=488",
+      "source_title": "Attic Frosting (Your Northern Home, Cold Climate Housing Research Center)"
+    },
+    {
+      "claim": "Small frost is normal; attic rain is the rapid melt of excessive frost; localized vs generalized causes; more venting doesn't help.",
+      "detail": "\"small amounts of frost inside the attic space is normal and typically won't cause any issues.\" \"Attic rain is caused by the rapid melting of excessive ice/frost in the attic\" after \"a sudden increase in ambient air temperature or solar radiation.\" Localized causes: \"improperly sealed exhaust vents, attic access hatches and poly hats at fixture locations\"; generalized attic rain \"may be exacerbated by high humidity levels from inside the home.\" \"attic rain is not a result of a lack of roof vents\"; \"adding additional venting may only make the problem worse.\" \"Construction tapes are not adequate and will fail.\" HRV/ERV systems \"equalize pressures and improve the indoor air quality.\"",
+      "source_url": "https://travelerscanada.ca/prepare-prevent/home-warranty/managing-attic-rain",
+      "source_title": "Tips for Managing Rain in Your Attic in Your Home (Travelers Canada)"
+    },
+    {
+      "claim": "Leaked indoor air raises the attic air's dew point; nails and metal collect it first; first step is keeping vapor out.",
+      "detail": "Frost in the photos is on \"the roofing nails and on the plywood roof deck.\" \"In winter, the indoor air will have more humidity than outdoor air,\" and leaked air \"raises the dew point temperature of the attic air.\" Leak paths named: \"unsealed wiring penetrations,\" \"can lights,\" \"dropped soffits,\" and unsealed top plates. \"So, the first thing to do is keep the water vapor out of the attic.\" Trade publication (Allison Bailes, Nov 24, 2022).",
+      "source_url": "https://www.greenbuildingadvisor.com/article/why-is-there-frost-in-the-attic",
+      "source_title": "Why Is There Frost in the Attic? (Green Building Advisor)"
+    },
+    {
+      "claim": "Thickness and location guide: a thin layer is probably harmless; the heaviest buildup marks the leak.",
+      "detail": "Darrell Paul, a building envelope specialist with Qualistat Building Performance Consultants, told CBC's Calgary Homestretch: \"If you've got a little bit of frost, less than a quarter of an inch on the surface, it's probably not going to create any problems\"; \"if you see four, five, six inches of buildup, where the air is leaking is where the buildup is going to occur.\" A lot of moisture could mean \"several cups of water come out of your ceiling.\" Owners of homes \"within four years old\" may be able to use the builder or warranty provider. News report, Mar. 2, 2019.",
+      "source_url": "https://www.theweathernetwork.com/en/news/weather/forecasts/cold-weather-could-spring-surprise-attic-rain-on-homeowners",
+      "source_title": "Cold weather could spring surprise attic rain on homeowners (The Weather Network)"
+    },
+    {
+      "claim": "Flues and chimneys need metal flashing and high-temperature caulk, with clearance to combustibles.",
+      "detail": "\"The opening around a furnace or water heater flue or chimney can be a major source of warm air moving in the attic.\" \"building codes usually require 1 inch of clearance from metal flues (2 inches from masonry chimneys) to any combustible material, including insulation.\" \"These gaps should be sealed with lightweight aluminum flashing and special high-temperature (heat-resistant) caulk.\" Build a metal dam to keep insulation away from the pipe. Plumbing pipes: expanding foam or caulk depending on gap size.",
+      "source_url": "https://www.energystar.gov/saveathome/seal_insulate/do-it-yourself-guide/sealing-air-leaks-attic/furnace-flues",
+      "source_title": "Furnace Flues Require Special Sealing Techniques (ENERGY STAR)"
+    },
+    {
+      "claim": "Darkened or frosty insulation marks the small leaks; seal pipes and wires with foam or caulk.",
+      "detail": "\"Look for areas where the insulation is darkened\"; in winter, \"frosty areas in the insulation caused by warm, moist air condensing and then freezing\"; in warm weather \"you'll find water staining in these same areas.\" \"Use expanding foam or caulk to seal the openings around plumbing vent pipes and electrical wires.\" Dirty insulation \"is still okay to use.\"",
+      "source_url": "https://www.energystar.gov/saveathome/seal_insulate/do-it-yourself-guide/sealing-air-leaks-attic/small-gaps",
+      "source_title": "Foam or Caulk Small Gaps in Your Attic (ENERGY STAR)"
+    },
+    {
+      "claim": "Big holes first; vermiculite caution.",
+      "detail": "Look \"where walls (inner and outer) meet the attic floor, dropped soffits (dropped-ceiling areas), and behind or under attic kneewalls.\" \"your biggest savings will come from plugging the large ones.\" \"Look for dirty insulation — this indicates that air is moving through it.\" Over dropped soffits, insulation may need to be scooped out and replaced \"once the stud cavities have been plugged and the soffits covered.\" \"Some attics have vermiculite insulation, which may contain asbestos\"; don't disturb it until tested by an approved lab.",
+      "source_url": "https://www.energystar.gov/saveathome/seal_insulate/do-it-yourself-guide/sealing-air-leaks-attic",
+      "source_title": "Sealing Air Leaks: Attic (ENERGY STAR)"
+    },
+    {
+      "claim": "Conditions that call for a contractor before DIY sealing.",
+      "detail": "Consider hiring a contractor first if you find: \"Wet or damp insulation indicating a leaky roof\"; \"Moldy or rotted attic rafters or floor joists indicating moisture problems\"; \"Kitchen, bathroom, and clothes dryer vents that exhaust moist air directly into the attic space instead of outdoors\"; \"A history of ice dams in the winter (an indication of serious air leaks)\"; \"Little or no attic ventilation\"; \"Knob and tube wiring (pre-1930), which can be a fire hazard when in contact with insulation\"; many unsealed recessed \"can\" lights. DIY is reasonable \"if your attic is accessible and not too difficult to move around in.\"",
+      "source_url": "https://www.energystar.gov/saveathome/seal_insulate/do-it-yourself-guide/getting-started",
+      "source_title": "Getting Started (ENERGY STAR Seal and Insulate DIY Guide)"
+    }
+  ],
+  "real_questions": [
+    "Is frost on the attic nails normal or a sign of a roof leak?",
+    "Will adding more roof vents get rid of attic frost?",
+    "What happens when the attic frost melts?",
+    "Why did frost start after I added insulation or got a new house?",
+    "Should I scrape the frost off?"
+  ],
+  "original_asset": {
+    "type": "diagnostic_flow",
+    "spec": "A 'read the frost map' table: where the frost or sign shows up (one spot over the bath, over the hatch, around a pipe/chimney, over wall tops, even everywhere, under 1/4 inch vs inches thick) -> likely moisture path -> what to do and with what material, built from CCHRC, Travelers Canada, ENERGY STAR (flue clearance 1 in/2 in, foam vs flashing), PNNL (fan gaps >1/2 inch, 30-50% RH) and the CBC-interviewed specialist's thickness guide."
+  },
+  "cautions": [
+    "Never foam or caulk with ordinary sealant against a flue or chimney; 1 in / 2 in clearance and metal flashing with high-temperature caulk (ENERGY STAR).",
+    "Do not disturb vermiculite insulation until tested.",
+    "Knob-and-tube wiring and moldy/rotted framing: hire a contractor first.",
+    "Moving in an attic: step only on framing (general caution, no number).",
+    "Indoor humidity 30-50% (PNNL), consistent with registry indoor_humidity (below 60%, ideally 30-50%)."
+  ],
+  "sources": {
+    "https://basc.pnnl.gov/resource-guides/condensation-control-attics-and-roofs-cold-weather": "Condensation Control in Attics and Roofs in Cold Weather (Building America Solution Center, PNNL)",
+    "https://basc.pnnl.gov/resource-guides/air-sealing-bathroom-and-kitchen-exhaust-fans": "Air Sealing Bathroom and Kitchen Exhaust Fans (Building America Solution Center, PNNL)",
+    "https://yournorthernhome.cchrc.org/?p=488": "Attic Frosting (Your Northern Home, Cold Climate Housing Research Center)",
+    "https://travelerscanada.ca/prepare-prevent/home-warranty/managing-attic-rain": "Tips for Managing Rain in Your Attic in Your Home (Travelers Canada)",
+    "https://www.greenbuildingadvisor.com/article/why-is-there-frost-in-the-attic": "Why Is There Frost in the Attic? (Green Building Advisor)",
+    "https://www.theweathernetwork.com/en/news/weather/forecasts/cold-weather-could-spring-surprise-attic-rain-on-homeowners": "Cold weather could spring surprise attic rain on homeowners (The Weather Network)",
+    "https://www.energystar.gov/saveathome/seal_insulate/do-it-yourself-guide/sealing-air-leaks-attic/furnace-flues": "Furnace Flues Require Special Sealing Techniques (ENERGY STAR)",
+    "https://www.energystar.gov/saveathome/seal_insulate/do-it-yourself-guide/sealing-air-leaks-attic/small-gaps": "Foam or Caulk Small Gaps in Your Attic (ENERGY STAR)",
+    "https://www.energystar.gov/saveathome/seal_insulate/do-it-yourself-guide/sealing-air-leaks-attic": "Sealing Air Leaks: Attic (ENERGY STAR)",
+    "https://www.energystar.gov/saveathome/seal_insulate/do-it-yourself-guide/getting-started": "Getting Started (ENERGY STAR Seal and Insulate DIY Guide)"
+  }
+}

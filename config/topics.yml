@@ -1443,10 +1443,12 @@ topics:
   - 4
 - title: Why Does Frost Form on the Inside of My Attic Roof Sheathing in Winter?
   pillar: home-maintenance
-  status: pending
+  status: published
   season_months:
   - 1
   - 2
+  published_slug: attic-roof-sheathing-frost-winter
+  written_by: claude-code
 - title: How Often Should You Flush a Tank Water Heater, and What Happens If You Never Do?
   pillar: home-maintenance
   status: pending

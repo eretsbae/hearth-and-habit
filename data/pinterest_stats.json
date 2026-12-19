@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "window": {
-    "start": "2026-11-20",
-    "end": "2026-12-17"
+    "start": "2026-11-21",
+    "end": "2026-12-18"
   },
   "summary": {
-    "IMPRESSION": 89,
+    "IMPRESSION": 85,
     "OUTBOUND_CLICK": 2,
     "PIN_CLICK": 3,
     "SAVE": 0
@@ -308,6 +308,13 @@
     {
       "date": "2026-12-17",
       "IMPRESSION": 89,
+      "OUTBOUND_CLICK": 2,
+      "PIN_CLICK": 3,
+      "SAVE": 0
+    },
+    {
+      "date": "2026-12-18",
+      "IMPRESSION": 85,
       "OUTBOUND_CLICK": 2,
       "PIN_CLICK": 3,
       "SAVE": 0

@@ -1,0 +1,125 @@
+{
+  "reader_situation": "Dark shirts, leggings, or jeans come out of the washer flecked with gray or whitish fuzz or spots. The reader assumes it is lint from towels, but rolling it off every load is getting old and they want to know which cause they actually have and which fix to choose.",
+  "direct_answer": "Usually it is one of two things that look alike on dark fabric: real lint shed by towels and other 'lint givers' in the same load, or undissolved detergent or softener residue that GE says can be mistaken for lint. Packed drums, cold winter water, too much detergent, and a dirty machine make both worse.",
+  "consensus": [
+    "Separate towels from other clothes and wash darks together.",
+    "Turn clothes inside out.",
+    "Don't overload the washer.",
+    "Use less detergent or switch to liquid.",
+    "Clean the washer now and then."
+  ],
+  "gaps": [
+    "Most articles treat 'gray spots' as one problem; GE says undissolved detergent leaves a white powdery residue that can be mistaken for lint, so readers apply lint fixes (sorting) to a detergent problem and vice versa.",
+    "Few explain why it gets worse in winter: GE says undissolved-detergent residue usually increases in winter because water temperatures are colder, and Whirlpool says cold washes need water at least 60 degrees to dissolve detergent.",
+    "The fixes conflict: Consumer NZ says use enough detergent because it helps carry lint away, while Electrolux, GE, and Whirlpool warn against too much. The answer depends on which problem you have.",
+    "Fabric softener is often recommended against lint, but GE and Clorox say softener can combine with detergent to form a deposit, and Clorox says it can turn whites gray; GE says it takes three washes without softener to strip a coating.",
+    "Which fabrics are the collectors: manufacturers agree that synthetics, knits, corduroy and velveteen pick up lint, which is why dark athletic wear and leggings show it most. Whirlpool adds that warm water and mixed cotton/synthetic loads worsen body-soil residue on activewear.",
+    "Hidden machine-side causes: tissues in pockets, packed loads that trap lint, a top-load GE made since 2014 with a removable basket lint filter, and Whirlpool's 30-cycle Clean Washer interval."
+  ],
+  "evidence": [
+    {
+      "claim": "Undissolved detergent can be mistaken for lint, and it gets worse in winter",
+      "detail": "GE: \"Undissolved detergent may leave a white powdery residue on fabrics, which can be mistaken for lint.\" \"This usually increases during Winter months because of water temperatures being colder.\" Fixes listed: \"Reduce the amount of detergent.\" \"Increase the wash water temperature.\" \"Change to a liquid detergent.\"",
+      "source_url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17430",
+      "source_title": "Washer & Dryer - Lint Concerns and Solutions (GE Appliances)"
+    },
+    {
+      "claim": "Mixing lint producers and collectors is one of the most frequent causes of linting",
+      "detail": "GE: \"Mixing 'lint producing' fabrics with 'lint collecting' fabrics allows lint to transfer to other garments\" ... \"This is one of the most frequently found causes of linting.\" \"Separate lint producers such as flannel, cotton knits, and terry towels\" from lint collectors.",
+      "source_url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17430",
+      "source_title": "Washer & Dryer - Lint Concerns and Solutions (GE Appliances)"
+    },
+    {
+      "claim": "Overwashing, too-high water level, overloading, heavy bleach, pocket tissue all cause lint",
+      "detail": "GE: \"Washing (agitation) beyond what's necessary to clean the clothes will generate lint.\" \"Setting the water level switch to a higher setting than needed will cause linting\". \"Overloading can prevent lint from being flushed away during the washing process\"; \"Loosely load clothes no higher than the top row of holes in the washer tub.\" \"Using a lot of bleach will damage fabric fibers and cause excessive lint.\" \"Items such as papers or tissue left in garments can cause lint on clothes.\"",
+      "source_url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17430",
+      "source_title": "Washer & Dryer - Lint Concerns and Solutions (GE Appliances)"
+    },
+    {
+      "claim": "Fabric softener can form a white deposit with detergent; coating takes 3 washes to remove; pilling on poly/cotton",
+      "detail": "GE: \"Using too much fabric softener will coat the fabric and make clothing stiff or rough to the touch.\" \"Fabric softener may chemically combine with detergent to form a deposit, which can be white.\" \"To remove coating, wash and dry without fabric softener 3 times.\" \"Use fabric softener only in the rinse cycle unless the softener manufacturer specifies adding to the wash cycle.\" \"Pilling naturally occurs with polyester/cotton blends.\" \"Turning the garments inside out may provide some protection.\"",
+      "source_url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17430",
+      "source_title": "Washer & Dryer - Lint Concerns and Solutions (GE Appliances)"
+    },
+    {
+      "claim": "Lint producers and collectors defined; sort by color and weight",
+      "detail": "GE: \"Lint Producers: Terry cloth and chenille are good examples.\" \"Lint Collectors: Man-made fabrics and napped fabrics such as velveteen and corduroy are good examples.\" \"Separate white color items from dark color items\". \"Separate heavy items such as towels from light items such as curtains.\" \"if clothes are sorted properly for washing, they will also be properly sorted for drying.\"",
+      "source_url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17343",
+      "source_title": "Washer - Suggestions for Sorting Laundry (GE Appliances)"
+    },
+    {
+      "claim": "GE top-load models since 2014 have removable lint filters in the wash basket",
+      "detail": "GE: \"Models made since 2014 have lint filters in the wash basket that are consumer removable for cleaning.\" For models since 2001: \"There is no maintenance required on this system\". Full sentence: \"There is no maintenance required on this system, so there is not a way to access the pump for cleaning or maintenance.\"",
+      "source_url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17426",
+      "source_title": "Top Load Washer - Lint / Pump Filters (GE Appliances)"
+    },
+    {
+      "claim": "Front-load: packed loads trap lint; lint-takers vs lint-givers; new clothes and pockets",
+      "detail": "Whirlpool: \"A tightly packed load of laundry is more likely to trap lint.\" \"Consider reducing your load size.\" \"Separate lint-takers from lint-givers.\" \"Synthetics, knits, and corduroy fabrics will pick up lint from towels, rugs, and chenille fabrics.\" \"New clothes tend to create more lint in the first few washes.\" \"Always check all pockets and the interior of the washer before starting a new load of laundry.\" \"You can expect some lint on your laundered items when line drying.\" Lint build-up \"is especially common in and around the door seal.\"",
+      "source_url": "https://producthelp.whirlpool.com/Laundry/Washers/Front_Load_Washers/Wash_Performance_or_Clothing_Results/Lint_on_Clothing/Lint_on_Clothing_-_Front_Load_Washer",
+      "source_title": "Lint on Clothing - Front Load Washer (Whirlpool Product Help)"
+    },
+    {
+      "claim": "Cold wash must be at least 60 degrees to dissolve detergent; powder more prone; correct HE amount",
+      "detail": "Whirlpool: \"This residue usually appears as white 'clumps' of undissolved detergent.\" \"If using a cold water wash, be sure that the water temperature is at least 60 degrees to properly dissolve detergent.\" \"Even for cold wash settings, some warm water may be added to the washer to maintain a minimum temperature.\" \"This symptom is more common if you are using powdered detergent.\" \"Always use the correct amount of HE detergent.\" \"Using a non-HE detergent in an HE washer may result in white 'clumps' of undissolved detergent.\" \"Select the extra rinse option.\"",
+      "source_url": "https://producthelp.whirlpool.com/Laundry/Washers/Top_Load_Washer/Cleaning_Performance/White_Residue_on_Clothing",
+      "source_title": "White Residue on Clothing (Whirlpool Product Help)"
+    },
+    {
+      "claim": "Body-soil residue on activewear worsened by warm water and mixed cotton/synthetic loads; Clean Washer every 30 cycles",
+      "detail": "Whirlpool lists \"Interaction of body soils with detergent, most frequently found on workout clothing or activewear\" and says \"Warmer water and washing mixed loads (e.g., pieces of cotton mixed with synthetic garments) may exacerbate this residue.\" \"Excessive lint on clothing can occur on new clothing items, especially towels.\" \"Running the 'Clean Washer' cycle with a product like affresh® every 30 cycles will help eliminate excess detergent build-up.\"",
+      "source_url": "https://producthelp.whirlpool.com/Laundry/Washers/Top_Load_Washer/Cleaning_Performance/White_Residue_on_Clothing",
+      "source_title": "White Residue on Clothing (Whirlpool Product Help)"
+    },
+    {
+      "claim": "Grey marks: detergent residue, dirty machine, overloading; low-temperature washing; monthly hot maintenance wash",
+      "detail": "Electrolux: \"Grey marks on laundry are usually caused by detergent residue, a dirty washing machine, overloading\". \"Washing frequently at low temperatures (40 °C or below), combined with enzyme-based detergents, can lead to\" [buildup]. \"Overloading the drum can prevent proper rinsing and cause detergent and dirt to redeposit on clothes, leaving grey marks.\" \"Residue, grease, and biofilm can build up inside the drum and transfer onto laundry.\" \"Use the amount recommended by the detergent manufacturer. Do not overdose.\" \"Use the extra rinse or intensive rinse option\". Maintenance wash on the hottest cycle (\"usually Cotton 90°C or 95°C\"); \"Doing this once a month helps prevent buildup\". \"Avoid mixing lint-heavy items (e.g. towels) with delicate fabrics\". Maintenance: \"Regularly perform a maintenance wash using a washing machine cleaner.\" After it, clean \"The rubber door seal (check for mould or residue)\" and \"The detergent drawer (remove and rinse under running water if possible)\"; \"Wipe the drum periodically\", \"Leave the door ajar after washing to dry\".",
+      "source_url": "https://support.electrolux.co.uk/support-articles/article/grey-marks-on-laundry-after-washing-in-washing-machine",
+      "source_title": "Grey Marks on Clothes After Washing? Causes and Fixes (Electrolux UK)"
+    },
+    {
+      "claim": "Lint givers and collectors; enough detergent carries lint away but don't overdose; top loaders collect more lint",
+      "detail": "Consumer NZ: \"Lint often collects on washing, especially in top loaders.\" \"Lint givers are mainly towels, chenille and nappies.\" \"Lint collectors are mainly synthetics, corduroy, poly-cotton and socks.\" \"Turn lint collectors inside out.\" \"Make sure you use enough detergent – it helps carry the lint away.\" \"But don't overdose: excess suds could stop the machine or make white deposits worse.\" \"White marks on freshly washed clothes are usually caused by detergents not dissolving completely in the wash.\" \"Use liquid detergent or pre-dissolve powders\". \"Low water-use is often related to deposit problems.\" \"As a last resort, you could try using a good quality fabric softener in the final rinse.\" \"However, there are a few reasons why we don't recommend them.\"",
+      "source_url": "https://www.consumer.org.nz/articles/3-common-laundry-problems-and-their-solutions",
+      "source_title": "3 common laundry problems and their solutions (Consumer NZ)"
+    },
+    {
+      "claim": "Softener can react with carried-over detergent to form a paste-like substance; remove with bar soap and rewash",
+      "detail": "Clorox: \"If you are using fabric softener, it can also react with carried over detergent forming a paste-like substance\". \"This can be removed by treating with bar soap (wet, rub in) and then rewashing.\" Also: underusing detergent on greasy clothes means removed soils \"are not suspended in the wash water\" and can redeposit.",
+      "source_url": "https://www.clorox.com/learn/grey-stains-on-white-clothes-after-washing/",
+      "source_title": "Grey Stains on White Clothes After Washing (Clorox)"
+    },
+    {
+      "claim": "Continual liquid softener can leave residue that builds up and holds dirt; smaller loads help",
+      "detail": "Clorox: \"Have your white clothes become gray and dingy? It could be from using fabric softener.\" If residue \"isn't removed in the next wash, it can start to build up\" and \"this leftover residue can attract and hold dirt and body oils that are harder for the detergent to remove\". \"Washing smaller loads will also help improve results\". \"with a low volume washer the water, even if you select hot, isn't as hot as you think it is!\"",
+      "source_url": "https://www.clorox.com/learn/can-fabric-softener-stain-clothes/",
+      "source_title": "Can Fabric Softener Stain Clothes? (Clorox)"
+    }
+  ],
+  "real_questions": [
+    "Why do my black leggings come out covered in gray fuzz when I didn't wash towels with them?",
+    "Is it lint or detergent on my dark clothes?",
+    "Why is it worse in winter?",
+    "Will fabric softener stop lint on dark clothes?",
+    "Does my washer have a lint filter I'm supposed to clean?"
+  ],
+  "original_asset": "A side-by-side decision table comparing the three look-alike causes (transferred lint, undissolved detergent, softener/detergent deposit, plus redeposited grime from a dirty drum): what it looks like, what makes it worse, the fix, and which fix backfires, with each cell tied to GE, Whirlpool, Electrolux, Consumer NZ or Clorox. Plus a giver/collector chart where the three manufacturer and consumer lists overlap, and a temperature check converting Whirlpool's 60-degree minimum and Electrolux's 40 °C threshold.",
+  "cautions": [
+    "Electrolux is a UK page with Celsius settings; convert and note that it is UK guidance.",
+    "Do not claim exact detergent doses; say follow the label and HE marking.",
+    "The Whirlpool 30-cycle interval is Whirlpool's own recommendation for its Clean Washer cycle.",
+    "Consumer NZ is a New Zealand consumer group; frame it as such.",
+    "Line-dried clothes keep some lint per Whirlpool; the dryer's lint screen removes some, but no source quantifies it."
+  ],
+  "sources": {
+    "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17430": "Washer & Dryer - Lint Concerns and Solutions (GE Appliances)",
+    "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17343": "Washer - Suggestions for Sorting Laundry (GE Appliances)",
+    "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17426": "Top Load Washer - Lint / Pump Filters (GE Appliances)",
+    "https://producthelp.whirlpool.com/Laundry/Washers/Front_Load_Washers/Wash_Performance_or_Clothing_Results/Lint_on_Clothing/Lint_on_Clothing_-_Front_Load_Washer": "Lint on Clothing - Front Load Washer (Whirlpool Product Help)",
+    "https://producthelp.whirlpool.com/Laundry/Washers/Top_Load_Washer/Cleaning_Performance/White_Residue_on_Clothing": "White Residue on Clothing (Whirlpool Product Help)",
+    "https://support.electrolux.co.uk/support-articles/article/grey-marks-on-laundry-after-washing-in-washing-machine": "Grey Marks on Clothes After Washing? Causes and Fixes (Electrolux UK)",
+    "https://www.consumer.org.nz/articles/3-common-laundry-problems-and-their-solutions": "3 common laundry problems and their solutions (Consumer NZ)",
+    "https://www.clorox.com/learn/grey-stains-on-white-clothes-after-washing/": "Grey Stains on White Clothes After Washing (Clorox)",
+    "https://www.clorox.com/learn/can-fabric-softener-stain-clothes/": "Can Fabric Softener Stain Clothes? (Clorox)"
+  }
+}

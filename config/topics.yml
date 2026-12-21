@@ -1458,7 +1458,9 @@ topics:
   status: pending
 - title: Why Does My Washing Machine Leave Gray Lint Spots on Dark Clothes?
   pillar: cleaning-organization
-  status: pending
+  status: published
+  published_slug: washing-machine-gray-lint-spots-dark-clothes
+  written_by: claude-code
 - title: How Long Can You Leave Wet Laundry in the Washer Before It Has to Be Rewashed?
   pillar: cleaning-organization
   status: pending

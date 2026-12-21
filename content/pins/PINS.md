@@ -2,7 +2,7 @@
 
 이 파일은 자동 생성됩니다 (`generator/make_pin.py --manifest`). 수동 편집해도 다음 실행 때 덮어써집니다.
 
-핀 71개 준비됨 · 게시 완료 70개(수동 38 · API 32) · 대기 1개
+핀 72개 준비됨 · 게시 완료 71개(수동 38 · API 33) · 대기 1개
 
 ## 게시 방식
 
@@ -21,7 +21,7 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
 
 ## 보드: Cleaning & Organization
 
-(14개)
+(15개)
 
 - [x] **The 15-Minute Weekly Home Reset: A Simple Routine That Keeps Your House Under Control**
   - 이미지: `content/pins/15-minute-weekly-home-reset.png`
@@ -92,6 +92,11 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
   - 이미지: `content/pins/how-often-clean-dryer-vent-duct.png`
   - 링크: https://www.hearth-habit.com/2026/12/how-often-should-you-actually-clean.html
   - 설명: Lint screen every load; duct and outdoor hood once a year. Where Whirlpool and USFA allow longer, which setups need it sooner, and a 35-foot length check.
+
+- [ ] **Why Does My Washing Machine Leave Gray Lint Spots on Dark Clothes?**
+  - 이미지: `content/pins/washing-machine-gray-lint-spots-dark-clothes.png`
+  - 링크: https://www.hearth-habit.com/2026/12/why-does-my-washing-machine-leave-gray.html
+  - 설명: Gray fuzz on dark clothes is usually towel lint, or detergent residue that only looks like lint. How to tell them apart, why winter is worse, and each fix.
 
 ## 보드: Energy & Utility Savings
 
@@ -251,7 +256,7 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
   - 링크: https://www.hearth-habit.com/2026/12/why-does-my-garage-floor-get-wet-and.html
   - 설명: A sweaty garage floor on a mild winter day is usually condensation on a slab colder than the dew point. Check it with one subtraction and see what stops it.
 
-- [ ] **Why Does Frost Form on the Inside of My Attic Roof Sheathing in Winter?**
+- [x] **Why Does Frost Form on the Inside of My Attic Roof Sheathing in Winter?**
   - 이미지: `content/pins/attic-roof-sheathing-frost-winter.png`
   - 링크: https://www.hearth-habit.com/2026/12/why-does-frost-form-on-inside-of-my.html
   - 설명: Attic frost on roof boards and nails is indoor moisture leaking up through the ceiling. How to read where it sits, seal the leak, and why more vents backfire.

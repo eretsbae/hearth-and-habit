@@ -1,0 +1,146 @@
+{
+  "reader_situation": "Someone simmered a pot of chicken stock a few days ago, or is about to, and wants to know how many days it keeps in the fridge before it has to be frozen or thrown out. They have seen anything from 3 days to a week online.",
+  "direct_answer": "Plan on 2 days. FDA's storage chart lists gravy and meat broth at 1 to 2 days at 40°F, and New Mexico State University Extension puts homemade broth and stock at up to about 3 days. The commonly quoted 3 to 4 days is the chart line for soups and cooked leftovers. Freeze what won't be used by day 2.",
+  "consensus": [
+    "Homemade chicken stock lasts 3 to 4 days in the fridge, sometimes stretched to 5",
+    "Freeze it for longer storage",
+    "Cool it quickly in shallow containers before refrigerating",
+    "Use airtight containers",
+    "Check for off smell, cloudiness, or sliminess"
+  ],
+  "gaps": [
+    "FDA's chart has a separate line for gravy and meat broth, 1 to 2 days, which is shorter than its 3 to 4 days for soups and stews and for cooked meat; Clemson and Colorado State list the same 1 to 2 days",
+    "New Mexico State University Extension is the page that names homemade bone broth and stock, and it says up to about 3 days, only if cooled properly and kept at 40°F or below, then use, freeze, or discard",
+    "'Shallow' has a number: 2 inches (Nebraska, Clemson) or 3 inches for thin liquids (NC State, NDSU, Texas A&M); a gallon in an 8-inch-wide pot is 4.6 inches deep",
+    "Cooling has a time target: 140°F to 70°F within 2 hours, then to 40°F within 4 more (Texas A&M); NC State is stricter, 140°F to 40°F within 4 hours",
+    "Boiling does not rescue stock that was left out overnight (Ask Extension; UNL on heat-resistant toxin)",
+    "The bones have their own clock: no more than 2 days in the fridge, raw or cooked, before use (NMSU)",
+    "Freezer times are for quality only: 2 to 3 months, with food safe indefinitely at 0°F (FDA)",
+    "Jars need headspace for freezing, and more in narrow-mouth jars (NCHFP)"
+  ],
+  "evidence": [
+    {
+      "claim": "FDA lists meat broth at 1 to 2 days in the fridge, shorter than soups and cooked meat",
+      "detail": "Chart rows: 'Gravy & meat broth 1 - 2 days / 2 - 3 months'; 'Soups & Stews, Vegetable or meat-added & mixtures of them 3 - 4 days / 2 - 3 months'; 'Cooked meat & meat dishes 3 - 4 days'; 'Pieces covered with broth, gravy 3 - 4 days / 6 months'. The chart describes 'short but safe time limits' for food refrigerated at 40°F. Dated March 2018. No row names chicken stock.",
+      "source_url": "https://www.fda.gov/media/74435/download",
+      "source_title": "Refrigerator & Freezer Storage Chart (FDA)"
+    },
+    {
+      "claim": "Freezer times are about quality, not safety",
+      "detail": "'Because freezing 0° F (-18° C) keeps food safe indefinitely, the following recommended storage times are for quality only.' Gravy and meat broth: 2 - 3 months.",
+      "source_url": "https://www.fda.gov/media/74435/download",
+      "source_title": "Refrigerator & Freezer Storage Chart (FDA)"
+    },
+    {
+      "claim": "Homemade broth and stock: up to about 3 days",
+      "detail": "'Homemade broth (including bone broth/stock) should be stored in the refrigerator at 40 °F or below, for only a short time; generally up to about 3 days (ideally when stored in an airtight container and cooled properly) before it must be used, frozen, or discarded.' Freezing at 0°F keeps broth safe much longer; quality typically best for several months.",
+      "source_url": "https://efcs.nmsu.edu/documents/Homemade%20Bone%20Broth%20Storage.pdf",
+      "source_title": "Homemade Bone Broth Storage (New Mexico State University Extension)"
+    },
+    {
+      "claim": "Bones for stock have a 2-day fridge limit",
+      "detail": "'raw or cooked bones should not be refrigerated for more than two days before use, because leftover meat or tissue on them can spoil quickly at fridge temperatures.' Freeze bones not being used right away, ideally in a sealed container or bag.",
+      "source_url": "https://efcs.nmsu.edu/documents/Homemade%20Bone%20Broth%20Storage.pdf",
+      "source_title": "Homemade Bone Broth Storage (New Mexico State University Extension)"
+    },
+    {
+      "claim": "Clemson lists the same 1 to 2 days and a 2-inch depth",
+      "detail": "Table: Gravy & meat broth 1–2 days fridge, 2–3 months freezer. 'Never put a big pot of hot food in the refrigerator — it will take too long to cool down to safe temperatures.' 'Put liquid foods like hot soup or chili in shallow containers, no more than 2 inches deep, and then refrigerate or freeze quickly.' Refrigerate leftovers within 2 hours. The same table lists soups and stews at 3–4 days for vegetable and 1–2 days for meat added. Keep an appliance thermometer in the refrigerator.",
+      "source_url": "https://hgic.clemson.edu/factsheet/leftovers/",
+      "source_title": "Leftovers (Clemson HGIC)"
+    },
+    {
+      "claim": "Colorado State lists the same 1 to 2 days",
+      "detail": "Gravy and meat broth: 1-2 days fridge (35-40°F), 2-3 months freezer. 'Cool leftover gravy and broth quickly, in shallow containers, in the refrigerator.'",
+      "source_url": "https://extension.colostate.edu/resource/food-storage-for-safety-and-quality",
+      "source_title": "Food Storage for Safety and Quality (Colorado State University Extension)"
+    },
+    {
+      "claim": "Cooling targets and 3-inch depth for soup",
+      "detail": "'The soup must cool from 140° to 70° F in 2 hours and from 70° to 40° F in no more than four hours.' Containers 'no deeper than 3 inches'. Ice bath: 'Fill a large container or clean sink with ice and a small amount of water.' 'Stir the soup to help release heat.'",
+      "source_url": "https://dinnertonight.tamu.edu/soup-food-safety/",
+      "source_title": "Soup Food Safety (Texas A&M AgriLife Extension, Dinner Tonight)"
+    },
+    {
+      "claim": "A stricter total cooling time, and depth by thickness",
+      "detail": "'From 140°F to 40°F or colder within four hours.' Thick foods no more than two inches; 'Pour thinner liquids to no more than 3 inches deep.' 'Never use the refrigerator or freezer to cool large quantities of hot food.' Ice bath of half ice and cold water; stir regularly; at 70°F cover it and transfer to a refrigerator to finish cooling.",
+      "source_url": "https://content.ces.ncsu.edu/cool-hot-foods",
+      "source_title": "Cool Hot Foods (NC State Extension)"
+    },
+    {
+      "claim": "Depth, lid, metal pans, and ice bath all change cooling speed",
+      "detail": "Liquid foods no more than 3 inches deep. Ice bath 50:50 ice and water. 'foods cool more quickly in metal pans than in plastic containers.' 'Leaving the lid off helps the food cool faster.' 'Chili (at a depth of 10 inches) in a two-gallon plastic bucket cooled within acceptable limits only when an ice bath was used and the mixture was stirred periodically.'",
+      "source_url": "https://www.ndsu.edu/agriculture/node/2027",
+      "source_title": "Pickle Buckets Can Cause Foodborne Illness! (NDSU Extension)"
+    },
+    {
+      "claim": "Soup handling: 2 inches deep, warm is fine in the fridge, 165°F reheat",
+      "detail": "'Don't put a large pot of hot soup directly into your refrigerator.' 'transfer soup to shallow containers, making sure soup is no more than TWO inches deep.' 'You can place loosely covered foods in the refrigerator while still warm; cover when food is completely cooled.' Room temperature no more than TWO hours. Eat refrigerated soup within 3 to 4 days or freeze. Reheat to at least 165°F.",
+      "source_url": "https://food.unl.edu/article/serving-soup-safely/",
+      "source_title": "Serving Soup Safely (University of Nebraska-Lincoln)"
+    },
+    {
+      "claim": "Boiling does not make left-out broth safe",
+      "detail": "Question: homemade chicken broth left out overnight, will boiling make it safe? Answer: 'Heating foods that have been left out cannot be made safe by boiling or reheating in an oven.'",
+      "source_url": "https://ask.extension.org/kb/faq.php?id=721629",
+      "source_title": "Food safety, chicken broth left out (Ask Extension)"
+    },
+    {
+      "claim": "Why reheating fails",
+      "detail": "Two hours is the maximum time perishable foods should be at room temperature (one hour at 90°F and higher). 'Reheating food may not make it safe.' Some bacteria 'can form a heat-resistant toxin that cooking can't destroy.'",
+      "source_url": "https://food.unl.edu/article/will-reheating-food-make-it-safe-if-you-forget-refrigerate-it",
+      "source_title": "Will Reheating Food Make It Safe If You Forget to Refrigerate It? (University of Nebraska-Lincoln)"
+    },
+    {
+      "claim": "Ice cubes and boiling when reheating",
+      "detail": "'For broth based soups, you can add ice cubes to quickly cool the soup.' 'Place the containers in the refrigerator in a single layer (rather than stacking them) to aid in cooling.' 'When reheating soup, bring it to a boil.'",
+      "source_url": "https://livesmartohio.osu.edu/?p=7193",
+      "source_title": "What's in Your Soup? (Ohio State University Extension, Live Smart Ohio)"
+    },
+    {
+      "claim": "Freezer headspace",
+      "detail": "Juices row: wide top opening ½ inch pint, 1 inch quart; narrow top opening 1½ inch pint and quart. The liquid pack row is defined as fruit packed in juice, sugar, syrup or water, or crushed or pureed fruit. No row names stock.",
+      "source_url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/headspace-to-allow/",
+      "source_title": "Headspace to Allow (National Center for Home Food Preservation)"
+    },
+    {
+      "claim": "Shelf storage needs pressure canning",
+      "detail": "Chicken or turkey stock is processed in a pressure canner: pints 20 minutes, quarts 25 minutes, with pressure set by gauge type and elevation.",
+      "source_url": "https://nchfp.uga.edu/how/can/how-do-i-can-soups-and-meats/chicken-or-turkey-stock/",
+      "source_title": "Chicken or Turkey Stock (National Center for Home Food Preservation)"
+    }
+  ],
+  "real_questions": [
+    "I left homemade chicken broth out overnight. If I boil it, will it be safe to eat?",
+    "Can I put the hot pot straight in the fridge?",
+    "Does reboiling every few days make stock last longer?",
+    "Does the layer of fat on top preserve it?",
+    "How long can the chicken carcass wait before I make stock?"
+  ],
+  "original_asset": {
+    "type": "worked_example",
+    "spec": "(1) Depth table for 2, 4, 6 and 8 quarts of stock: volume at 57.75 cubic inches per quart, depth in an 8-inch-wide straight-sided pot (area 3.14 x 4 x 4 = 50.2 sq in), and number of 9x13 pans filled to 1.5 inches (9 x 13 x 1.5 = 175.5 cubic inches, about 3 quarts), judged against the 2- and 3-inch depth limits. (2) Day-by-day deadline table for a batch cooked on a Sunday, from FDA's 1 to 2 days and NMSU's about 3 days. Geometry is unit conversion; limits are from the cited pages."
+  },
+  "cautions": [
+    "Food safety is time and temperature; never tell readers to judge by smell, look, or gel",
+    "Stock left at room temperature over 2 hours (1 hour above 90°F) is discarded, not reboiled",
+    "The Ask Extension answer mentions 4 hours; the USDA registry rule of 2 hours is stricter and governs",
+    "No chart names chicken stock except the NMSU sheet; say that the FDA line is for gravy and meat broth",
+    "The NCHFP headspace table has no stock row; say the juice row is the nearest match"
+  ],
+  "sources": {
+    "https://www.fda.gov/media/74435/download": "Refrigerator & Freezer Storage Chart (FDA)",
+    "https://efcs.nmsu.edu/documents/Homemade%20Bone%20Broth%20Storage.pdf": "Homemade Bone Broth Storage (New Mexico State University Extension)",
+    "https://hgic.clemson.edu/factsheet/leftovers/": "Leftovers (Clemson HGIC)",
+    "https://extension.colostate.edu/resource/food-storage-for-safety-and-quality": "Food Storage for Safety and Quality (Colorado State University Extension)",
+    "https://dinnertonight.tamu.edu/soup-food-safety/": "Soup Food Safety (Texas A&M AgriLife Extension, Dinner Tonight)",
+    "https://content.ces.ncsu.edu/cool-hot-foods": "Cool Hot Foods (NC State Extension)",
+    "https://www.ndsu.edu/agriculture/node/2027": "Pickle Buckets Can Cause Foodborne Illness! (NDSU Extension)",
+    "https://food.unl.edu/article/serving-soup-safely/": "Serving Soup Safely (University of Nebraska-Lincoln)",
+    "https://ask.extension.org/kb/faq.php?id=721629": "Food safety, chicken broth left out (Ask Extension)",
+    "https://food.unl.edu/article/will-reheating-food-make-it-safe-if-you-forget-refrigerate-it": "Will Reheating Food Make It Safe If You Forget to Refrigerate It? (University of Nebraska-Lincoln)",
+    "https://livesmartohio.osu.edu/?p=7193": "What's in Your Soup? (Ohio State University Extension, Live Smart Ohio)",
+    "https://nchfp.uga.edu/how/freeze/freeze-general-information/headspace-to-allow/": "Headspace to Allow (National Center for Home Food Preservation)",
+    "https://nchfp.uga.edu/how/can/how-do-i-can-soups-and-meats/chicken-or-turkey-stock/": "Chicken or Turkey Stock (National Center for Home Food Preservation)"
+  }
+}

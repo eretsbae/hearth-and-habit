@@ -1476,7 +1476,9 @@ topics:
   status: pending
 - title: How Long Does Homemade Chicken Stock Keep in the Fridge Before It's Unsafe?
   pillar: kitchen-habits
-  status: pending
+  status: published
+  published_slug: how-long-homemade-chicken-stock-keeps-in-fridge
+  written_by: claude-code
 - title: Why Does My Stainless Steel Pan Get Rainbow Stains, and Are They Safe?
   pillar: kitchen-habits
   status: pending

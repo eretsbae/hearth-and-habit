@@ -2,7 +2,7 @@
 
 이 파일은 자동 생성됩니다 (`generator/make_pin.py --manifest`). 수동 편집해도 다음 실행 때 덮어써집니다.
 
-핀 72개 준비됨 · 게시 완료 71개(수동 38 · API 33) · 대기 1개
+핀 73개 준비됨 · 게시 완료 72개(수동 38 · API 34) · 대기 1개
 
 ## 게시 방식
 
@@ -93,7 +93,7 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
   - 링크: https://www.hearth-habit.com/2026/12/how-often-should-you-actually-clean.html
   - 설명: Lint screen every load; duct and outdoor hood once a year. Where Whirlpool and USFA allow longer, which setups need it sooner, and a 35-foot length check.
 
-- [ ] **Why Does My Washing Machine Leave Gray Lint Spots on Dark Clothes?**
+- [x] **Why Does My Washing Machine Leave Gray Lint Spots on Dark Clothes?**
   - 이미지: `content/pins/washing-machine-gray-lint-spots-dark-clothes.png`
   - 링크: https://www.hearth-habit.com/2026/12/why-does-my-washing-machine-leave-gray.html
   - 설명: Gray fuzz on dark clothes is usually towel lint, or detergent residue that only looks like lint. How to tell them apart, why winter is worse, and each fix.
@@ -263,7 +263,7 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
 
 ## 보드: Kitchen & Food Habits
 
-(14개)
+(15개)
 
 - [x] **Why Bread Goes Moldy Faster in Summer (It's Not the Heat Alone)**
   - 이미지: `content/pins/why-bread-molds-faster-in-summer.png`
@@ -334,6 +334,11 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
   - 이미지: `content/pins/cooked-food-cooler-power-outage.png`
   - 링크: https://www.hearth-habit.com/2026/12/how-long-can-cooked-food-stay-in-cooler.html
   - 설명: Cooked food in a cooler stays safe while a thermometer shows 40°F or below. Here's the 2-hour budget, why reheating won't save it, and why snow fails.
+
+- [ ] **How Long Does Homemade Chicken Stock Keep in the Fridge Before It's Unsafe?**
+  - 이미지: `content/pins/how-long-homemade-chicken-stock-keeps-in-fridge.png`
+  - 링크: https://www.hearth-habit.com/2026/12/how-long-does-homemade-chicken-stock.html
+  - 설명: Plan on 2 days for homemade chicken stock at 40°F, 3 at the outside. See why the 3-to-4-day figure is for soup, plus a cooling-depth table by batch size.
 
 ## 보드: Yard & Outdoor Basics
 

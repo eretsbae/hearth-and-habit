@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Timeline from 0 to 48 hours showing three time figures often applied to laundry">
+  <rect width="1200" height="630" fill="#F6EFE6"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#2E2A24">
+    <text x="100" y="85" font-size="38" font-weight="bold">Three time figures, three meanings</text>
+    <text x="100" y="165" font-size="28">Laundromat owner's rule: 8–12 hours</text>
+    <text x="100" y="295" font-size="28">Whirlpool tumbling feature: up to 12 hours</text>
+    <text x="100" y="425" font-size="28">EPA drying window: 24–48 hours</text>
+    <g stroke="#E4C7B2" stroke-width="3">
+      <line x1="100" y1="180" x2="100" y2="530"/>
+      <line x1="350" y1="180" x2="350" y2="235"/>
+      <line x1="350" y1="310" x2="350" y2="365"/>
+      <line x1="350" y1="440" x2="350" y2="530"/>
+      <line x1="600" y1="180" x2="600" y2="530"/>
+      <line x1="850" y1="180" x2="850" y2="530"/>
+      <line x1="1100" y1="180" x2="1100" y2="530"/>
+    </g>
+    <rect x="267" y="185" width="83" height="46" rx="6" fill="#D9A441"/>
+    <rect x="100" y="315" width="250" height="46" rx="6" fill="#5C6E58"/>
+    <rect x="600" y="445" width="500" height="46" rx="6" fill="#B85C38"/>
+    <line x1="100" y1="530" x2="1100" y2="530" stroke="#2E2A24" stroke-width="4"/>
+    <g font-size="26" text-anchor="middle">
+      <text x="100" y="570">0</text>
+      <text x="350" y="570">12</text>
+      <text x="600" y="570">24</text>
+      <text x="850" y="570">36</text>
+      <text x="1090" y="570">48 hours</text>
+    </g>
+  </g>
+</svg>

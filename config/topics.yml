@@ -1467,7 +1467,9 @@ topics:
   pinterest_pin_design: 2
 - title: How Long Can You Leave Wet Laundry in the Washer Before It Has to Be Rewashed?
   pillar: cleaning-organization
-  status: pending
+  status: published
+  published_slug: how-long-wet-laundry-can-sit-in-washer
+  written_by: claude-code
 - title: Is It Cheaper to Wash Clothes in Cold Water, and Does It Still Get Them Clean?
   pillar: energy-savings
   status: pending

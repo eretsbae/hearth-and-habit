@@ -1,0 +1,117 @@
+{
+  "reader_situation": "Someone finds a finished load still damp in the washer, hours or a day later, and wants to know whether to dry it or wash it again.",
+  "direct_answer": "Overnight laundry can usually go to the dryer if it smells clean. Rewash it if it smells musty or has sat for about 24 hours or more. No fetched source tested an hour limit for laundry in a closed washer, so the 24-hour line is a cautious judgment borrowed from EPA's 24-48 hour drying window.",
+  "consensus": [
+    "Take laundry out as soon as the cycle ends",
+    "Smell decides: a musty load gets rewashed",
+    "8 to 12 hours is the commonly repeated limit"
+  ],
+  "gaps": [
+    "Popular hour limits are given without saying that no test is cited for them",
+    "The EPA window runs until items are dry, so drying time counts, not just washer time",
+    "Whirlpool's 12 hours belongs to a tumbling feature, not a load sitting still",
+    "What to do about visible spots before using dryer heat"
+  ],
+  "evidence": [
+    {
+      "claim": "EPA: wet materials dried within 24-48 hours in most cases will not grow mold",
+      "detail": "\"If wet or damp materials or areas are dried 24-48 hours after a leak or spill happens, in most cases mold will not grow.\" Written for leaks and spills in buildings, not laundry. Also: \"Molds gradually destroy the things they grow on.\"",
+      "source_url": "https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home",
+      "source_title": "A Brief Guide to Mold, Moisture and Your Home (EPA)"
+    },
+    {
+      "claim": "Whirlpool: remove clothing as soon as possible after the cycle",
+      "detail": "\"Always remove your clothing items as soon as possible when the wash cycle is complete.\" Wet clothing left in the basket can lead to mildew and odors in the clothes and the washer. No hour figure. \"Run the Clean Washer cycle every month to maintain washer freshness.\"",
+      "source_url": "https://producthelp.whirlpool.com/Laundry/Stacked_Laundry_Center/Stacked_Laundry/Washer_questions_or_concerns/Cleaning_and_Maintenance/Removing_Odor_or_Smell_-_Washer",
+      "source_title": "Removing Odor or Smell - Washer (Whirlpool)"
+    },
+    {
+      "claim": "Whirlpool Tumble Fresh tumbles a finished load periodically for up to 12 hours",
+      "detail": "\"The Tumble Fresh option will periodically tumble the load after the end of the wash cycle for up to 12 hours.\" It is used \"to keep your washed clothing from sitting in the bottom of the Washer/Dryer. This helps prevent odors.\" The user must turn it on; not available when a drying mode is selected.",
+      "source_url": "https://producthelp.whirlpool.com/Laundry/All-In-One_Washer_Dryer/Control_Panel_Operation/Other_Buttons_or_Icons/Options/Tumble_Fresh%E2%84%A2_Option_-_All-In-One_Washer_Dryer",
+      "source_title": "Tumble Fresh Option - All-In-One Washer Dryer (Whirlpool)"
+    },
+    {
+      "claim": "Whirlpool FanFresh tumbles and circulates air for up to 12 hours depending on model",
+      "detail": "Tumbles the load \"for up to 12 hours (depending on model)\" while a fan \"circulates air inside the washer drum\". Not available if spin speed is No Spin.",
+      "source_url": "https://producthelp.whirlpool.com/Laundry/Washers/Product_Info/Washer_Cleaning_and_Care/Using_the_FanFresh_Option_on_a_Front_Load_Washer",
+      "source_title": "Using the FanFresh Option on a Front Load Washer (Whirlpool)"
+    },
+    {
+      "claim": "The 8-12 hour rule is a laundromat owner's advice with no test cited",
+      "detail": "Ocean Van, owner of Coco Laundry: \"wet laundry should generally not stay in the washer for more than 8-12 hours\"; applies to all laundry including towels. The article cites no test or study for the hours. Also: \"the longer laundry stays wet, the higher the chances are that dye can bleed from colored items onto lighter items.\"",
+      "source_url": "https://www.toptenreviews.com/how-long-can-wet-laundry-stay-in-the-washer",
+      "source_title": "How long can wet laundry stay in the washer? We ask an expert (Top Ten Reviews)"
+    },
+    {
+      "claim": "Martha Stewart: overnight is probably okay if dried in the morning; smell is the test",
+      "detail": "\"If you get up in the morning and throw it in the dryer, it should probably be okay.\" \"One way you can kind of tell is if it smells all right.\" Advises rewashing the whole load if any item smells. No hour figure.",
+      "source_url": "https://www.yahoo.com/lifestyle/leave-wet-laundry-washer-overnight-190807439.html",
+      "source_title": "Can You Leave Wet Laundry in the Washer Overnight? This Is What Martha Says (Yahoo)"
+    },
+    {
+      "claim": "Review: laundry left in the washer overnight becomes enriched in Pseudomonas",
+      "detail": "\"Leaving washed laundry in the washing machine overnight, leads to an enrichment of the biofilm-related Pseudomonas sp.\" Musty odour is \"sometimes noticed ... when clothes are left in humid conditions in the washing machine after laundering\". No hour threshold. The drying effect depends on humidity, temperature and drying time, \"although relatively unstudied\".",
+      "source_url": "https://www.mdpi.com/2076-2607/8/11/1709",
+      "source_title": "Biological and Chemical Processes that Lead to Textile Malodour Development (Van Herreweghen et al., 2020)"
+    },
+    {
+      "claim": "Review: washing at 50 C (122 F) and above removes enough bacteria in household washing",
+      "detail": "\"In general, temperatures of 50 °C and above lead to a sufficient bacterial removal in household washing processes\"; oxidizing compounds such as chlorine and activated oxygen bleach are also named. 50 x 9/5 + 32 = 122 F.",
+      "source_url": "https://www.mdpi.com/2076-2607/8/11/1709",
+      "source_title": "Biological and Chemical Processes that Lead to Textile Malodour Development (Van Herreweghen et al., 2020)"
+    },
+    {
+      "claim": "Lab odor model: smell on damp cotton was strongest after 7 days",
+      "detail": "Small cotton swatches (2 x 2 cm) dosed with bacteria mixed with beef tallow, held at 27 °C (80.6 F) and 84% RH. \"the highest intensity of malodour was reached after 7 days of incubation\". Built to produce odor, not to test laundry in a washer or an hour cutoff.",
+      "source_url": "https://www.mdpi.com/2076-2607/9/5/974",
+      "source_title": "Smells Like Teen Spirit: A Model to Generate Laundry-Associated Malodour In Vitro (Zinn et al., 2021)"
+    },
+    {
+      "claim": "Clorox: no high heat until mold stains are gone; bleach amount for white bleach-safe items",
+      "detail": "\"Don't use high heat until mold stains are completely removed.\" For white, bleach-safe towels and sheets: hottest water recommended, detergent and 1/3 cup Clorox Disinfecting Bleach; air dry and inspect. \"Never mix bleach with vinegar, ammonia or any other cleaner.\" Leaving laundry in the washer is a listed cause.",
+      "source_url": "https://www.clorox.com/learn/how-to-get-mold-mildew-out-of-towels-sheets/",
+      "source_title": "How to Remove Musty Smell & Mold Stains from Towels and Sheets (Clorox)"
+    },
+    {
+      "claim": "UGA Extension: mildew weakens fibers; brush off outdoors, detergent, launder",
+      "detail": "Brush off mildew outdoors, apply detergent, launder. \"Work cautiously as mildew weakens fibers.\" Pretest first.",
+      "source_url": "https://site.extension.uga.edu/textiles/?p=110",
+      "source_title": "Remove Stains From Mildew, Mold (UGA Extension)"
+    },
+    {
+      "claim": "ENERGY STAR: 14 gallons per load certified vs 20 standard; water heating about 90% of washer energy",
+      "detail": "Certified full-size washer uses 14 gallons per load, a standard machine 20. \"Water heating consumes about 90% of the energy it takes to operate a clothes washer.\" High or extended spin reduces remaining moisture.",
+      "source_url": "https://www.energystar.gov/products/clothes_washers",
+      "source_title": "Clothes Washers (ENERGY STAR)"
+    }
+  ],
+  "real_questions": [
+    "I left a load in the washer about 12 hours. Dry it or wash it again?",
+    "Will the dryer get the smell out?",
+    "Does the whole load need rewashing if only one towel smells?"
+  ],
+  "original_asset": {
+    "type": "damp-time table",
+    "spec": "Hours in washer plus drying time (assumed 1 h dryer, 10 h indoor rack) compared with EPA's 24-48 h window. 9+1=10, 9+10=19; 10+1=11, 10+10=20; 16+1=17, 16+10=26; 24+1=25, 24+10=34; 48+1=49, 48+10=58. Water cost: 14 x 52 = 728 and 20 x 52 = 1,040 gallons a year for one rewash a week."
+  },
+  "cautions": [
+    "Do not present any hour figure as tested for laundry in a closed washer",
+    "EPA's window is for building leaks and spills; say it is borrowed",
+    "Never mix chlorine bleach with vinegar, other acids, or ammonia",
+    "The 1-hour and 10-hour drying times are assumptions, not sourced"
+  ],
+  "sources": {
+    "https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home": "A Brief Guide to Mold, Moisture and Your Home (EPA)",
+    "https://producthelp.whirlpool.com/Laundry/Stacked_Laundry_Center/Stacked_Laundry/Washer_questions_or_concerns/Cleaning_and_Maintenance/Removing_Odor_or_Smell_-_Washer": "Removing Odor or Smell - Washer (Whirlpool)",
+    "https://producthelp.whirlpool.com/Laundry/All-In-One_Washer_Dryer/Control_Panel_Operation/Other_Buttons_or_Icons/Options/Tumble_Fresh%E2%84%A2_Option_-_All-In-One_Washer_Dryer": "Tumble Fresh Option - All-In-One Washer Dryer (Whirlpool)",
+    "https://producthelp.whirlpool.com/Laundry/Washers/Product_Info/Washer_Cleaning_and_Care/Using_the_FanFresh_Option_on_a_Front_Load_Washer": "Using the FanFresh Option on a Front Load Washer (Whirlpool)",
+    "https://www.toptenreviews.com/how-long-can-wet-laundry-stay-in-the-washer": "How long can wet laundry stay in the washer? We ask an expert (Top Ten Reviews)",
+    "https://www.yahoo.com/lifestyle/leave-wet-laundry-washer-overnight-190807439.html": "Can You Leave Wet Laundry in the Washer Overnight? This Is What Martha Says (Yahoo)",
+    "https://www.mdpi.com/2076-2607/8/11/1709": "Biological and Chemical Processes that Lead to Textile Malodour Development (Van Herreweghen et al., 2020)",
+    "https://www.mdpi.com/2076-2607/9/5/974": "Smells Like Teen Spirit: A Model to Generate Laundry-Associated Malodour In Vitro (Zinn et al., 2021)",
+    "https://www.clorox.com/learn/how-to-get-mold-mildew-out-of-towels-sheets/": "How to Remove Musty Smell & Mold Stains from Towels and Sheets (Clorox)",
+    "https://site.extension.uga.edu/textiles/?p=110": "Remove Stains From Mildew, Mold (UGA Extension)",
+    "https://www.energystar.gov/products/clothes_washers": "Clothes Washers (ENERGY STAR)"
+  }
+}

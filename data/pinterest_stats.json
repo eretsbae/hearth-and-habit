@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "window": {
-    "start": "2026-11-27",
-    "end": "2026-12-24"
+    "start": "2026-11-28",
+    "end": "2026-12-25"
   },
   "summary": {
-    "IMPRESSION": 73,
-    "OUTBOUND_CLICK": 2,
-    "PIN_CLICK": 2,
+    "IMPRESSION": 71,
+    "OUTBOUND_CLICK": 1,
+    "PIN_CLICK": 1,
     "SAVE": 0
   },
   "history": [
@@ -359,6 +359,13 @@
       "IMPRESSION": 73,
       "OUTBOUND_CLICK": 2,
       "PIN_CLICK": 2,
+      "SAVE": 0
+    },
+    {
+      "date": "2026-12-25",
+      "IMPRESSION": 71,
+      "OUTBOUND_CLICK": 1,
+      "PIN_CLICK": 1,
       "SAVE": 0
     }
   ]

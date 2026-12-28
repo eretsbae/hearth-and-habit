@@ -10,7 +10,7 @@ We write for busy people across the United States and Canada — homeowners, ren
 
 ## Who runs this site
 
-Hearth & Habit is edited by **peter.bae**, who plans the topics, sets the sourcing rules below, and reviews every guide before and after it goes live. Corrections go through peter.bae as well: if a guide is wrong, it gets fixed and the "Last reviewed" date at the end of the article is updated.
+Hearth & Habit is run by **peter.bae**, who chose the five topics we cover, sets the sourcing rules below, and is responsible for corrections. If a guide is wrong, tell us and we will fix it and update the "Last updated" date at the end of the article.
 
 ## What we cover
 
@@ -26,13 +26,13 @@ Each topic has a start-here page that lists every guide in it:
 
 Every guide follows the same rules: explain the *why* in plain language, give steps you can actually follow this weekend, and be honest about when a task is worth hiring out. We favor evergreen advice over trends — a good furnace-filter routine matters every single year.
 
-Hearth & Habit uses modern editorial tools, including AI assistance, in researching, drafting, and illustrating its guides. The editor decides what gets covered, checks every figure against the source it cites, and signs off before publication; nothing is published unreviewed.
+Our guides are researched and written with AI and published on a set schedule. Before a new guide goes live, a second AI pass compares its figures with the sources it cites, and an automated check stops posts that are missing sources. A person does not read every guide before it is published, so please tell us if something looks wrong.
 
 ## How we check our facts
 
-Numbers and safety rules come from primary sources, not other blogs: food safety from the USDA and FDA, mold and water from the EPA, energy figures from the U.S. Department of Energy and EIA, fire and electrical safety from NFPA and the CPSC, and lawn and garden timing from university extension services. Articles that rely on those rules link them in a **Sources** section at the end, and the same figure is used on every page of the site.
+Numbers and safety rules come from primary sources wherever one exists: food safety from the USDA and FDA, mold and water from the EPA, energy figures from the U.S. Department of Energy and EIA, fire and electrical safety from NFPA and the CPSC, and lawn and garden timing from university extension services. Where no primary source covers a question, we cite manufacturers, trade publications, or specialist sites and say whose claim it is. Articles link what they rely on in a **Sources** section at the end, and the same figure is used on every page of the site.
 
-Every article ends with its editor byline and, once it has been corrected, a "Last reviewed" date. Spotted something wrong or out of date? Tell us through the [contact page](/contact/) and we'll correct the article.
+Every article ends with a note on how it was written and, once it has been changed, a "Last updated" date. Spotted something wrong or out of date? Tell us through the [contact page](/contact/) and we'll correct the article.
 
 ## Get in touch
 

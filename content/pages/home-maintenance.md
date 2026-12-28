@@ -24,4 +24,4 @@ If you read one guide in this section, make it [Winter Home Prep Checklist: What
 
 ## What you can expect from these guides
 
-Every figure comes from a source we link in the article: code bodies, manufacturer manuals, utilities, university extension services, and insurer research. Where the top search results disagree or leave something out, the guide says so and shows the evidence. Guides are reviewed by peter.bae, and each one lists its sources at the end.
+Every figure comes from a source we link in the article: code bodies, manufacturer manuals, utilities, university extension services, and insurer research. Where the top search results disagree or leave something out, the guide says so and shows the evidence. Each guide lists its sources at the end.

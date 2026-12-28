@@ -24,4 +24,4 @@ If you read one guide in this section, make it [DIY Home Energy Audit: A Room-by
 
 ## What you can expect from these guides
 
-Rates and efficiency figures come from the U.S. Energy Information Administration, the Department of Energy, utilities, and manufacturer specifications, and the same figure is used across the site. Guides are reviewed by peter.bae, and each one lists its sources at the end.
+Rates and efficiency figures come from the U.S. Energy Information Administration, the Department of Energy, utilities, and manufacturer specifications, and the same figure is used across the site. Each guide lists its sources at the end.

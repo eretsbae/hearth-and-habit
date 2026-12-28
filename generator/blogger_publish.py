@@ -179,7 +179,7 @@ def json_ld_block(cfg: dict, fm: dict, hero_url: str, page_url: str, faq_pairs: 
             "datePublished": str(fm.get("date", "")),
             "dateModified": str(fm.get("updated") or fm.get("date", "")),
             "image": [hero_url] if hero_url else [],
-            "author": {"@type": "Person", "name": cfg.get("author") or cfg.get("site_name", "Hearth & Habit")},
+            "author": {"@type": "Organization", "name": cfg.get("site_name", "Hearth & Habit")},
             "publisher": {"@type": "Organization", "name": cfg.get("site_name", "Hearth & Habit")},
             **({"mainEntityOfPage": page_url} if page_url else {}),
         }
@@ -399,12 +399,12 @@ def editorial_footer(cfg: dict, fm: dict) -> str:
     author = str(cfg.get("author") or "").strip()
     parts = []
     if author:
-        parts.append(f"Written and reviewed by <strong>{author}</strong> for {cfg.get('site_name', 'Hearth & Habit')}")
+        parts.append(f"Researched and written with AI for {cfg.get('site_name', 'Hearth & Habit')}, run by <strong>{author}</strong>")
     updated = fm.get("updated")
     if updated:
         try:
             d = datetime.date.fromisoformat(str(updated))
-            parts.append(f'Last reviewed {d.strftime("%B")} {d.day}, {d.year}')
+            parts.append(f'Last updated {d.strftime("%B")} {d.day}, {d.year}')
         except ValueError:
             pass
     if not parts:

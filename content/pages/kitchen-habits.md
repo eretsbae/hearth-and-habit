@@ -24,4 +24,4 @@ If you read one guide in this section, make it [Fridge and Freezer Storage Chart
 
 ## What you can expect from these guides
 
-Time and temperature limits come from USDA FSIS, FDA, and university extension pages, and the same figure appears in every guide that uses it. Guides are reviewed by peter.bae, and each one lists its sources at the end.
+Time and temperature limits come from USDA FSIS, FDA, and university extension pages, and the same figure appears in every guide that uses it. Each guide lists its sources at the end.

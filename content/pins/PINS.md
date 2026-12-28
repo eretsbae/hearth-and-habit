@@ -2,7 +2,7 @@
 
 이 파일은 자동 생성됩니다 (`generator/make_pin.py --manifest`). 수동 편집해도 다음 실행 때 덮어써집니다.
 
-핀 74개 준비됨 · 게시 완료 73개(수동 38 · API 35) · 대기 1개
+핀 75개 준비됨 · 게시 완료 74개(수동 38 · API 36) · 대기 1개
 
 ## 게시 방식
 
@@ -98,14 +98,14 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
   - 링크: https://www.hearth-habit.com/2026/12/why-does-my-washing-machine-leave-gray.html
   - 설명: Gray fuzz on dark clothes is usually towel lint, or detergent residue that only looks like lint. How to tell them apart, why winter is worse, and each fix.
 
-- [ ] **How Long Can You Leave Wet Laundry in the Washer Before It Has to Be Rewashed?**
+- [x] **How Long Can You Leave Wet Laundry in the Washer Before It Has to Be Rewashed?**
   - 이미지: `content/pins/how-long-wet-laundry-can-sit-in-washer.png`
   - 링크: https://www.hearth-habit.com/2026/12/how-long-can-you-leave-wet-laundry-in.html
   - 설명: Left wet laundry in the washer overnight? If it smells clean, dry it. If it smells musty or sat a full day, rewash it. Where the 8, 12 and 24 hour rules come from.
 
 ## 보드: Energy & Utility Savings
 
-(15개)
+(16개)
 
 - [x] **How to Cut Your Electric Bill Without Buying Anything: 9 No-Cost Habits That Work**
   - 이미지: `content/pins/cut-electric-bill-no-cost-habits.png`
@@ -181,6 +181,11 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
   - 이미지: `content/pins/how-much-do-holiday-lights-add-to-electric-bill.png`
   - 링크: https://www.hearth-habit.com/2026/12/how-much-do-holiday-lights-actually-add.html
   - 설명: A tree of 300 old mini-lights adds about $3.67 a season at 17 cents per kWh; 125 incandescent C7 bulbs add about $19. Price your own display in five steps.
+
+- [ ] **Is It Cheaper to Wash Clothes in Cold Water, and Does It Still Get Them Clean?**
+  - 이미지: `content/pins/wash-clothes-in-cold-water-cost-and-cleaning.png`
+  - 링크: https://www.hearth-habit.com/2026/12/is-it-cheaper-to-wash-clothes-in-cold.html
+  - 설명: Yes, cold water washing is cheaper, but savings depend on your water heater and washer. See the cost per 100 loads and what to do when cold falls short.
 
 ## 보드: Home Maintenance & Repairs
 

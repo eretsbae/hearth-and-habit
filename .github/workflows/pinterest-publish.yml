@@ -81,6 +81,19 @@ jobs:
           PINTEREST_TOKEN_PASSPHRASE: ${{ secrets.PINTEREST_TOKEN_PASSPHRASE }}
         run: python generator/pinterest_stats.py
 
+      - name: Check that every pin is still accounted for
+        # Read-only: never edits or deletes a pin. Compares the API's pin list
+        # with data/pinterest_pins.json and the account's pin count, and sends
+        # one KakaoTalk message when something new is off. Never fails the run.
+        if: always()
+        env:
+          PINTEREST_APP_ID: ${{ secrets.PINTEREST_APP_ID }}
+          PINTEREST_APP_SECRET: ${{ secrets.PINTEREST_APP_SECRET }}
+          PINTEREST_TOKEN_PASSPHRASE: ${{ secrets.PINTEREST_TOKEN_PASSPHRASE }}
+          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+          KAKAO_TOKEN_PASSPHRASE: ${{ secrets.KAKAO_TOKEN_PASSPHRASE }}
+        run: python generator/pinterest_audit.py
+
       - name: Commit pin records
         # always(): Pinterest rotates the refresh token on every refresh, and
         # pinterest_publish.py re-encrypts it to disk before it creates any pin.
@@ -91,7 +104,7 @@ jobs:
           git config user.name "hearth-habit-bot"
           git config user.email "actions@users.noreply.github.com"
           git add config/topics.yml
-          [ -f data/pinterest_stats.json ] && git add data/pinterest_stats.json
+          for f in data/pinterest_stats.json data/pinterest_pins.json; do [ -f "$f" ] && git add "$f"; done
           for d in bulk-upload .secrets; do [ -d "$d" ] && git add "$d"; done
           git diff --cached --quiet || git commit -m "chore: Pinterest bookkeeping ($(date -u +%Y-%m-%d))"
           git pull --rebase --autostash origin "$GITHUB_REF_NAME"

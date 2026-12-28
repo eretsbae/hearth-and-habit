@@ -3,8 +3,9 @@
 
 The posts were rewritten, pruned and merged (2026-09 .. 2026-11), but a pin
 is a copy taken on the day it was made: its title, description and link
-never followed. This walks every pin on the account and, matching each pin
-to its post by link path:
+never followed. This walks every pin on the account (including the ones the
+API listing leaves out, from pinterest_audit.py's ledger) and, matching each
+pin to its post by link path:
 
   * pin -> a post that was pruned (status drafted) or retired, and another
     live post genuinely answers the pin's question (RELINKS below, or the
@@ -42,6 +43,7 @@ sys.path.insert(0, str(ROOT / "generator"))
 
 import pinterest_client as pc  # noqa: E402
 from make_pin import hook_text  # noqa: E402
+from pinterest_audit import all_pins  # noqa: E402
 from pinterest_bulk_sync import link_key, production_access_token  # noqa: E402
 from pinterest_publish import (  # noqa: E402
     TOPICS_CONFIG,
@@ -102,6 +104,8 @@ def plan(topics_data: dict, pins: list[dict]) -> tuple[list[dict], list[dict]]:
             continue
         slug = t.get("published_slug")
         if t.get("status") == "published":
+            if pin.get("unlisted"):
+                continue  # known from the ledger only: its current text is not readable
             # Pins made in the current design were written from the current
             # post; leave them alone.
             if pin.get("id") in (t.get("pinterest_refresh_pin_id"),) or (
@@ -222,7 +226,7 @@ def main() -> int:
         return 1
 
     topics_data = load_yaml(TOPICS_CONFIG)
-    pins = pc.list_pins(token)
+    pins = all_pins(token, topics_data)
     boards = pc.list_boards(token)
     board_cache = pc.board_index(boards)
     archive_id = board_cache.get(pc.board_key(ARCHIVE_BOARD))

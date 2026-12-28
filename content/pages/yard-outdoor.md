@@ -24,4 +24,4 @@ If you read one guide in this section, make it [Fall-to-Spring Yard Calendar: Mo
 
 ## What you can expect from these guides
 
-Timing, seed rates, and plant-care rules come from land-grant university extension pages and are cited in each article. Guides are reviewed by peter.bae, and each one lists its sources at the end.
+Timing, seed rates, and plant-care rules come from land-grant university extension pages and are cited in each article. Each guide lists its sources at the end.

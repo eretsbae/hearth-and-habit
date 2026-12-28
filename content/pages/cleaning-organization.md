@@ -24,4 +24,4 @@ If you read one guide in this section, make it [House Cleaning Schedule by Room:
 
 ## What you can expect from these guides
 
-We cite the public-health, extension, and manufacturer sources for anything that touches hygiene or safety, and we do not dress up opinions as research. Guides are reviewed by peter.bae, and each one lists its sources at the end.
+We cite the public-health, extension, and manufacturer sources for anything that touches hygiene or safety, and we do not dress up opinions as research. Each guide lists its sources at the end.

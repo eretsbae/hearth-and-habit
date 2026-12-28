@@ -100,7 +100,7 @@ and dossier shape are in `RESEARCH_SYSTEM` and `RESEARCH_USER`. The fact registr
      or inputs visible (a cost table at the registry rate and three wattages, a thaw-time table from
      the USDA rule, a freeze-risk table by overnight low). Never a made-up measurement or anecdote.
    - Do not sign the post or mention the editor in the body. The publish step appends the byline
-     ("Written and reviewed by peter.bae") and the reviewed date after the body.
+     ("Researched and written with AI ... run by peter.bae") and the updated date after the body.
    - End with `## Sources`: 3–8 bullets in the form `- [Title](URL) — what it supports`, using only
      dossier sources or registry URLs. No other external links anywhere.
 

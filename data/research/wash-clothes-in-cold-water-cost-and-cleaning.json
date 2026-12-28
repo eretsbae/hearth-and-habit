@@ -1,0 +1,166 @@
+{
+  "reader_situation": "Pays the electric or gas bill, has read that cold washing saves a lot, and worries clothes will come out dingy or unsanitary.",
+  "direct_answer": "Yes, it is cheaper, by roughly 3 to 25 cents a load coming from warm depending on heater and washer, and it cleans everyday laundry well. Greasy loads, whites and icy winter tap water are the exceptions.",
+  "consensus": [
+    "Most washer energy goes to heating water",
+    "Cold is fine for everyday loads but weaker on oily soil"
+  ],
+  "gaps": [
+    "Savings depend on heater fuel and washer fill, not just the temperature setting",
+    "The $150 a year ad figure assumes a non-HE washer, all loads moved from hot, and 8 loads a week",
+    "Most homes already wash warm or cold, so the realistic switch is warm to cold",
+    "Cold and Tap Cold can be different settings, and detergent wants about 60F water",
+    "Old advice to add extra detergent in cold conflicts with current residue advice"
+  ],
+  "evidence": [
+    {
+      "claim": "Water heating is about 90% of washer energy, and cold cleans well except on oily stains",
+      "detail": "Water heating consumes about 90% of the energy it takes to operate a clothes washer; hot to warm can cut energy use in half; cold will generally do a good job of cleaning unless dealing with oily stains. 14 gallons a load certified vs 20 standard; about 300 loads a year.",
+      "source_url": "https://www.energystar.gov/products/clothes_washers",
+      "source_title": "Clothes Washers (ENERGY STAR)"
+    },
+    {
+      "claim": "Energy needed to heat water",
+      "detail": "Q = m x Cp x dT; one gallon weighs 8.3 pounds; Cp = 1 BTU per lb-F; 1 kWh = 3412 BTU.",
+      "source_url": "https://courses.ems.psu.edu/egee102/node/2347",
+      "source_title": "Energy Required for Water Heating, EGEE 102 (Penn State)"
+    },
+    {
+      "claim": "Older washer fill volume and warm mix",
+      "detail": "A standard-sized top loading washer holds about 18 gallons at high fill. A warm wash uses half as much hot water as a hot wash. Cold water averages 50-55F but can be 40F or lower in winter.",
+      "source_url": "https://conservancy.umn.edu/server/api/core/bitstreams/23e298e6-7d06-4fbd-a0f5-d2499ac8c4e8/content",
+      "source_title": "Machine Laundering, Extension Folder 611 (University of Minnesota, 1981)"
+    },
+    {
+      "claim": "What makes cold washing work better, and where hot wins",
+      "detail": "Cold is more effective with full wash time (10-18 min), detergent completely dissolved before clothes are added, and items that are not greasy or heavily soiled; also advises 1-1/2 to 2 times more detergent. Hot removes more soil with less oily build-up. Cold prevents setting of milk, eggs, blood. Longer wash periods remove more soil, especially in cold water.",
+      "source_url": "https://conservancy.umn.edu/server/api/core/bitstreams/23e298e6-7d06-4fbd-a0f5-d2499ac8c4e8/content",
+      "source_title": "Machine Laundering, Extension Folder 611 (University of Minnesota, 1981)"
+    },
+    {
+      "claim": "Cold not recommended for whites or heavy soil; rinse temperature matters little",
+      "detail": "Cold water is not recommended for white fabrics or heavily soiled items. Temperature of the rinse water has little effect on the cleaning. Cold supply may be as low as 40F in winter or as high as 80F in summer. Lukewarm-to-cold water may be chosen to protect dark colors.",
+      "source_url": "https://vtechworks.lib.vt.edu/bitstreams/d1a61b8d-b01e-4e59-b910-77dac4106038/download",
+      "source_title": "The Laundry System, Publication 346-030 (Virginia Cooperative Extension, 1988)"
+    },
+    {
+      "claim": "Hot wash is capped by the tank, warm mix varies, and dingy clothes may need more detergent",
+      "detail": "The maximum temperature of a hot wash is limited by the water heater; water in the washer is likely to be at least 10F below the tank temperature. Warm mixing ratio is usually either 50/50 or 40/60 (hot/cold). If clothes appear dingy or gray, the first suggestion is to increase the amount of detergent used.",
+      "source_url": "https://vtechworks.lib.vt.edu/bitstreams/d1a61b8d-b01e-4e59-b910-77dac4106038/download",
+      "source_title": "The Laundry System, Publication 346-030 (Virginia Cooperative Extension, 1988)"
+    },
+    {
+      "claim": "How US homes usually wash",
+      "detail": "2020, million homes: hot 8.72, warm 53.11, cold 42.13, of 103.96 with a clothes washer at home. 1 to 4 loads per week: 70.32.",
+      "source_url": "https://www.eia.gov/consumption/residential/data/2020/hc/pdf/HC%203.1.pdf",
+      "source_title": "Table HC3.1 Appliances in U.S. homes, 2020 (EIA)"
+    },
+    {
+      "claim": "Assumptions behind the $150 a year claim",
+      "detail": "When using a non-HE machine and switching all loads from hot to cold water, based on 13.3c/kWh and 8 loads per week.",
+      "source_url": "https://us.pg.com/blogs/pg-sustainability-tide-ariel-cold-water-wash/",
+      "source_title": "Washing Your Clothes on Cold with Tide and Ariel Does a World of Good (P&G)"
+    },
+    {
+      "claim": "Detergent suffers below about 60F",
+      "detail": "Detergent performance can be seriously affected when used in extremely cold water, usually below 60 degrees Fahrenheit. If the cold inlet is below 60F, select Warm rather than Cold.",
+      "source_url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17823",
+      "source_title": "Washer - Water Temperature (GE Appliances)"
+    },
+    {
+      "claim": "White residue causes",
+      "detail": "The page lists several causes, among them too much detergent and water too cold to dissolve it. For a cold wash, ensure water is at least 60 degrees.",
+      "source_url": "https://producthelp.whirlpool.com/Laundry/Washers/Product_Info/Washer_Product_Assistance/Clothing_has_White_Residue",
+      "source_title": "Clothing has White Residue (Whirlpool)"
+    },
+    {
+      "claim": "Cold and Tap Cold differ on some washers",
+      "detail": "Table: Hot 101-115, Warm 80-85, Cool 65-75, Cold 55-65, Tap Cold = tap temperature. In cold regions the washer brings in warm water to reach the target when cold is selected.",
+      "source_url": "https://producthelp.whirlpool.com/Laundry/Washers/Product_Info/Washer_Product_Assistance/Getting_Cold_Water_when_Warm_or_Hot_was_Selected",
+      "source_title": "Getting Cold Water when Warm or Hot was Selected (Whirlpool)"
+    },
+    {
+      "claim": "Residential gas price",
+      "detail": "$15.23 per thousand cubic feet, 2025 annual average.",
+      "source_url": "https://www.eia.gov/dnav/ng/hist/n3010us3a.htm",
+      "source_title": "U.S. Price of Natural Gas Delivered to Residential Consumers (EIA)"
+    },
+    {
+      "claim": "Gas unit conversion",
+      "detail": "1,000 cubic feet = 10.37 therms; 100 cubic feet = 103,700 Btu = 1.037 therms.",
+      "source_url": "https://www.eia.gov/tools/faqs/faq.php?id=45&t=8",
+      "source_title": "How do I convert natural gas prices (EIA)"
+    },
+    {
+      "claim": "Gas tank water heater minimum efficiency",
+      "detail": "20 to 55 gallons, high draw: UEF 0.6920 - (0.0013 x Vr). At 40 gallons that is 0.64.",
+      "source_url": "https://www.law.cornell.edu/cfr/text/10/430.32",
+      "source_title": "10 CFR 430.32 (Cornell LII)"
+    },
+    {
+      "claim": "Heat pump water heater minimum rating",
+      "detail": "Integrated heat pump units: UEF of at least 3.30.",
+      "source_url": "https://www.energystar.gov/products/water_heaters/residential_water_heaters_key_product_criteria",
+      "source_title": "Water Heater Key Product Criteria (ENERGY STAR)"
+    },
+    {
+      "claim": "Dust mites need hot water",
+      "detail": "Wash bedding once a week in hot water, 130 to 140F, to kill dust mites.",
+      "source_url": "https://www.niehs.nih.gov/health/topics/agents/allergens/dustmites",
+      "source_title": "Dust Mites and Cockroaches (NIEHS)"
+    },
+    {
+      "claim": "Laundry when someone is sick",
+      "detail": "Launder using detergent and recommended water temperature. Dry items completely. It is safe to wash with other people's items. Wash hands after handling dirty laundry.",
+      "source_url": "https://www.cdc.gov/hygiene/about/when-and-how-to-clean-and-disinfect-your-home.html",
+      "source_title": "When and How to Clean and Disinfect Your Home (CDC)"
+    },
+    {
+      "claim": "Heat and bacteria",
+      "detail": "Washing at 50C (122F) and above is generally enough to remove bacteria in household washing; oxidizing bleach is also named.",
+      "source_url": "https://www.mdpi.com/2076-2607/8/11/1709",
+      "source_title": "Textile malodour development review (Van Herreweghen et al., 2020)"
+    },
+    {
+      "claim": "Do not machine-dry a stained garment",
+      "detail": "Never dry a stained garment in the dryer, or it may become impossible to remove. Oily stains: work in liquid detergent and wash at the highest recommended temperature.",
+      "source_url": "https://agrilifeextension.tamu.edu/wp-content/uploads/2025/04/Quick-Stain-Removal-Guide.pdf",
+      "source_title": "Quick Stain Removal Guide (Texas A&M)"
+    }
+  ],
+  "real_questions": [
+    "Is washing in cold water really cheaper?",
+    "Does cold water clean clothes as well?",
+    "Why is there detergent residue after a cold wash?",
+    "Does cold water kill germs?"
+  ],
+  "original_asset": {
+    "type": "cost table",
+    "spec": "Water-heating cost per 100 loads avoided by washing cold. BTU = gallons x 8.3 x 65F (55 to 120F). 7 gal (half of 14, assumption) = 3,777 BTU = 1.11 kWh; 18 gal = 9,711 BTU = 2.85 kWh. Standard electric at 17.5c/kWh: $19.37 / $49.81. Gas at 0.64 efficiency and 15.23/10.37 = $1.47 per therm: $8.67 / $22.28. Heat pump at 3.30: $5.87 / $15.09. Warm = half of hot. Annual warm-to-cold at 208 loads: electric $20 / $52, gas $9 / $23. Winter: 7 x 8.3 x 20F = 1,162 BTU = 0.34 kWh = 6c."
+  },
+  "cautions": [
+    "The 7-gallon wash fill is an assumption, not a sourced figure",
+    "The Minnesota (1981) and Virginia (1988) guides are old; date them in the text",
+    "Never mix chlorine bleach with vinegar, other acids or ammonia",
+    "Do not claim that cold water disinfects"
+  ],
+  "sources": {
+    "https://www.energystar.gov/products/clothes_washers": "Clothes Washers (ENERGY STAR)",
+    "https://courses.ems.psu.edu/egee102/node/2347": "Energy Required for Water Heating, EGEE 102 (Penn State)",
+    "https://conservancy.umn.edu/server/api/core/bitstreams/23e298e6-7d06-4fbd-a0f5-d2499ac8c4e8/content": "Machine Laundering, Extension Folder 611 (University of Minnesota, 1981)",
+    "https://vtechworks.lib.vt.edu/bitstreams/d1a61b8d-b01e-4e59-b910-77dac4106038/download": "The Laundry System, Publication 346-030 (Virginia Cooperative Extension, 1988)",
+    "https://www.eia.gov/consumption/residential/data/2020/hc/pdf/HC%203.1.pdf": "Table HC3.1 Appliances in U.S. homes, 2020 (EIA)",
+    "https://us.pg.com/blogs/pg-sustainability-tide-ariel-cold-water-wash/": "Washing Your Clothes on Cold with Tide and Ariel Does a World of Good (P&G)",
+    "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17823": "Washer - Water Temperature (GE Appliances)",
+    "https://producthelp.whirlpool.com/Laundry/Washers/Product_Info/Washer_Product_Assistance/Clothing_has_White_Residue": "Clothing has White Residue (Whirlpool)",
+    "https://producthelp.whirlpool.com/Laundry/Washers/Product_Info/Washer_Product_Assistance/Getting_Cold_Water_when_Warm_or_Hot_was_Selected": "Getting Cold Water when Warm or Hot was Selected (Whirlpool)",
+    "https://www.eia.gov/dnav/ng/hist/n3010us3a.htm": "U.S. Price of Natural Gas Delivered to Residential Consumers (EIA)",
+    "https://www.eia.gov/tools/faqs/faq.php?id=45&t=8": "How do I convert natural gas prices (EIA)",
+    "https://www.law.cornell.edu/cfr/text/10/430.32": "10 CFR 430.32 (Cornell LII)",
+    "https://www.energystar.gov/products/water_heaters/residential_water_heaters_key_product_criteria": "Water Heater Key Product Criteria (ENERGY STAR)",
+    "https://www.niehs.nih.gov/health/topics/agents/allergens/dustmites": "Dust Mites and Cockroaches (NIEHS)",
+    "https://www.cdc.gov/hygiene/about/when-and-how-to-clean-and-disinfect-your-home.html": "When and How to Clean and Disinfect Your Home (CDC)",
+    "https://www.mdpi.com/2076-2607/8/11/1709": "Textile malodour development review (Van Herreweghen et al., 2020)",
+    "https://agrilifeextension.tamu.edu/wp-content/uploads/2025/04/Quick-Stain-Removal-Guide.pdf": "Quick Stain Removal Guide (Texas A&M)"
+  }
+}

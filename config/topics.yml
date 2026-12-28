@@ -1481,7 +1481,9 @@ topics:
   pinterest_pin_design: 2
 - title: Is It Cheaper to Wash Clothes in Cold Water, and Does It Still Get Them Clean?
   pillar: energy-savings
-  status: pending
+  status: published
+  published_slug: wash-clothes-in-cold-water-cost-and-cleaning
+  written_by: claude-code
 - title: How Much Does a Second Refrigerator in the Garage Really Cost to Run?
   pillar: energy-savings
   status: pending

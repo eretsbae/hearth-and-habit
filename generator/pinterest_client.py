@@ -112,7 +112,7 @@ def refresh_access_token(app_id: str, app_secret: str, refresh_token: str,
     if not resp.ok:
         raise SystemExit(
             f"ERROR: Pinterest token refresh failed ({resp.status_code}): {resp.text.strip()}\n"
-            "Pinterest refresh tokens last about a year; if this one expired or was "
+            "Pinterest refresh tokens last 60 days from the last refresh; if this one expired or was "
             f"revoked, {_HINT}"
         )
     return resp.json()
@@ -162,6 +162,11 @@ def list_pins(access_token: str) -> list[dict]:
     what lets the daily workflow notice pins that the bulk CSV importer
     created and record them without anyone running --mark-pinned.
     include_protected_pins: a pin on a secret board still counts as pinned.
+
+    Not complete: pins Pinterest flags as unsafe on its side can be left out
+    although they are still on the profile (2026-12-28: 136 listed, 142 on
+    the profile). pinterest_audit.py keeps the ledger that catches those, so
+    use pinterest_audit.all_pins() where a missing pin would matter.
     """
     pins, bookmark = [], None
     while True:
@@ -177,6 +182,18 @@ def list_pins(access_token: str) -> list[dict]:
         bookmark = payload.get("bookmark")
         if not bookmark:
             return pins
+
+
+def get_pin(access_token: str, pin_id: str) -> tuple[int, dict]:
+    """(HTTP status, pin) for one pin. Never raises on an HTTP error: the
+    caller is asking whether a pin that GET /pins left out still exists, so
+    a 404 is an answer, not a failure."""
+    resp = requests.get(f"{API}/pins/{pin_id}", headers=_auth_headers(access_token), timeout=30)
+    try:
+        body = resp.json()
+    except ValueError:
+        body = {}
+    return resp.status_code, body if isinstance(body, dict) else {}
 
 
 def create_board(access_token: str, name: str, description: str,

@@ -133,7 +133,7 @@ Energy & Utility Savings / Kitchen & Food Habits / Yard & Outdoor Basics).
 - **보드를 번갈아 사용**합니다. 매 실행마다 서로 다른 필러에서 하나씩 뽑아 올립니다.
 - **중복 게시 없음** — 게시된 핀 ID가 `config/topics.yml`에 기록되고, 핀 하나 올릴 때마다
   즉시 저장되므로 중간에 오류가 나도 이미 올린 것이 다시 올라가지 않습니다.
-- **토큰 자동 갱신** — Pinterest refresh token은 약 1년 유효하고, 갱신 시 교체되면
+- **토큰 자동 갱신** — Pinterest refresh token은 60일 유효하고, 갱신할 때마다 새 토큰(다시 60일)으로 교체되면
   워크플로우가 재암호화해 자동 커밋합니다.
 
 ## 핀 디자인 2 (2026-11-05)와 기존 핀 정리
@@ -265,6 +265,7 @@ git push origin main
 | `code exchange failed` + `"code":2` | App ID/secret 쌍이 거부된 것입니다(code 자체의 문제가 아님). secret 프롬프트에 오타가 들어갔거나(한글 IME, 붙여넣기 실패) 포털에서 secret을 재생성한 경우. `PINTEREST_APP_ID`/`PINTEREST_APP_SECRET`을 env로 넣고 재실행 |
 | `code exchange failed` (그 외) | Redirect URI가 앱 설정과 글자 하나까지 같은지 확인. code는 1회용이고 몇 분 내 만료되므로 새로 발급받아 즉시 사용 |
 | `pin creation failed` + 권한 관련 메시지 | 앱 scope에 `pins:write`가 있는지, Pinterest 계정이 비즈니스 계정인지 확인 |
-| `token refresh failed` | refresh token 만료(약 1년) 또는 앱 접근 취소. `python generator/pinterest_auth.py` 재실행 후 토큰 파일 다시 커밋 |
+| `token refresh failed` | refresh token 만료(60일, 갱신할 때마다 새로 60일) 또는 앱 접근 취소. `python generator/pinterest_auth.py` 재실행 후 토큰 파일 다시 커밋 |
+| 카카오톡 `⚠️ Pinterest 핀 점검` | `pinterest_audit.py`가 매일 핀 목록을 `data/pinterest_pins.json`·계정 핀 수와 대조합니다(읽기 전용, 핀을 바꾸거나 지우지 않음). API 목록은 Pinterest가 unsafe로 표시한 핀을 빠뜨릴 수 있습니다(2026-12-28: 프로필 142개, API 136개). `없는 글로 가는 핀`은 프로필에서 확인하고 지울지 정하세요. 직접 지운 핀이면 `API 목록에 없는 핀` 알림이 한 번 오고 끝입니다 |
 | 핀은 생성됐는데 이미지가 안 보임 | 핀 이미지는 raw.githubusercontent.com에서 제공됩니다. 리포가 public인지 확인 |
 | 보드가 중복 생성됨 | 보드는 **이름**으로 매칭합니다. Pinterest에서 보드 이름을 바꿨다면 `config/topics.yml`의 필러 이름과 다시 맞춰주세요 |

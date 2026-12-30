@@ -1502,7 +1502,9 @@ topics:
   pinterest_pin_design: 2
 - title: Why Does My Stainless Steel Pan Get Rainbow Stains, and Are They Safe?
   pillar: kitchen-habits
-  status: pending
+  status: published
+  published_slug: stainless-steel-pan-rainbow-stains
+  written_by: claude-code
 - title: When Is the Soil Warm Enough to Plant Vegetable Seeds Outdoors in Spring?
   pillar: yard-outdoor
   status: pending

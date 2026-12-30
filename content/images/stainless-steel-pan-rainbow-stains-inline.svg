@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Bar chart: water drops roll at up to 379°F, canola oil smokes at 400°F, palest yellow tint near 554°F, blue tint near 1,004°F">
+  <rect width="1200" height="630" fill="#F6EFE6"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#2E2A24">
+    <text x="60" y="92" font-size="38" font-weight="700">Rainbow tint takes more heat than preheating</text>
+    <g font-size="28">
+      <text x="60" y="190">Water drops roll</text>
+      <text x="60" y="290">Canola oil smokes</text>
+      <text x="60" y="390">Palest yellow tint</text>
+      <text x="60" y="490">Blue tint</text>
+    </g>
+    <g font-size="30" font-weight="700">
+      <text x="609" y="191">up to 379°F</text>
+      <text x="621" y="291">400°F</text>
+      <text x="707" y="391">554°F</text>
+      <text x="959" y="491">1,004°F</text>
+    </g>
+    <text x="60" y="575" font-size="24">Tint temperatures are rough, from a color chart for type 304 steel.</text>
+  </g>
+  <rect x="380" y="150" width="212" height="60" rx="6" fill="#5C6E58"/>
+  <rect x="380" y="250" width="224" height="60" rx="6" fill="#5C6E58"/>
+  <rect x="380" y="350" width="310" height="60" rx="6" fill="#D9A441"/>
+  <rect x="380" y="450" width="562" height="60" rx="6" fill="#B85C38"/>
+</svg>

@@ -1,0 +1,141 @@
+{
+  "reader_situation": "A home cook notices a blue, gold or rainbow sheen on a stainless steel pan, often after preheating it empty or letting it boil dry, and wants to know whether it is still safe, how to get it off and how to stop it coming back.",
+  "direct_answer": "It is heat tint: high heat thickens the thin oxide layer on stainless steel until it shows color. Cookware makers call it harmless and cosmetic. Wipe with white vinegar, use a cleanser paste if needed, and preheat on medium.",
+  "consensus": [
+    "Overheating or heating a pan empty causes the rainbow tint",
+    "Cookware makers describe the tint as cosmetic; it does not change cooking performance",
+    "White vinegar on a soft sponge, or a powdered nonabrasive cleanser, removes it",
+    "Avoid bleach, steel wool and oven cleaner on stainless cookware"
+  ],
+  "gaps": [
+    "Most guides do not say how hot each color implies or compare that with cooking temperatures and oil smoke points",
+    "Few separate rainbow tint from mineral film, burnt-on oil and pitting in one place",
+    "Few admit that 'safe' rests on manufacturers' statements, or mention nickel allergy",
+    "A pan that passes the water-drop test is already above the listed smoke points of butter and extra virgin olive oil"
+  ],
+  "evidence": [
+    {
+      "claim": "Rainbow coloring comes off with white vinegar; avoid oven cleaner, steel wool and bleach",
+      "detail": "'For discoloration, like blue or rainbow coloring, wipe the pan with a sponge or soft cloth and white vinegar.' Cloudy white hard water spots: boil a 1:1 white vinegar to water solution. Nonabrasive, non-chlorine cleanser such as All-Clad cookware cleaner, Bar Keeper's Friend or Bon Ami, as a paste. Do not use oven cleaners, steel wool, steel scouring pads, or detergents containing bleach.",
+      "source_url": "https://www.all-clad.com/care-use",
+      "source_title": "All-Clad Use and Care Guide"
+    },
+    {
+      "claim": "Heat limits and handling for clad stainless pans",
+      "detail": "'Extended exposure to temperatures over 500°F can cause stainless steel to change color.' 'Oven and broiler safe up to 600°F.' Preheat on low to moderate heat; empty pans should not be left on a hot burner apart from preheating. 'Never place a hot pan under cold water, as it could cause warping.' Bring liquids to a boil before adding salt to avoid small white dots or pits; pitting does not interfere with cooking performance.",
+      "source_url": "https://www.all-clad.com/care-use",
+      "source_title": "All-Clad Use and Care Guide"
+    },
+    {
+      "claim": "High heat causes blue, gold or rainbow stains and performance is not usually affected",
+      "detail": "'Blue, gold, or rainbow-colored stains can appear when stainless steel is exposed to high heat.' It 'does not usually affect the performance of the pan.' Add a small amount of vinegar, wipe with a soft sponge or cloth, rinse and dry thoroughly. White spots or cloudy film are often minerals in water: equal parts water and white vinegar, simmer, remove from heat. 'Metal scouring pads and steel wool will leave permanent scratches.'",
+      "source_url": "https://www.all-clad.com/blog/post/cleaning-and-caring-for-stainless-steel",
+      "source_title": "How to Clean Stainless Steel Cookware (All-Clad)"
+    },
+    {
+      "claim": "KitchenAid says the tints are harmless; boiling dry can cause serious damage",
+      "detail": "Paraphrase: overheating or boiling dry can cause yellow, brown, dark purple, blue or rainbow tints. Although harmless, they can spoil the appearance. Boiling dry can cause serious damage to the product and cooking surface. Discoloration is not covered by the warranty.",
+      "source_url": "https://producthelp.kitchenaid.com/Kitchenware/Cookware/Cleaning_Stainless_Cookware",
+      "source_title": "Cleaning Stainless Cookware (KitchenAid Product Help)"
+    },
+    {
+      "claim": "The tint is a thickened oxidized layer and a purely aesthetic issue",
+      "detail": "'the oxidized top layer of metal can thicken, which causes a rainbow tint.' 'Rainbow staining is purely an aesthetic issue.' It 'doesn't affect the cooking performance of your pan at all.' Enough diluted white vinegar to cover the stain; 'Repeat if needed.'",
+      "source_url": "https://madeincookware.com/blogs/the-dreaded-rainbow-stain-and-how-to-fix-it",
+      "source_title": "How to Clean Rainbow Stains from Stainless Steel (Made In)"
+    },
+    {
+      "claim": "Salt and bleach cause permanent pitting",
+      "detail": "Pitting comes from chloride in salt; 'once pitting starts, it cannot be reversed or removed'; 'pitting does not affect the performance of your cookware'; 'only add salt to water once it's already come to a boil'; sodium hypochlorite in bleach 'also leads to pitting'. No bleach-based cleaners, steel wool or oven cleaner.",
+      "source_url": "https://madeincookware.com/blogs/stainless-steel-cookware-pitting",
+      "source_title": "How to Prevent Pitting in Stainless Steel Cookware (Made In)"
+    },
+    {
+      "claim": "Bar Keepers Friend should stay on no more than a minute",
+      "detail": "'wet the surface, apply a small amount of BKF, scrub with a damp cloth or sponge, and rinse thoroughly.' 'don't leave it on for more than one minute, especially on metal surfaces.'",
+      "source_url": "https://barkeepersfriend.com/?p=14388",
+      "source_title": "Household Cleaners & Products to Restore Shine (Bar Keepers Friend)"
+    },
+    {
+      "claim": "Burnt-on oil is amber to brown; blue and purple is heat tint",
+      "detail": "Burnt-on oil is an 'amber-to-brown stain'; 'if the discoloration you're looking at is blue-and-purple rather than brown, that's not oil at all — it's heat tint.' Cleansing-powder paste is the second step after soap. Lists oven cleaner for heavy buildup, which conflicts with All-Clad and Made In.",
+      "source_url": "https://www.heritagesteel.us/blogs/handbook/how-to-clean-off-burnt-on-oil",
+      "source_title": "How to clean off burnt-on oil (Heritage Steel)"
+    },
+    {
+      "claim": "Stainless steel contains nickel and is protected by a thin chromium-aided layer",
+      "detail": "'Stainless steel is commonly composed of iron, chromium and nickel'. 'Chromium in stainless steel helps to form a very thin and protective surface layer that gives it corrosion (rust) resistance.' 'Don't use cookware containing nickel, if you are allergic to nickel.' 'Add salt only after water is boiling to avoid surface pitting of stainless steel cookware.' Does not mention rainbow tint.",
+      "source_url": "https://www.canada.ca/en/health-canada/services/household-products/safe-use-cookware.html",
+      "source_title": "The safe use of cookware and bakeware (Health Canada)"
+    },
+    {
+      "claim": "Long-cooked tomato sauce picks up nickel and chromium, most from new steel",
+      "detail": "Kamerud et al. 2013: tomato sauce cooked 2 to 20 hours, 10 consecutive cycles. New steel gave the largest increases; leaching fell and stabilized after the sixth cycle but did not stop. Tenth cycle averaged 88 micrograms nickel and 86 micrograms chromium per 126 g serving. Did not address rainbow tint.",
+      "source_url": "https://superfund.oregonstate.edu/our-research/publications/stainless-steel-leaches-nickel-and-chromium-foods-during-cooking",
+      "source_title": "Stainless steel leaches nickel and chromium into foods during cooking (Oregon State University)"
+    },
+    {
+      "claim": "Heat-tint color chart for type 304 stainless steel",
+      "detail": "Approximate °C: pale yellow 290, straw yellow 340, dark yellow 370, brown 390, purple brown 420, dark purple 450, blue 540, dark blue 600. Charts are usually based on heating for one hour; colors deepen with time; no single table represents all cases. Posted by a steel tube supplier with no original author shown; heating conditions for this table are not specified. A second reproduction matches row by row.",
+      "source_url": "https://tubingchina.com/Heat-tint-temper-colours-on-stainless-steel-surfaces-heated-in-air.htm",
+      "source_title": "Heat Temper Colours on Stainless Steel Surfaces Heated in Air"
+    },
+    {
+      "claim": "Second copy of the heat-tint chart agrees",
+      "detail": "Same eight colors and temperatures for type 304, with the same caveats on one-hour heating and exposure time.",
+      "source_url": "https://materials-welding.blogspot.com/2017/05/heat-tint-temper-colours-on-stainless.html",
+      "source_title": "Heat tint (temper) colours on stainless steel surfaces heated in air"
+    },
+    {
+      "claim": "Thin oxide films show color through light interference",
+      "detail": "Colors of thin oxide films on steel are 'interference effects'; a blue look comes from red being cancelled. About steel generally, not cookware.",
+      "source_url": "https://www.phase-trans.msm.cam.ac.uk/2008/Oxide/Oxide.html",
+      "source_title": "Oxide on Steel and Tempering Colours (University of Cambridge)"
+    },
+    {
+      "claim": "Preheat on medium 2 to 4 minutes and use the water-drop test",
+      "detail": "'Preheat your pan on medium for 2 to 4 minutes.' Drops that sit: too cold; evaporate immediately: too hot; 'When they roll and skitter around like balls, the pan is ready.' The effect occurs at 'about 365 to 379 degrees Fahrenheit'.",
+      "source_url": "https://www.americastestkitchen.com/articles/8156-how-to-make-stainless-steel-nonstick",
+      "source_title": "How to Make Stainless Steel Nonstick (America's Test Kitchen)"
+    },
+    {
+      "claim": "Smoke points of common cooking fats",
+      "detail": "°F: butter 350, canola 400, extra virgin olive oil 320, olive oil 465, safflower 510, vegetable 400 to 450.",
+      "source_url": "https://extension.illinois.edu/blogs/live-well-eat-well/2014-09-22-attention-home-cooks-are-you-using-right-oil-right-job",
+      "source_title": "ATTENTION: Home Cooks. Are you using the right oil for the right job? (University of Illinois Extension)"
+    }
+  ],
+  "real_questions": [
+    "Is it safe to cook in a stainless steel pan with rainbow stains?",
+    "How do I get blue stains off stainless steel cookware?",
+    "Did I ruin my stainless steel pan by letting it boil dry?",
+    "Why does my pan turn rainbow after I boil water?"
+  ],
+  "original_asset": {
+    "type": "color-to-temperature table",
+    "spec": "Type 304 chart °C converted with C x 9 / 5 + 32, then minus 379°F (top of the 365 to 379°F water-drop range). Pale yellow 290C = 554F, +175. Straw yellow 340C = 644F, +265. Brown 390C = 734F, +355. Dark purple 450C = 842F, +463. Blue 540C = 1,004F, +625. Canola 400F is 154F below pale yellow (554 - 400). Rough ranking only."
+  },
+  "cautions": [
+    "The color chart is for type 304 steel, usually heated for one hour, not cookware on a burner; present as a ranking",
+    "No independent test of rainbow-tinted pans was found; harmless is the manufacturers' statement",
+    "Never mix chlorine bleach with vinegar or other acids",
+    "Do the water-drop test only before oil goes in",
+    "Let a boiled-dry pan cool in place before moving it"
+  ],
+  "sources": {
+    "https://www.all-clad.com/care-use": "All-Clad Use and Care Guide",
+    "https://www.all-clad.com/blog/post/cleaning-and-caring-for-stainless-steel": "How to Clean Stainless Steel Cookware (All-Clad)",
+    "https://producthelp.kitchenaid.com/Kitchenware/Cookware/Cleaning_Stainless_Cookware": "Cleaning Stainless Cookware (KitchenAid Product Help)",
+    "https://madeincookware.com/blogs/the-dreaded-rainbow-stain-and-how-to-fix-it": "How to Clean Rainbow Stains from Stainless Steel (Made In)",
+    "https://madeincookware.com/blogs/stainless-steel-cookware-pitting": "How to Prevent Pitting in Stainless Steel Cookware (Made In)",
+    "https://barkeepersfriend.com/?p=14388": "Household Cleaners & Products to Restore Shine (Bar Keepers Friend)",
+    "https://www.heritagesteel.us/blogs/handbook/how-to-clean-off-burnt-on-oil": "How to clean off burnt-on oil (Heritage Steel)",
+    "https://www.canada.ca/en/health-canada/services/household-products/safe-use-cookware.html": "The safe use of cookware and bakeware (Health Canada)",
+    "https://superfund.oregonstate.edu/our-research/publications/stainless-steel-leaches-nickel-and-chromium-foods-during-cooking": "Stainless steel leaches nickel and chromium into foods during cooking (Oregon State University)",
+    "https://tubingchina.com/Heat-tint-temper-colours-on-stainless-steel-surfaces-heated-in-air.htm": "Heat Temper Colours on Stainless Steel Surfaces Heated in Air",
+    "https://materials-welding.blogspot.com/2017/05/heat-tint-temper-colours-on-stainless.html": "Heat tint (temper) colours on stainless steel surfaces heated in air",
+    "https://www.phase-trans.msm.cam.ac.uk/2008/Oxide/Oxide.html": "Oxide on Steel and Tempering Colours (University of Cambridge)",
+    "https://www.americastestkitchen.com/articles/8156-how-to-make-stainless-steel-nonstick": "How to Make Stainless Steel Nonstick (America's Test Kitchen)",
+    "https://extension.illinois.edu/blogs/live-well-eat-well/2014-09-22-attention-home-cooks-are-you-using-right-oil-right-job": "Home Cooks: Are you using the right oil for the right job? (University of Illinois Extension)"
+  }
+}

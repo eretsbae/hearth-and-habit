@@ -2,7 +2,7 @@
 
 이 파일은 자동 생성됩니다 (`generator/make_pin.py --manifest`). 수동 편집해도 다음 실행 때 덮어써집니다.
 
-핀 75개 준비됨 · 게시 완료 74개(수동 38 · API 36) · 대기 1개
+핀 76개 준비됨 · 게시 완료 75개(수동 38 · API 37) · 대기 1개
 
 ## 게시 방식
 
@@ -182,7 +182,7 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
   - 링크: https://www.hearth-habit.com/2026/12/how-much-do-holiday-lights-actually-add.html
   - 설명: A tree of 300 old mini-lights adds about $3.67 a season at 17 cents per kWh; 125 incandescent C7 bulbs add about $19. Price your own display in five steps.
 
-- [ ] **Is It Cheaper to Wash Clothes in Cold Water, and Does It Still Get Them Clean?**
+- [x] **Is It Cheaper to Wash Clothes in Cold Water, and Does It Still Get Them Clean?**
   - 이미지: `content/pins/wash-clothes-in-cold-water-cost-and-cleaning.png`
   - 링크: https://www.hearth-habit.com/2026/12/is-it-cheaper-to-wash-clothes-in-cold.html
   - 설명: Yes, cold water washing is cheaper, but savings depend on your water heater and washer. See the cost per 100 loads and what to do when cold falls short.
@@ -273,7 +273,7 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
 
 ## 보드: Kitchen & Food Habits
 
-(15개)
+(16개)
 
 - [x] **Why Bread Goes Moldy Faster in Summer (It's Not the Heat Alone)**
   - 이미지: `content/pins/why-bread-molds-faster-in-summer.png`
@@ -349,6 +349,11 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
   - 이미지: `content/pins/how-long-homemade-chicken-stock-keeps-in-fridge.png`
   - 링크: https://www.hearth-habit.com/2026/12/how-long-does-homemade-chicken-stock.html
   - 설명: Plan on 2 days for homemade chicken stock at 40°F, 3 at the outside. See why the 3-to-4-day figure is for soup, plus a cooling-depth table by batch size.
+
+- [ ] **Why Does My Stainless Steel Pan Get Rainbow Stains, and Are They Safe?**
+  - 이미지: `content/pins/stainless-steel-pan-rainbow-stains.png`
+  - 링크: https://www.hearth-habit.com/2026/12/why-does-my-stainless-steel-pan-get.html
+  - 설명: Rainbow stains on stainless steel come from high heat and are harmless. See how to wipe them off, what the color says about your burner, and how to stop them.
 
 ## 보드: Yard & Outdoor Basics
 

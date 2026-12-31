@@ -3,7 +3,7 @@
 북미 타겟 Home & Practical Living 자동 블로그. Claude Code 세션이 글+SVG 를 쓰고 GitHub Actions 가 www.hearth-habit.com(Blogger) 에 자동 게시한다.
 
 ## 글 생성은 Claude Code 토큰으로 (2026-10-11 오너 지시)
-- 정기 글은 오너 PC 예약 작업 `hearth_publish_mwf`(월/수/금 20:43 KST, `scripts/claude-publish.ps1`)가 headless `claude -p` 로 쓴다. 세션은 `generator/CLAUDE_RUN.md` 를 따르고 `generator/claude_post.py finalize` 로 main 에 커밋한다. `generate-and-publish.yml`(22:17 KST)은 **게시 전용**이고, 새 글이 없으면 실패해 ci-alerts 이슈가 뜬다.
+- 정기 글은 오너 PC 예약 작업 `hearth_publish_mwf`(월/수/금 20:43 KST, `scripts/claude-publish.ps1`)가 headless `claude -p` 로 쓴다. 웹만 보는 조사 세션(`generator/CLAUDE_RESEARCH.md`) → 파일만 쓰는 집필 세션(`generator/CLAUDE_WRITE.md`) → `generator/publish_stage.py` 가 검사하고 `claude_post.py finalize` 로 main 에 커밋한다(개요 `generator/CLAUDE_RUN.md`). 두 세션에 명령 실행 도구를 주지 않는다. `generate-and-publish.yml`(22:17 KST)은 **게시 전용**이고, 새 글이 없으면 실패해 ci-alerts 이슈가 뜬다.
 - **Anthropic API 크레딧을 쓰는 경로는 폐기했다(2026-10-12)**: `generate_post.py`·`enrich_post.py`는 `ALLOW_ANTHROPIC_API=1` 없이는 exit 2, `enrich-posts.yml`·`quality-preview.yml`은 GitHub 에서 비활성화. 다시 켜지 않는다. 기존 글 보강·수정도 Claude Code 세션(하위 에이전트 + WebSearch/WebFetch)으로 하고 `python generator/check_post.py <slug>` 로 검사한다.
 - 실행 로그: `logs/claude-publish/`(git 제외). 예약 등록·해제: `scripts/register-claude-publish.ps1 [-Unregister]`. 사람용 상세는 `README.md`, `docs/SETUP_GUIDE.md`, `docs/CONTENT_STRATEGY.md`, `blogger/SETUP.md` — 필요한 절만 grep 으로 읽는다.
 

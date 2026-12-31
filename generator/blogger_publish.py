@@ -15,12 +15,14 @@ Requires these environment variables (GitHub Actions secrets):
 Usage:
     python generator/blogger_publish.py
     python generator/blogger_publish.py --draft   # create as drafts for review
+    python generator/blogger_publish.py --dry-run # render and check only, no API calls
 """
 
 from __future__ import annotations
 
 import argparse
 import datetime
+import html as html_text
 import json
 import os
 import re
@@ -284,7 +286,7 @@ def related_posts_html(
     index = post_index()
     items = "".join(
         f'<li style="margin:0 0 6px;"><a href="{t["blogger_url"]}">'
-        f'{index.get(t.get("published_slug"), {}).get("title") or t["title"]}</a></li>'
+        f'{html_text.escape(str(index.get(t.get("published_slug"), {}).get("title") or t["title"]), quote=False)}</a></li>'
         for t in siblings
     )
     hub_link = ""
@@ -320,6 +322,23 @@ def replace_related_block(content: str, new_block: str) -> str:
     return content + "\n" + new_block
 
 
+def print_refused(name: str, issues: list[str]) -> bool:
+    """Say why something is not sent to the blog. True if it is refused."""
+    if issues:
+        print(f"REFUSED: {name} is not published")
+        for issue in list(dict.fromkeys(issues))[:20]:
+            print(f"  - {issue}")
+    return bool(issues)
+
+
+def refused_post(cfg: dict, fm: dict, body: str, page: str) -> bool:
+    """The last gate, on the exact HTML that would be sent and in the environment that
+    sends it. What passed the checks when the post was written may render differently here."""
+    import post_html  # imports this module
+
+    return print_refused(str(fm.get("slug")), post_html.publish_issues(cfg, body, page))
+
+
 def blogger_post_path(blogger_url: str) -> str:
     return urlparse(blogger_url).path
 
@@ -327,9 +346,13 @@ def blogger_post_path(blogger_url: str) -> str:
 def refresh_related_on_published(
     access_token: str, blog_id: str, blog_url: str, topics_data: dict,
     pillar_by_slug: dict, touched_pillars: set[str], skip_slugs: set[str],
-) -> None:
+) -> int:
     """After new posts go live, rewrite the related-posts block of the other
-    live posts in the same pillars so old posts link forward to new ones."""
+    live posts in the same pillars so old posts link forward to new ones.
+    Returns how many blocks the HTML check refused; those posts stay as they are."""
+    import post_html  # imports this module
+
+    refused = 0
     headers = {"Authorization": f"Bearer {access_token}", "Content-Type": "application/json"}
     for topic in topics_data.get("topics", []):
         if (
@@ -363,6 +386,9 @@ def refresh_related_on_published(
             block = related_posts_html(topics_data, pillar, topic.get("published_slug"), blog_url)
             if not block:
                 continue
+            if print_refused(f"related links on '{topic['title']}'", post_html.related_issues(block)):
+                refused += 1
+                continue
             updated = replace_related_block(content, block)
             if updated == content:
                 continue
@@ -381,6 +407,7 @@ def refresh_related_on_published(
             # etc.) shouldn't stop the other posts in this pass from being
             # refreshed — skip and keep going.
             print(f"WARN: network error refreshing '{topic['title']}', skipping ({e})")
+    return refused
 
 
 def find_post_file(slug: str) -> Path | None:
@@ -473,7 +500,7 @@ def sync_live_posts(cfg: dict, topics_data: dict, pillar_by_slug: dict,
         blog_id = (cfg["blogger"].get("blog_id") or "").strip() or get_blog_id(access_token, blog_url)
         headers = {"Authorization": f"Bearer {access_token}", "Content-Type": "application/json"}
 
-    failed = 0
+    failed = refused = 0
     for topic in live:
         slug = topic.get("published_slug")
         path = find_post_file(slug) if slug else None
@@ -484,6 +511,9 @@ def sync_live_posts(cfg: dict, topics_data: dict, pillar_by_slug: dict,
         pillar = pillar_by_slug.get(fm.get("pillar"), {})
         html = render_post_html(cfg, topics_data, pillar_by_slug, fm, body, slug, blog_url,
                                 page_url=topic["blogger_url"])
+        if refused_post(cfg, fm, body, html):
+            refused += 1
+            continue
         if dry_run:
             print(f"  would sync: {fm['title']} ({len(html)} chars) -> {topic['blogger_url']}")
             continue
@@ -509,7 +539,9 @@ def sync_live_posts(cfg: dict, topics_data: dict, pillar_by_slug: dict,
             print(f"WARN: failed to sync '{topic['title']}': {e}")
     if failed:
         print(f"{failed} post(s) failed to sync; re-run to retry (sync is idempotent).")
-    return 1 if failed else 0
+    if refused:
+        print(f"ERROR: {refused} post(s) refused by the HTML check; the live version was left as it is.")
+    return 1 if failed or refused else 0
 
 
 def create_post(access_token: str, blog_id: str, title: str, html: str, labels: list[str], is_draft: bool) -> dict:
@@ -558,7 +590,7 @@ def main() -> int:
     ap.add_argument(
         "--dry-run",
         action="store_true",
-        help="With --sync-content: render and list what would be synced, no API calls.",
+        help="Render and check what would be published (or, with --sync-content, synced), no API calls.",
     )
     args = ap.parse_args()
 
@@ -590,14 +622,14 @@ def main() -> int:
         blog_id = (cfg["blogger"].get("blog_id") or "").strip() or get_blog_id(access_token, blog_url)
         live = [t for t in topics_data["topics"] if t.get("blogger_url")]
         print(f"Relinking related-posts blocks on {len(live)} live posts -> {blog_url}")
-        refresh_related_on_published(
+        refused = refresh_related_on_published(
             access_token, blog_id, blog_url, topics_data,
             pillar_by_slug, set(pillar_by_slug), set(),
         )
         # Nothing new was published, so there is no publish record to
         # protect; only persist if the refresh cached a missing post id.
         save_yaml(TOPICS_CONFIG, topics_data)
-        return 0
+        return 1 if refused else 0
 
     to_publish = [
         t for t in topics_data["topics"]
@@ -612,12 +644,11 @@ def main() -> int:
         print("ERROR: config/site.yml -> blogger.blog_url is not set")
         return 1
 
-    access_token = get_access_token()
-    blog_id = (cfg["blogger"].get("blog_id") or "").strip() or get_blog_id(access_token, blog_url)
-
-    published_any = False
-    touched_pillars: set[str] = set()
-    new_slugs: set[str] = set()
+    # Render and check every pending post before the first one goes live. A non-zero exit
+    # makes the workflow skip the step that commits blogger_url to topics.yml, so
+    # publishing some of them and failing on another would publish the first ones again
+    # on the next run.
+    ready, refused = [], 0
     for topic in to_publish:
         slug = topic.get("published_slug")
         path = find_post_file(slug) if slug else None
@@ -628,8 +659,25 @@ def main() -> int:
         fm, body = parse_frontmatter(path)
         pillar = pillar_by_slug.get(fm.get("pillar"), {})
         full_html = render_post_html(cfg, topics_data, pillar_by_slug, fm, body, slug, blog_url)
-        labels = post_labels(fm, pillar)
+        if refused_post(cfg, fm, body, full_html):
+            refused += 1
+        else:
+            ready.append((topic, slug, fm, full_html, post_labels(fm, pillar)))
+    if refused:
+        print(f"ERROR: {refused} of {len(to_publish)} pending post(s) refused by the HTML check; nothing was published.")
+        return 1
+    if args.dry_run:
+        for _, _, fm, full_html, _ in ready:
+            print(f"  would publish: {fm['title']} ({len(full_html)} chars)")
+        return 0
 
+    access_token = get_access_token()
+    blog_id = (cfg["blogger"].get("blog_id") or "").strip() or get_blog_id(access_token, blog_url)
+
+    published_any = False
+    touched_pillars: set[str] = set()
+    new_slugs: set[str] = set()
+    for topic, slug, fm, full_html, labels in ready:
         print(f"Publishing to Blogger: {fm['title']}")
         result = create_post(access_token, blog_id, fm["title"], full_html, labels, args.draft)
         topic["blogger_url"] = result.get("url", "")
@@ -655,9 +703,12 @@ def main() -> int:
         save_yaml(TOPICS_CONFIG, topics_data)
         if not args.draft:
             try:
+                # Posts of one batch were rendered before any of them had an address, so
+                # they get their links to each other here. A refused block only leaves an
+                # old post as it is; failing now would lose the publish record.
                 refresh_related_on_published(
                     access_token, blog_id, blog_url, topics_data,
-                    pillar_by_slug, touched_pillars, new_slugs,
+                    pillar_by_slug, touched_pillars, new_slugs if len(new_slugs) == 1 else set(),
                 )
             except requests.exceptions.RequestException as e:
                 # Cosmetic step (backfilling links on already-live posts);

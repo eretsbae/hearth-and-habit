@@ -309,8 +309,9 @@ function New-RealCase([string]$name) {
         Get-ChildItem -LiteralPath (Join-Path $source $d) -File | Where-Object { $_.Name -ne 'token.json' -and $_.Extension -in '.py', '.md', '.yml', '.json' } |
             Copy-Item -Destination (Join-Path $c.Repo $d)
     }
+    Copy-Item -LiteralPath (Join-Path $source 'requirements.txt') -Destination $c.Repo  # the Markdown version pin
     & python -c 'import sys; sys.dont_write_bytecode = True; sys.path.insert(0, sys.argv[1]); from generator import test_publish_stage as h; open(sys.argv[2], ''w'', encoding=''utf-8'').write(h.STUB_PHOTO_TOOL)' $source (Join-Path $c.Repo 'scripts\stock_photo.py')
-    & git -C $c.Repo add -- config generator content data scripts 2>&1 | Out-Null
+    & git -C $c.Repo add -- config generator content data scripts requirements.txt 2>&1 | Out-Null
     & git -C $c.Repo commit -q -m 'chore: real files' 2>&1 | Out-Null
     & git -C $c.Repo push -q origin main 2>&1 | Out-Null
     $c.Before = & git -C $c.Bare rev-parse main

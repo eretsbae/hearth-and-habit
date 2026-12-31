@@ -48,6 +48,7 @@ import yaml
 
 import check_post
 import generate_post as gp
+import post_html
 import research
 
 # What each session may have. Must match the --tools lists in claude-publish.ps1.
@@ -65,7 +66,6 @@ MAX_POST = 60 * 1024
 MAX_SVG = 200 * 1024
 MAX_META = 64 * 1024
 MAX_DOSSIER = 1024 * 1024
-RENDER_SECONDS = 30
 
 SLUG_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 URL_RE = re.compile(r"https?://[^\s\"<>()\[\]{}\\]{4,500}")
@@ -111,6 +111,9 @@ RESIDUE = (
     (re.compile(r"://|www\.", re.I), "a bare web address; links must be [text](https://...)"),
     (re.compile(r"\]\("), "a link or image that is not [text](https://...) or ![alt](/images/<name>)"),
     (re.compile(r"^[ \t>]*\*?\[[^\]\n]*\]:", re.M), "a reference-style link, footnote or abbreviation definition"),
+    # "*[" with the rest on later lines. Which text it swallows depends on the Markdown
+    # version, so a link after it can be invisible here and live on the blog.
+    (re.compile(r"^[ \t>+\-*\d.):]*(?<!\*)\*\[", re.M), "an abbreviation definition (a line that starts with *[)"),
     # The publisher's Markdown "extra" extension turns {: onclick=... } into a real attribute.
     (re.compile(r"\{"), "a curly brace (Markdown attribute syntax)"),
 )
@@ -133,8 +136,10 @@ def content_issues(body: str) -> list[str]:
     return issues
 
 
-def plain_issues(where: str, value, low: int, high: int) -> list[str]:
-    """One line of text that later ends up in HTML attributes, titles and pins."""
+def plain_issues(where: str, value, low: int, high: int, brackets: bool = False) -> list[str]:
+    """One line of text that later ends up in HTML attributes, titles, pins and the
+    topic pages. brackets: Pinterest hooks are never rendered, and two live posts
+    have brackets there."""
     if not isinstance(value, str) or not value.strip():
         return [f"{where}: missing, or not a text value"]
     issues = hidden_issue(where, value)
@@ -143,6 +148,8 @@ def plain_issues(where: str, value, low: int, high: int) -> list[str]:
         issues.append(f"{where}: must be a single line")
     if re.search(r"[<>]|://|www\.", folded, re.I):
         issues.append(f"{where}: must not contain < > or a web address")
+    if not brackets and re.search(r"[\[\]{}]", folded):
+        issues.append(f"{where}: must not contain square brackets or curly braces")
     if not low <= len(value.strip()) <= high:
         issues.append(f"{where}: must be {low}-{high} characters, is {len(value.strip())}")
     return issues
@@ -384,8 +391,11 @@ def path_issues(events: list[dict], folder: Path) -> list[str]:
             if value is None and field != "file_path":
                 continue
             if field in ("pattern", "glob") and isinstance(value, str):
+                if re.search(r"[{\[]", value):  # {a,../b} and [.][.] can name a place this check does not see
+                    issues.append(f"tool call {n}: {name} {field} uses braces or brackets")
+                    continue
                 # Judge the part before the first wildcard, and allow no way up after it.
-                value = ".." if ".." in re.split(r"[\\/]", value) else re.split(r"[*?\[{!]", value, maxsplit=1)[0]
+                value = ".." if ".." in re.split(r"[\\/]", value) else re.split(r"[*?!]", value, maxsplit=1)[0]
             if not inside(folder, value):
                 issues.append(f"tool call {n}: {name} {field} is outside the writing folder")
     return issues
@@ -426,6 +436,29 @@ def identity_values(events: list[dict]) -> list[str]:
     return sorted({v for v in map(fold, values) if len(squeeze(v)) >= 4 and v not in GENERIC_NAMES})
 
 
+IDENTITY = "a user name, computer name, e-mail address or folder of this computer"
+
+
+def names_this_computer(text: str, known: list[str]) -> bool:
+    """Does the text contain one of identity_values(), also when it is disguised with
+    spaces, dots, dashes, full-width letters or character codes?"""
+    text = fold(text)
+    flat = squeeze(text)
+    for v in known:
+        # A short plain word could be part of another word; anything else cannot.
+        short = len(squeeze(v)) < 8 and squeeze(v).isalpha()
+        if re.search(rf"(?<!\w){re.escape(v)}(?!\w)", text) if short else squeeze(v) in flat:
+            return True
+    return False
+
+
+def identity_issues(parts: dict, known: list[str]) -> list[str]:
+    """parts: {what it is: text, list or dict that will be committed}. The repository
+    and the blog are public. The messages name the kind of value, never the value."""
+    return [f"{where}: contains {IDENTITY}; remove it"
+            for where, value in parts.items() if any(names_this_computer(t, known) for t in post_html.strings(value))]
+
+
 def host_issue(url) -> str | None:
     if not isinstance(url, str) or len(url) > 4000 or re.search(r"[\s\\]", url.strip()):
         return "a malformed address"
@@ -450,9 +483,10 @@ def request_issues(events: list[dict]) -> list[str]:
     """What the research session sent to the web, failed calls included.
 
     This looks at the transcript afterwards: it cannot take back a request. It
-    keeps such a run from publishing and tells the owner. It does not see values
-    that were encoded (base64, spelled out) or a public name that resolves to a
-    private address. The messages name the kind of value, never the value."""
+    keeps such a run from publishing and tells the owner. It is not a filter against
+    a determined leak: it does not see values that were encoded (base64, hex), written
+    backwards, spelled out or split over several requests, or a public name that
+    resolves to a private address. The messages name the kind of value, never the value."""
     known = identity_values(events)
     issues = []
     for n, (name, arg, _, _) in enumerate(tool_calls(events), 1):
@@ -462,13 +496,10 @@ def request_issues(events: list[dict]) -> list[str]:
         if name == "WebFetch":
             found.add(host_issue(arg.get("url")))
         for field, value in arg.items():
-            text = fold(value if isinstance(value, str) else json.dumps(value, ensure_ascii=False))
-            flat = squeeze(text)
-            for v in known:
-                # A short plain word could be part of another word; anything else cannot.
-                short = len(squeeze(v)) < 8 and squeeze(v).isalpha()
-                if re.search(rf"(?<!\w){re.escape(v)}(?!\w)", text) if short else squeeze(v) in flat:
-                    found.add("a user name, computer name, e-mail address or folder of this computer")
+            text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+            if names_this_computer(text, known):
+                found.add(IDENTITY)
+            text = fold(text)
             if field == "prompt":  # stays with the page reader, so page content is normal here
                 continue
             for pattern, what in ((EMAIL_RE, "an e-mail address"), (DRIVE_RE, "a file path"),
@@ -598,7 +629,16 @@ def photo_queries(raw) -> list[str]:
     return out[:3]
 
 
+def require_markdown() -> None:
+    """Nothing this computer checks is worth anything if it renders posts differently
+    from the publisher. No session can repair that, so it is not a gate problem."""
+    issues = post_html.version_issues()
+    if issues:
+        raise Stop(INTERNAL, issues[0])
+
+
 def cmd_plan(stage: Path, _transcript) -> str:
+    require_markdown()
     state = load_json(stage / "state.json", {"parked": []})
     reapply_parked(state)
     plan = json.loads(must(claude_post("next"), "next"))
@@ -632,6 +672,11 @@ def cmd_research_done(stage: Path, transcript: Path) -> str:
     counts = (f"evidence={len(dossier['evidence'])} dropped={len(dropped)} "
               f"sources={len(dossier['sources'])} fetched={len(fetched)}")
     why = one_line(raw.get("insufficient"), 200)
+    # The dossier, or the reason in topics.yml, is committed. The queries go to a photo site.
+    found = identity_issues({"research result": [dossier, why, photo_queries(raw.get("photo_queries"))]},
+                            identity_values(events))
+    if found:
+        raise Stop(GATE, found[0], found)
     issues = check_post.dossier_issues(dossier, gp.load_yaml(gp.SITE_CONFIG))
     if why or issues:
         reason = f"Research could not support it: {why or '; '.join(issues)}"
@@ -752,12 +797,13 @@ def slug_issues(slug, topics: list[dict]) -> list[str]:
     return []
 
 
-def clean_topics(raw, plan: dict) -> list[dict]:
+def clean_topics(raw, plan: dict, known: list[str]) -> list[dict]:
     """New topic ideas are optional, so a bad one is dropped, not a failure."""
     out = []
     pillars = {p["slug"] for p in plan["pillars"]}
     for t in raw if isinstance(raw, list) and plan["refill_needed"] else []:
-        if not isinstance(t, dict) or t.get("pillar") not in pillars or plain_issues("title", t.get("title"), 10, 120):
+        if not isinstance(t, dict) or t.get("pillar") not in pillars or plain_issues("title", t.get("title"), 10, 120) \
+                or names_this_computer(t["title"], known):
             continue
         months = t.get("season_months")
         months = [m for m in months if type(m) is int and 1 <= m <= 12][:3] if isinstance(months, list) else []
@@ -790,19 +836,6 @@ def fetch_photo(stage: Path, photo_id, slug: str) -> dict:
         if not HTTPS_RE.fullmatch(fields[key]):
             raise ValueError("the photo has no usable credit or license link")
     return {"hero_image": f"/images/{slug}-hero.jpg", **fields}
-
-
-def rendered_issues(stage: Path, slug: str) -> list[str]:
-    """The finished post, rendered as the publisher does it (post_html.py)."""
-    try:
-        proc = run_python(GENERATOR / "post_html.py", slug, timeout=RENDER_SECONDS)
-    except subprocess.TimeoutExpired:
-        return [f"post body: takes more than {RENDER_SECONDS} seconds to render; remove long runs of brackets or symbols"]
-    try:
-        return [str(p) for p in json.loads(proc.stdout)]
-    except ValueError:
-        note(stage, f"post_html rc={proc.returncode}: {proc.stderr[-1500:]}")
-        return ["post body: cannot be rendered; use simple Markdown without deep nesting"]
 
 
 def assemble(stage: Path) -> tuple[list[str], dict]:
@@ -850,7 +883,7 @@ def assemble(stage: Path) -> tuple[list[str], dict]:
             problems.append(f"{name}: must be a list")
         else:
             for v in values[:10]:
-                problems += plain_issues(name, v, 2, 100)
+                problems += plain_issues(name, v, 2, 100, brackets=name == "pin_hooks")
     problems += plain_issues("hero_alt in out/meta.json", meta.get("hero_alt"), 10, 400)
     problems += content_issues(body)
     if problems:
@@ -883,7 +916,6 @@ def assemble(stage: Path) -> tuple[list[str], dict]:
         problems += check_post.svg_issues(f"{slug}-hero.svg")
     if inline in images:
         (gp.IMAGES_DIR / inline).write_text(files["inline.svg"] + "\n", encoding="utf-8")
-    gp.save_dossier(load_json(stage / "dossier.json"), slug)
 
     today = datetime.date.today().isoformat()
     hero_image = hero.pop("hero_image")
@@ -892,18 +924,23 @@ def assemble(stage: Path) -> tuple[list[str], dict]:
              "hero_alt": gp.clean_alt(meta["hero_alt"]), **hero}
     if hooks:
         front["pin_hooks"] = [h.strip() for h in hooks[:2]]
+    known = identity_values([])
+    dossier = load_json(stage / "dossier.json")
+    problems += identity_issues({"post frontmatter": front, "post body": body, "dossier": dossier,
+                                 "out/hero.svg": files["hero.svg"], "out/inline.svg": files["inline.svg"]}, known)
+    gp.save_dossier(dossier, slug)
     text = yaml.safe_dump(front, allow_unicode=True, sort_keys=False).strip()
     (gp.POSTS_DIR / f"{today}-{slug}.md").write_text(f"---\n{text}\n---\n\n{body}\n", encoding="utf-8")
 
     topics = gp.load_yaml(gp.TOPICS_CONFIG)["topics"]
     live_urls = {t["blogger_url"] for t in topics if t.get("blogger_url")}
-    problems += check_post.check(slug, gp.load_yaml(gp.SITE_CONFIG), live_urls)
-    problems += rendered_issues(stage, slug)
-    state.update(slug=slug, new_topics=clean_topics(meta.get("new_topics"), plan))
+    problems += check_post.check(slug, gp.load_yaml(gp.SITE_CONFIG), live_urls, log=lambda text: note(stage, text))
+    state.update(slug=slug, new_topics=clean_topics(meta.get("new_topics"), plan, known))
     return problems, state
 
 
 def cmd_assemble(stage: Path, _transcript) -> str:
+    require_markdown()
     reapply_parked(load_json(stage / "state.json"))
     problems, state = assemble(stage)
     if problems:

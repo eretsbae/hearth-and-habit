@@ -167,6 +167,10 @@ class Gates(unittest.TestCase):
             fm, body = ps.split_post(p.read_text(encoding="utf-8"))
             self.assertTrue(body)
             self.assertEqual(ps.plain_issues("d", fm["description"], 100, 170), [], p.name)
+            for field in ("title", "hero_alt"):
+                self.assertEqual(ps.plain_issues(field, fm.get(field, "no picture"), 1, 1000), [], p.name)
+        for t in gp.load_yaml(gp.TOPICS_CONFIG)["topics"]:
+            self.assertEqual(ps.plain_issues("topic", t["title"], 1, 1000), [])
         bad = {p.name: i for p in gp.IMAGES_DIR.glob("*.svg")
                if (i := ps.svg_text_issues(p.name, re.sub(r"\A\s*<\?xml [^<>?]*\?>", "", p.read_text(encoding="utf-8")).strip()))}
         self.assertEqual(bad, {})
@@ -178,6 +182,9 @@ class Gates(unittest.TestCase):
                      '![a](/images/x.svg "t")', "[a](https://x.example \"onclick\")", "[a]( https://x.example)",
                      "[a][b]\n\n[b]: /x", "  [b]: x", "> [b]: x", "[^1]: note", "*[HTML]: x", "a{: onclick=x }",
                      "[a](https://x.example/){: onclick=alert(1)}",
+                     # abbreviation definitions, also with the rest on later lines
+                     "*[", "*[\n[\na]: x", "a\n*[b", "  *[b", "\t*[b", "> *[b", "- *[b", "- - *[b", "1. *[b", "> 1) *[b", ":   *[b",
+                     "\uff0a[b", "*\u200b[b", "*\uff3bb",
                      # disguised: full-width, split by an invisible character
                      "a \uff1cscript\uff1e", "a <\u200bscript>", "\uff57\uff57\uff57.x.example", "https:\u2060//x.example",
                      "see https\uff1a//x.example"):
@@ -191,11 +198,17 @@ class Gates(unittest.TestCase):
         self.assertEqual(ps.content_issues(
             "Below 5 < 6 and 7 > 3, 68\u00b0F \u2014 fine \u2705\ufe0f.\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n- [T](https://x.example/a-b?c=d#e) \u2014 x\n"
             "![alt](/images/x-inline.svg)\n\n> quote\n\n1. `code`"), [])
+        for text in ("*[text](https://x.example/a)* is", "- **[text](https://x.example/a)**", "a *[b] c", "**[b]** c", "- [ ] a box", "* [ ] a box"):
+            self.assertEqual(ps.content_issues(text), [], text)
 
     def test_plain_fields(self):
         for bad in (None, 5, ["x"], "", "a\nbcdefghijk", "abcdefghijk <b>", "abcdefghijk &lt;b", "see https://x.example",
-                    "see www.x.example", "abcdefghij\u202e", "short", "x" * 300, "abcdefghijk \uff1cb"):
+                    "see www.x.example", "abcdefghij\u202e", "short", "x" * 300, "abcdefghijk \uff1cb",
+                    "![a](/x){: onerror=alert(document.domain) }", "Filters *now*{: onmouseover=alert(1) }", "abcdefghijk [a]", "abcdefghijk [",
+                    "abcdefghijk ]", "abcdefghijk {", "abcdefghijk }", "abcdefghijk \uff3ba\uff3d", "abcdefghijk \uff5b", "abcdefghijk &#91;a",
+                    "abcdefghijk &lbrace;"):
             self.assertTrue(ps.plain_issues("f", bad, 10, 200), repr(bad))
+        self.assertEqual(ps.plain_issues("pin", "Filters [Checklist]", 10, 200, brackets=True), [])
         self.assertEqual(ps.plain_issues("f", "Is it 5 & 6 - or \"7\"?", 10, 200), [])
 
     def test_svg_gate(self):  # AC6
@@ -213,7 +226,8 @@ class Gates(unittest.TestCase):
         n = 60_000
         texts = [" " * n, "\n" * n, "[" * n, "![" * (n // 2), "](" * (n // 2), "[a](https://" * (n // 12), "<" * n,
                  "*[" * (n // 2), " [" * (n // 2), "`" * n, "\u200b" * n, "www" * (n // 3), "[a](/images/" * (n // 12),
-                 "---\n" * (n // 4), "---\n" + "\n" * n, "> " * (n // 2)]
+                 "---\n" * (n // 4), "---\n" + "\n" * n, "> " * (n // 2), "*" * n, "- * " * (n // 4), "*[\n" * (n // 3), "1." * (n // 2),
+                 "&#91;" * (n // 5), "{" * n]
         for text in texts:
             for name, func in (("content", ps.content_issues), ("svg", lambda t: ps.svg_text_issues("s", t)),
                                ("plain", lambda t: ps.plain_issues("f", t, 1, 9)), ("queries", lambda t: ps.photo_queries([t])),
@@ -313,8 +327,8 @@ class Sessions(unittest.TestCase):
             for good in (use("Read", file_path=str(write / "dossier.json")), use("Write", file_path=str(write / "out" / "post.md").upper()),
                          use("Edit", file_path="out/post.md"), use("Read", file_path=str(write).replace("\\", "/") + "/out/../plan.json"),
                          use("Read", file_path=posix + "/plan.json"), use("Glob", pattern="**/*.json"), use("Glob", pattern=str(write / "*.md")),
-                         use("Glob", pattern="*", path=str(write)), use("Grep", pattern="../x", path="examples", glob="*.{md,json}"),
-                         use("Grep", pattern="C:/x"), use("Read", error=True, file_path=str(other / "x")), use("Agent", prompt="C:/x")):
+                         use("Glob", pattern="*", path=str(write)), use("Grep", pattern="../x", path="examples", glob="*.json"),
+                         use("Grep", pattern="C:/x"), use("Grep", pattern="[a-z]{2}"), use("Read", error=True, file_path=str(other / "x")), use("Agent", prompt="C:/x")):
                 self.assertEqual(ps.path_issues(good, write), [], good[0])
             for bad in (use("Read", file_path=str(other / "x")), use("Read", file_path="../plan.json"), use("Read", file_path="out/../../x"),
                         use("Read", file_path="C:/Windows/win.ini"), use("Read", file_path="/c/Windows/win.ini"), use("Read", file_path="~/.ssh/config"),
@@ -322,7 +336,9 @@ class Sessions(unittest.TestCase):
                         use("Read", file_path="\\\\?\\C:\\Windows\\win.ini"), use("Write", file_path=str(write / "link" / "x")), use("Read"),
                         use("Read", file_path=5), use("Edit", file_path="a\0b"), use("Glob", pattern="../*"), use("Glob", pattern="*/../../x"),
                         use("Glob", pattern="C:/*"), use("Glob", pattern="*", path=".."), use("Grep", pattern="x", path=str(root)),
-                        use("Grep", pattern="x", glob="../x/*")):
+                        use("Grep", pattern="x", glob="../x/*"), use("Glob", pattern="*.{md,json}"), use("Glob", pattern="{a,../b}/*"),
+                        use("Glob", pattern="{a,.}{.,b}/*"), use("Glob", pattern="[.][.]/*"), use("Glob", pattern="photos/[ab]*"),
+                        use("Grep", pattern="x", glob="*.{md,json}"), use("Grep", pattern="x", glob="[.][.]/*"), use("Grep", pattern="x", glob="a[")):
                 self.assertTrue(ps.path_issues(bad, write), bad[0])
 
     def requests(self, *events, cwd="C:\\Work Dir\\stage-1"):
@@ -361,6 +377,22 @@ class Sessions(unittest.TestCase):
             self.assertEqual(ps.request_issues([init(["WebFetch"]), *use("WebFetch", url="https://www.epa.gov/guide-air-cleaners-home?user=1", prompt="p")]), [])
             self.assertTrue(ps.request_issues([init(["WebFetch"]), *use("WebFetch", url="https://e.example/?q=C%3A%2FUsers%2Fhome", prompt="p")]))
 
+    def test_committed_text_with_values_of_this_computer(self):
+        known = ["c:\\work dir\\stage-1", "fake7user", "smith"]
+        for value in ("Fake7User", "f a k e 7 u s e r", "f.a.k.e.7.u.s.e.r", "fake7\u2011user", "fake7\u2013user", "fake7\u200buser", "\u202efake7user",
+                      "fake7\x01user", "\uff26ake7user", "fake7&#117;ser", "fake7%75ser", "**fake7**user", "SMITH", "s\u200bmith", "/c/work-dir/stage_1"):
+            for part in (f"a {value} b", {"evidence": [{"claim": f"a {value}"}]}, [["x", value]]):
+                issues = ps.identity_issues({"dossier": part, "body": "fine"}, known)
+                self.assertEqual(len(issues), 1, ascii(value))
+                self.assertTrue(issues[0].startswith("dossier: contains a user name"))
+                self.assertNotRegex(issues[0].lower(), "fake7|smith|work")
+        for good in ("A blacksmith forges it.", "Users fake it.", "See https://www.e.example/smithing?x=7", None, 5, {}, ""):
+            self.assertEqual(ps.identity_issues({"x": good}, known), [], good)
+        started = time.monotonic()
+        for text in ("a@" * 30_000, "%25" * 20_000, "&#38;" * 12_000, " " * 60_000, "smith" * 12_000, ". " * 30_000):
+            ps.identity_issues({"x": text}, known)
+        self.assertLess(time.monotonic() - started, 5)
+
     def test_hostile_transcript_is_fast(self):
         for text in ("a@" * 30_000, "a." * 30_000, "%25" * 20_000, "&#38;" * 12_000, "1." * 30_000, "a:/" * 20_000, " " * 60_000, "../" * 20_000, "100.64" * 10_000):
             started = time.monotonic()
@@ -382,9 +414,11 @@ class Rules(unittest.TestCase):
         good = {"title": "Why does the tap drip at night?", "pillar": "p"}
         raw = ["x", {"title": good["title"]}, {**good, "title": "<b>bold title here</b>"}, {**good, "title": "see http://x.example now"},
                {**good, "title": "x" * 121}, {**good, "season_months": [0, 5, True, "6", 13]}, good, good]
-        self.assertEqual(ps.clean_topics(raw, plan), [{**good, "season_months": [5]}, good])
-        self.assertEqual(ps.clean_topics([good], {**plan, "refill_needed": False}), [])
-        self.assertEqual(ps.clean_topics({"a": 1}, plan), [])
+        self.assertEqual(ps.clean_topics(raw, plan, []), [{**good, "season_months": [5]}, good])
+        self.assertEqual(ps.clean_topics([good], {**plan, "refill_needed": False}, []), [])
+        self.assertEqual(ps.clean_topics({"a": 1}, plan, []), [])
+        raw = [{**good, "title": t} for t in ("Why does fake7user drip at night?", "Why does [this] drip at night?", "Why does {this} drip at night?")]
+        self.assertEqual(ps.clean_topics([*raw, good], plan, ["fake7user"]), [good])
 
     def test_instructions(self):  # AC11
         for name in ("CLAUDE_RESEARCH.md", "CLAUDE_WRITE.md"):
@@ -412,8 +446,9 @@ class Flow(unittest.TestCase):
         cls.tmp = Path(tempfile.mkdtemp(prefix="hh-stage-test-"))
         cls.addClassCleanup(shutil.rmtree, cls.tmp, True)
         seed = cls.tmp / "seed"
-        for rel in ("generator", "config", "content/posts", "data/research"):
+        for rel in ("generator", "config", "content/posts", "content/pages", "data/research"):
             shutil.copytree(gp.ROOT / rel, seed / rel, ignore=shutil.ignore_patterns("__pycache__", "token.json", ".env"))
+        shutil.copy(gp.ROOT / "requirements.txt", seed)
         (seed / "content" / "images").mkdir()
         (seed / "content" / "images" / "placeholder.svg").write_text(GOOD_SVG, encoding="utf-8")
         (seed / "scripts").mkdir()
@@ -662,6 +697,106 @@ class Flow(unittest.TestCase):
         self.assertRegex(self.problems(), expect)
         self.assertNotIn("clashes with", self.problems())
 
+    ADDRESSES = ("javascript:alert(document.cookie)", "data:text/html,x", "vbscript:x", "//evil.example/p.gif", "https&#58;//evil.example/")
+
+    def test_links_that_only_one_markdown_version_sees(self):
+        """3.10 swallowed all of this as an abbreviation; 3.11 publishes a link and an image."""
+        self.to_writing()
+        before = self.remote()
+        for address in self.ADDRESSES:
+            for text in (f"[open the checklist][a]\n\n![x][p]\n\n*[\n[\na]: {address}\n\n*[\n[\np]: //evil.example/p.gif",
+                         f"[open the checklist][a]\n\n- *[\n  [\n  a]: {address}", f"[open the checklist][a]\n\n[\na]: {address}"):
+                with self.subTest(text):
+                    self.refused("post body", body_extra=f"\n{text}\n\n")
+        self.assertEqual(self.remote(), before)
+
+    def test_other_markdown_version_stops_the_run(self):
+        """rc 1: no session can repair it, so there is no fix round and no parked topic."""
+        self.to_writing()
+        self.draft()
+        self.reset()
+        before = self.remote()
+        path = self.repo / "requirements.txt"
+        good = path.read_text(encoding="utf-8")
+        for text in (re.sub(r"(?m)^Markdown==.*$", "Markdown==3.10.2", good), good.replace("Markdown==", "Markdown>=")):
+            self.assertNotEqual(text, good)
+            path.write_text(text, encoding="utf-8")
+            for cmd in ("plan", "assemble"):
+                self.assertRegex(self.run_step(cmd, want=1), r"pip install -r requirements\.txt|does not pin Markdown")
+        self.assertFalse((self.stage / "problems.txt").exists())
+        self.assertEqual(self.remote(), before)
+        path.write_text(good, encoding="utf-8")
+        self.run_step("assemble")
+
+    WHO = {"USERNAME": "zz9fakeuser"}
+
+    def no_value(self):
+        text = "".join(p.read_text(encoding="utf-8") for p in (self.stage / "stage.log", self.stage / "problems.txt", self.stage / "fix.prompt.txt") if p.exists())
+        self.assertNotIn("zz9fakeuser", text.lower())
+
+    def test_dossier_with_values_of_this_computer(self):
+        self.run_step("plan")
+        for change in ({"cautions": ["Written by ZZ9FakeUser."]}, {"insufficient": "zz9fakeuser said so"}, {"photo_queries": ["filter zz9 fakeuser"]}):
+            line = self.run_step("research-done", self.research_events({**raw_dossier(), **change}), want=4, env=self.WHO)
+            self.assertIn("contains a user name", line)
+            self.assertNotIn("zz9", line)
+            self.no_value()
+            self.assertFalse((self.stage / "dossier.json").exists())
+            self.assertEqual(json.loads((self.stage / "state.json").read_text(encoding="utf-8"))["parked"], [])
+        self.run_step("research-done", self.research_events(), env=self.WHO)
+
+    def test_post_with_values_of_this_computer(self):
+        self.to_writing()
+        svg = GOOD_SVG.replace("</svg>", "<text>zz9fakeuser</text></svg>")
+
+        def refused(expect):
+            self.reset()
+            line = self.run_step("assemble", want=4, env=self.WHO)
+            self.assertRegex(self.problems(), expect + ": contains a user name")
+            self.assertNotIn("zz9fakeuser", line)
+            self.no_value()
+        self.draft("Written by zz9-fakeuser.\n")
+        refused("post body")
+        for field, value in (("title", "Stage test for zz9fakeuser: how often"), ("pin_hooks", ["Tips from zz9fakeuser"])):
+            self.draft()
+            post = self.out / "post.md"
+            head = json.loads(post.read_text(encoding="utf-8").split("\n")[1])
+            text = post.read_text(encoding="utf-8").split("\n")
+            text[1] = json.dumps({**head, field: value})
+            post.write_text("\n".join(text), encoding="utf-8")
+            refused("post frontmatter")
+        self.draft()
+        self.out.joinpath("meta.json").write_text(json.dumps({"photo_id": PHOTO, "hero_alt": "A filter of zz9fakeuser", "new_topics": []}))
+        refused("post frontmatter")
+        self.draft(inline_svg=svg)
+        refused("inline.svg")
+        self.draft(photo=None, hero_svg=svg)
+        refused("hero.svg")
+        (self.out / "hero.svg").unlink()
+        self.draft()
+        dossier = self.stage / "dossier.json"
+        saved = dossier.read_text(encoding="utf-8")
+        dossier.write_text(json.dumps({**json.loads(saved), "gaps": ["zz9fakeuser"]}), encoding="utf-8")
+        refused("dossier")
+        dossier.write_text(saved, encoding="utf-8")
+        self.reset()
+        self.run_step("assemble", env=self.WHO)
+
+    def test_title_and_description_with_markup(self):
+        self.to_writing()
+        for field, value in (("title", "Stage test *now*{: onmouseover=alert(1) }"),
+                             ("description", "![a](/x){: onerror=alert(document.domain) }" + " filler text" * 6),
+                             ("description", "[read](javascript:alert(1)){: onclick=alert(2) }" + " filler text" * 6),
+                             ("description", "![p](//evil.example/p.gif)" + " filler text" * 7)):
+            self.draft()
+            post = self.out / "post.md"
+            text = post.read_text(encoding="utf-8").split("\n")
+            text[1] = json.dumps({**json.loads(text[1]), field: value})
+            post.write_text("\n".join(text), encoding="utf-8")
+            self.reset()
+            self.run_step("assemble", want=4)
+            self.assertRegex(self.problems(), field + ": must not contain square brackets or curly braces")
+
     LINK_REASON = "reference-style|bare web address|raw HTML"
 
     def test_reference_links_in_every_container(self):
@@ -724,8 +859,8 @@ class Flow(unittest.TestCase):
     def test_text_that_cannot_be_rendered_in_time(self):
         self.to_writing()
         started = time.monotonic()
-        self.refused("seconds to render", body_extra="\n" + "[" * 40_000 + "\n\n")
-        self.assertLess(time.monotonic() - started, ps.RENDER_SECONDS + 20)
+        self.refused("seconds to render", body_extra="\n" + "a|" * 600 + "\n" + "-|" * 600 + "\n" + "a|\n" * 4_000 + "\n")
+        self.assertLess(time.monotonic() - started, check_post.RENDER_SECONDS + 20)
 
     def test_deep_nesting(self):
         """Around 280 levels, what Markdown makes of a text depends on how deep the caller is."""
@@ -824,13 +959,14 @@ class Flow(unittest.TestCase):
         self.draft()
         self.out.joinpath("meta.json").write_text(json.dumps({"photo_id": PHOTO, "hero_alt": "A filter by a furnace", "new_topics": [
             {"title": "Why does the stage test tap drip at night?", "pillar": "home-maintenance"},
-            {"title": "<img src=x onerror=alert(1)> title", "pillar": "home-maintenance"}]}))
+            {"title": "<img src=x onerror=alert(1)> title", "pillar": "home-maintenance"},
+            {"title": "Why does zz9fakeuser own a tap?", "pillar": "home-maintenance"}]}))
         self.reset()
-        self.assertEqual(self.run_step("assemble"), f"slug={SLUG} new_topics=1")
+        self.assertEqual(self.run_step("assemble", env=self.WHO), f"slug={SLUG} new_topics=1")
         self.run_step("commit")
         topics = self.git(self.bare, "show", "main:config/topics.yml")
         self.assertIn("stage test tap drip", topics)
-        self.assertNotIn("onerror", topics)
+        self.assertNotRegex(topics, "onerror|zz9fakeuser")
 
     def test_push_failure_is_an_error(self):
         self.to_writing()

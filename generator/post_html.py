@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the HTML that would really be published for one post.
+"""Check the HTML that is really published: posts, topic pages, related links.
 
 publish_stage.content_issues looks at the Markdown source, and on 2026-12-31 two
 reviews got a javascript: link past it (a reference definition inside a list
@@ -7,7 +7,13 @@ item) and a </script> through an FAQ answer. So this check renders the post with
 the publisher's own code and compares the result with allow-lists of tags,
 attributes and addresses. What is not on a list is refused.
 
-publish_stage.py runs it as a separate process with a time limit, because the
+The check is worth nothing if the publisher's Markdown reads the text differently
+from ours: on 2026-12-31 a third review hid a link that 3.10 took for an abbreviation
+and 3.11 for a link. So requirements.txt pins one version, any other version is
+refused, and blogger_publish.py and blogger_pages.py run this same check on the HTML
+they are about to send, in the process that sends it.
+
+check_post.py runs it as a separate process with a time limit, because the
 Markdown library needs minutes for some short hostile texts.
 
 Usage:
@@ -52,6 +58,26 @@ BODY_TAGS = {**{t: {} for t in PLAIN}, **{f"h{n}": ID for n in range(1, 7)}, "th
 STYLE = {"style": re.compile(r"[a-z0-9:;#%. -]*")}
 PAGE_TAGS = {**{t: {**attrs, **STYLE} for t, attrs in BODY_TAGS.items()}, "div": STYLE}
 PAGE_TAGS["a"] |= {"rel": re.compile(r"[a-z ]*"), "target": re.compile("_blank")}
+# The hand-written pages in content/pages also link to each other (/contact/) and to a mailbox.
+STATIC_TAGS = {**PAGE_TAGS, "a": {**PAGE_TAGS["a"], "href": re.compile(
+    rf"{WEB_RE.pattern}|/[a-z0-9-]+/?|mailto:[a-z0-9._-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+", re.I)}}
+
+# The one place that says which Markdown version the posts are checked and published with.
+PIN_RE = re.compile(r"^markdown[ \t]*==[ \t]*([0-9][0-9.]*)[ \t]*(?:#.*)?$", re.I | re.M)
+
+
+def version_issues() -> list[str]:
+    """Two Markdown versions can turn the same text into different HTML."""
+    try:
+        pins = PIN_RE.findall((gp.ROOT / "requirements.txt").read_text(encoding="utf-8"))
+    except OSError:
+        pins = []
+    if len(pins) != 1:
+        return ["requirements.txt does not pin Markdown to one exact version (Markdown==x.y.z)"]
+    if markdown.__version__ != pins[0]:
+        return [f"Markdown {markdown.__version__} is installed but requirements.txt pins {pins[0]}, so this check "
+                "would not see what gets published; run: pip install -r requirements.txt"]
+    return []
 
 
 def tag_issues(where: str, text: str, tags: dict) -> tuple[list[str], dict[str, set[str]], str]:
@@ -119,6 +145,12 @@ def strings(value) -> list[str]:
     return [value] if isinstance(value, str) else []
 
 
+def local_images(cfg: dict, page: str) -> str:
+    """The publisher's own image addresses, back to the /images/... form the allow-list knows."""
+    prefix = bp.raw_asset_url(cfg, "content/images/").removesuffix("images/").rstrip("/")
+    return page.replace(f' src="{prefix}/images/', ' src="/images/')
+
+
 def page_issues(cfg: dict, page: str) -> list[str]:
     """Everything the publisher sends to the blog: structured data, hero, body, footer, related links."""
     if not page.startswith(LD_START) or LD_END not in page:
@@ -132,22 +164,32 @@ def page_issues(cfg: dict, page: str) -> list[str]:
         if m:
             issues.append("published page: text turns into markup once its formatting is removed (title, description "
                           f"or FAQ answer): {text[m.start():m.start() + 60]!r}")
+    return issues + related_issues(local_images(cfg, page), "published page")
+
+
+def related_issues(block: str, where: str = "related links") -> list[str]:
+    """The "Keep reading" block, which is also written into posts that are already live."""
     for mark in (bp.RELATED_START, bp.RELATED_END):
-        page = page.replace(mark, "", 1)
-    prefix = bp.raw_asset_url(cfg, "content/images/").removesuffix("images/").rstrip("/")
-    page = page.replace(f' src="{prefix}/images/', ' src="/images/')
-    return issues + tag_issues("published page", page, PAGE_TAGS)[0]
+        block = block.replace(mark, "", 1)
+    return tag_issues(where, block, PAGE_TAGS)[0]
+
+
+def static_page_issues(cfg: dict, page: str) -> list[str]:
+    """One of content/pages as it is sent, with the list of posts in the topic."""
+    return version_issues() or tag_issues("page", local_images(cfg, page), STATIC_TAGS)[0]
+
+
+def publish_issues(cfg: dict, body: str, page: str) -> list[str]:
+    """body is the Markdown of a post, page the exact HTML made from it that would be sent."""
+    return version_issues() or body_issues(body) or page_issues(cfg, page)
 
 
 def post_issues(slug: str) -> list[str]:
     cfg, topics = gp.load_yaml(gp.SITE_CONFIG), gp.load_yaml(gp.TOPICS_CONFIG)
     fm, body = parse_frontmatter(bp.find_post_file(slug))
-    issues = body_issues(body)
-    if issues:
-        return issues
     page = bp.render_post_html(cfg, topics, {p["slug"]: p for p in topics["pillars"]}, fm, body, slug,
                                cfg["blogger"]["blog_url"])
-    return page_issues(cfg, page)
+    return publish_issues(cfg, body, page)
 
 
 if __name__ == "__main__":

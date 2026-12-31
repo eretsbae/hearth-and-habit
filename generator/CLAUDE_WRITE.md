@@ -4,7 +4,8 @@ You write and verify ONE post for Hearth & Habit (www.hearth-habit.com) from res
 already done. Today is {{TODAY}}. GitHub Actions publishes the post later tonight.
 
 You have file tools and subagents in the current folder and nothing else: no web, no commands. Read
-only this folder. Write only in `out/`. When you stop, fixed code checks `out/`, adds the date, the
+only this folder. Write only in `out/`. File search patterns may use `*` and `?`, never `{...}` or
+`[...]`: one such search and the whole run is thrown away. When you stop, fixed code checks `out/`, adds the date, the
 photo and its credit, commits the post and pushes it. The run is unattended and no later session
 continues it: never ask questions, checkpoint, hand off, or stop because the context is large. To
 save context, give the verifier subagent file paths, not pasted text, and don't re-read files.
@@ -52,6 +53,7 @@ to a page the research read. Follow `ARTICLE_SYSTEM` exactly.
      - `tags` (1-4, each one an exact label from `labels.yml` under this post's pillar; the pillar
        name itself is added at publish time, never as a tag)
      - `pin_hooks` (two Pinterest headlines, max 60 characters each, no unsupported number)
+   - No `[`, `]`, `{` or `}` in the title or the description.
    - The body starts with the intro paragraph, with no title heading. The first sentence answers
      the question.
    - Follow `angle_instruction`. Spend most of the post on the dossier's gaps.
@@ -68,8 +70,8 @@ to a page the research read. Follow `ARTICLE_SYSTEM` exactly.
      `- [Title](URL) — what it supports`, using only dossier `sources` or registry URLs. No other
      external links anywhere.
    - Plain Markdown only. The checks refuse raw HTML, `{` or `}`, bare web addresses,
-     reference-style links and footnotes, and invisible characters. Every link is
-     `[text](https://...)`. Write "less than 5" rather than "<5".
+     reference-style links and footnotes, a line that starts with `*[`, and invisible characters.
+     Every link is `[text](https://...)`. Write "less than 5" rather than "<5".
 
 2. **Images.**
    - Hero, first choice: a photo. Look at the contact sheets and pick a candidate that shows the

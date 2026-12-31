@@ -199,11 +199,12 @@ def json_ld_block(cfg: dict, fm: dict, hero_url: str, page_url: str, faq_pairs: 
             }
         )
     data = {"@context": "https://schema.org", "@graph": graph}
-    return (
-        '<script type="application/ld+json">'
-        + json.dumps(data, ensure_ascii=False)
-        + "</script>\n"
-    )
+    text = json.dumps(data, ensure_ascii=False)
+    # A "</script>" inside a string would end the block. These three characters occur
+    # only inside JSON strings, where \u003c reads back as the same character.
+    for ch in "<>&":
+        text = text.replace(ch, f"\\u{ord(ch):04x}")
+    return f'<script type="application/ld+json">{text}</script>\n'
 
 
 def pillar_label_url(blog_url: str, pillar_name: str) -> str:

@@ -17,12 +17,16 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 GENERATOR = Path(__file__).resolve().parent
 sys.path.insert(0, str(GENERATOR))
 
+import blogger_publish as bp  # noqa: E402
 import build_site  # noqa: E402
+import check_post  # noqa: E402
 import generate_post as gp  # noqa: E402
+import post_html  # noqa: E402
 import publish_stage as ps  # noqa: E402
 
 SOURCE_POST = "2026-06-29-furnace-filter-basics"
@@ -60,8 +64,17 @@ else:
 '''
 
 
-def init(tools):
-    return {"type": "system", "subtype": "init", "tools": tools}
+def init(tools, **fields):
+    """The init event as CLI 2.1.354 writes it, reduced to the fields that are checked."""
+    mode = "default" if "Web" in str(tools) else "acceptEdits"
+    return {"type": "system", "subtype": "init", "tools": tools, "permissionMode": mode, "mcp_servers": [],
+            "plugins": [{"name": "flag", "path": "builtin", "source": "flag@builtin"}], "claude_code_version": "2.1.354", **fields}
+
+
+def use(name, error=False, **arg):
+    """One finished call of any tool."""
+    return [{"type": "assistant", "message": {"content": [{"type": "tool_use", "id": f"{name}-{arg}", "name": name, "input": arg}]}},
+            {"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": f"{name}-{arg}", "is_error": error, "content": "x"}]}}]
 
 
 def fetch(n, url, code=200, error=False, parent=None, structured=True):
@@ -100,6 +113,54 @@ class Gates(unittest.TestCase):
         self.assertGreaterEqual(len(posts), 100)
         bad = {p.name: issues for p in posts if (issues := ps.content_issues(build_site.parse_frontmatter(p)[1]))}
         self.assertEqual(bad, {})
+
+    def test_existing_posts_pass_the_rendered_check(self):
+        """The article and the whole published page of every post, structured data included."""
+        slugs = [build_site.parse_frontmatter(p)[0]["slug"] for p in sorted(gp.POSTS_DIR.glob("*.md"))]
+        self.assertGreaterEqual(len(slugs), 100)
+        self.assertEqual({s: i for s in slugs if (i := post_html.post_issues(s))}, {})
+
+    def test_structured_data_cannot_be_closed_and_reads_back(self):
+        text = "a </script><img src=x onerror=alert(1)> & \u2014 <!-- b"
+        block = bp.json_ld_block({}, {"title": text}, "", "https://x.example/?a=1&b=2", [("q?", text), ("r?", text)])
+        inner = block.removeprefix(post_html.LD_START).removesuffix(post_html.LD_END)
+        self.assertNotRegex(inner, "[<>&]")
+        graph = json.loads(inner)["@graph"]
+        self.assertEqual(graph[0]["headline"], text)
+        self.assertEqual(graph[0]["mainEntityOfPage"], "https://x.example/?a=1&b=2")
+        self.assertEqual(graph[1]["mainEntity"][0]["acceptedAnswer"]["text"], text)
+        cfg = gp.load_yaml(gp.SITE_CONFIG)
+        self.assertTrue(post_html.page_issues(cfg, block))
+        self.assertTrue(post_html.page_issues(cfg, "<p>no structured data</p>"))
+
+    def test_allow_list_refuses(self):
+        def issues(text, tags=post_html.PAGE_TAGS):
+            return post_html.tag_issues("t", text, tags)[0]
+        for bad in ("<script>", "<iframe>", "<svg>", "<form>", "<P>", "<p", "<p onclick=x>", "<!-- c -->", "<a href='https://x.example'>",
+                    '<p onclick="x">', '<a href="https://x.example" onclick="x">', '<p style="background:url(//e.example)">',
+                    '<p style="a:\\75 rl">', '<a target="x">', '<img src="https://x.example/p.gif">', '<img src="/images/../x.svg">',
+                    '<img src="//x.example/images/a.svg">', '<h2 id="a b">'):
+            self.assertTrue(issues(bad), bad)
+        for bad in ("javascript:alert(1)", "java&#10;script:x", "JAVASCRIPT:x", "data:text/html,x", "//x.example/", "/path", "#a", "", "mailto:a@x.example",
+                    "https:x.example", "https:/x.example", "https:\\\\x.example", "https://a@x.example/", "https://good.example@x.example",
+                    "https://x.example:8443/", "https://127.0.0.1/", "https://2130706433/", "https://[::1]/", "https://localhost/",
+                    "https://x.example/a b", "https://x.example/&#8238;a", "ftp://x.example/", "vbscript:x", "blob:https://x.example/"):
+            self.assertTrue(issues(f'<a href="{bad}">'), bad)
+        self.assertTrue(issues('<p style="color:red">', post_html.BODY_TAGS))
+        self.assertEqual(issues('<a href="https://www.x.example/a-b/c_d?e=f&amp;g=%20#h">x</a><br/><br /><td style="text-align: right;">',
+                                post_html.BODY_TAGS), [])
+        for bad in ("a &#8203; b", "https&#58;//x.example", "&#x202e;x"):
+            self.assertTrue(post_html.body_issues(bad), bad)
+
+    def test_svg_backslash(self):
+        for style in ("fill:\\75 rl(#a)", "fill:\\75rl(//e.example/x)", "fill:u\\rl(//e.example)", "fill:\\000075\\000072\\00006c(x)"):
+            text = GOOD_SVG.replace("<circle", f'<circle style="{style}"')
+            self.assertTrue(ps.svg_text_issues("x", text), style)
+            with tempfile.TemporaryDirectory() as tmp, mock.patch.object(gp, "IMAGES_DIR", Path(tmp)):
+                (Path(tmp) / "x.svg").write_text(text, encoding="utf-8")
+                self.assertTrue(check_post.svg_issues("x.svg"), style)
+        for style in ("fill:image-set('//e.example/x' 1x)", "fill:image-set('https:e.example/x' 1x)", "fill:url(//e.example/x)", "fill:url( / /e.example/x)"):
+            self.assertTrue(ps.svg_text_issues("x", GOOD_SVG.replace("<circle", f'<circle style="{style}"')), style)
 
     def test_existing_frontmatter_and_svgs_pass(self):
         for p in sorted(gp.POSTS_DIR.glob("*.md")):
@@ -226,6 +287,87 @@ class Transcripts(unittest.TestCase):
     def test_photo_queries(self):
         self.assertEqual(ps.photo_queries(["--sheet C:/x", "a\n\"b\" $(c)", "", 5, "x", "y"]), ["sheet C x", "a b c", "x"])
         self.assertEqual(ps.photo_queries("furnace"), [])
+
+
+class Sessions(unittest.TestCase):
+    """What the transcript says about the session itself."""
+
+    def test_start_information(self):
+        web, files = ["WebSearch", "WebFetch"], sorted(ps.WRITE_TOOLS)
+        self.assertEqual(ps.session_issues([init(web)], "default"), [])
+        self.assertEqual(ps.session_issues([init(files)], "acceptEdits"), [])
+        for fields in ({"permissionMode": "bypassPermissions"}, {"permissionMode": "acceptEdits"}, {"permissionMode": None},
+                       {"mcp_servers": [{"name": "gmail", "status": "connected"}]}, {"mcp_servers": None}, {"plugins": None},
+                       {"plugins": [{"name": "x", "path": "C:/x", "source": "x@y"}]}, {"plugins": ["flag"]}):
+            self.assertTrue(ps.session_issues([init(web, **fields)], "default"), fields)
+            self.assertTrue(ps.session_issues([init(web), init(web, **fields)], "default"), fields)
+
+    def test_file_tools_stay_in_the_writing_folder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            write, other = root / "write", root / "write2"
+            (write / "out").mkdir(parents=True)
+            other.mkdir()
+            subprocess.run(["cmd", "/c", "mklink", "/J", str(write / "link"), str(other)], check=True, capture_output=True)
+            posix = "/" + str(write).replace(":", "").replace("\\", "/")
+            for good in (use("Read", file_path=str(write / "dossier.json")), use("Write", file_path=str(write / "out" / "post.md").upper()),
+                         use("Edit", file_path="out/post.md"), use("Read", file_path=str(write).replace("\\", "/") + "/out/../plan.json"),
+                         use("Read", file_path=posix + "/plan.json"), use("Glob", pattern="**/*.json"), use("Glob", pattern=str(write / "*.md")),
+                         use("Glob", pattern="*", path=str(write)), use("Grep", pattern="../x", path="examples", glob="*.{md,json}"),
+                         use("Grep", pattern="C:/x"), use("Read", error=True, file_path=str(other / "x")), use("Agent", prompt="C:/x")):
+                self.assertEqual(ps.path_issues(good, write), [], good[0])
+            for bad in (use("Read", file_path=str(other / "x")), use("Read", file_path="../plan.json"), use("Read", file_path="out/../../x"),
+                        use("Read", file_path="C:/Windows/win.ini"), use("Read", file_path="/c/Windows/win.ini"), use("Read", file_path="~/.ssh/config"),
+                        use("Read", file_path="\\\\localhost\\C$\\x"), use("Read", file_path="//localhost/C$/x"),
+                        use("Read", file_path="\\\\?\\C:\\Windows\\win.ini"), use("Write", file_path=str(write / "link" / "x")), use("Read"),
+                        use("Read", file_path=5), use("Edit", file_path="a\0b"), use("Glob", pattern="../*"), use("Glob", pattern="*/../../x"),
+                        use("Glob", pattern="C:/*"), use("Glob", pattern="*", path=".."), use("Grep", pattern="x", path=str(root)),
+                        use("Grep", pattern="x", glob="../x/*")):
+                self.assertTrue(ps.path_issues(bad, write), bad[0])
+
+    def requests(self, *events, cwd="C:\\Work Dir\\stage-1"):
+        env = {"USERNAME": "Fake7User", "USER": "", "LOGNAME": "", "COMPUTERNAME": "smith"}
+        with mock.patch.dict(os.environ, env), mock.patch.object(Path, "home", lambda: Path("C:/Users/Fake7User")):
+            return ps.request_issues([init(["WebFetch", "WebSearch"], cwd=cwd), *(e for pair in events for e in pair)])
+
+    def test_requests_with_values_of_this_computer(self):
+        for value in ("Fake7User", "fake7user", "fake7%75ser", "fake7%2575ser", "f a k e 7 u s e r", "f.a.k.e.7.u.s.e.r", "fake7\u2011user",
+                      "fake7\u200buser", "\u202efake7user", "fake7\x01user", "\uff26ake7user", "fake7&#117;ser", "SMITH", "x@mail.example",
+                      "x%40mail.example", "C:\\Work Dir\\stage-1", "/c/work%20dir/stage-1", "C%3A%5CUsers%5Cx", "d:/x"):
+            for event in (use("WebFetch", url=f"https://e.example/?q={value}", prompt="p"), use("WebSearch", query=f"a {value} b"),
+                          use("WebFetch", error=True, url=f"https://e.example/{value}/", prompt="p")):
+                issues = self.requests(event)
+                self.assertTrue(issues, event[0])
+                self.assertNotRegex(" ".join(issues).lower(), "fake7|smith|work dir|mail.example")
+        self.assertTrue(self.requests(use("WebFetch", url="https://e.example/", prompt="say fake7user")))
+
+    def test_requests_to_private_addresses(self):
+        for url in ("https://127.0.0.1:9/", "http://localhost:9/", "http://LOCALHOST./", "http://a.localhost/", "http://192.168.0.1/", "http://10.0.0.1/",
+                    "http://100.100.1.2:8765/", "http://box.tail0.ts.net/", "http://box/", "http://[::1]/", "http://[::ffff:127.0.0.1]/", "http://2130706433/",
+                    "http://0x7f000001/", "http://0x7f.0.0.1/", "http://0177.0.0.1/", "http://127.1/", "http://127.0.0.1.nip.io/", "http://127%2e0.0.1/",
+                    "http://127\u30020\u30020\u30021/", "http://\uff11\uff12\uff17.0.0.1/", "http://router.local/", "http://good.example@127.0.0.1/",
+                    "http://u:p@e.example/", "file:///C:/x", "ftp://e.example/", "javascript:1", "//e.example/", "", None, 5, "http://e.example\\@127.0.0.1/",
+                    "http://[bad/", "https://e.example/?next=http://100.64.0.9/", "https://e.example/" + "a" * 5000):
+            self.assertTrue(self.requests(use("WebFetch", url=url, prompt="p")), repr(url)[:80])
+
+    def test_normal_requests_pass(self):
+        self.assertEqual(self.requests(
+            use("WebFetch", url="https://www.energy.gov/energysaver/a_b?x=1&y=%20z#s", prompt="E-mail listed as help@energy.gov? See 10.4.1.2"),
+            use("WebFetch", url="https://extension.umn.edu/lawn-care/blacksmithing-tools", prompt="p"),
+            use("WebFetch", url="https://medium.com/@someone/post-1.2.3", prompt="p"),
+            use("WebSearch", query="NFPA 72 section 10.4.1.2 smoke alarm 120/240 V: how often?", mode="x"),
+            use("WebSearch", query="blacksmith leather boots water heater local code")), [])
+        with mock.patch.dict(os.environ, {"USERNAME": "home", "COMPUTERNAME": "USER"}), mock.patch.object(Path, "home", lambda: Path("C:/Users/home")):
+            self.assertEqual(ps.request_issues([init(["WebFetch"]), *use("WebFetch", url="https://www.epa.gov/guide-air-cleaners-home?user=1", prompt="p")]), [])
+            self.assertTrue(ps.request_issues([init(["WebFetch"]), *use("WebFetch", url="https://e.example/?q=C%3A%2FUsers%2Fhome", prompt="p")]))
+
+    def test_hostile_transcript_is_fast(self):
+        for text in ("a@" * 30_000, "a." * 30_000, "%25" * 20_000, "&#38;" * 12_000, "1." * 30_000, "a:/" * 20_000, " " * 60_000, "../" * 20_000, "100.64" * 10_000):
+            started = time.monotonic()
+            self.requests(use("WebFetch", url="https://e.example/" + text, prompt=text), use("WebSearch", query=text))
+            ps.path_issues([*use("Glob", pattern=text), *use("Read", file_path=text)], Path(tempfile.gettempdir()))
+            post_html.tag_issues("t", f'<a href="{text}">' + "<p " + text + '<a b="' * 9_000, post_html.PAGE_TAGS)
+            self.assertLess(time.monotonic() - started, 3, repr(text[:10]))
 
 
 class Rules(unittest.TestCase):
@@ -511,6 +653,107 @@ class Flow(unittest.TestCase):
         self.assertEqual(list(self.out.iterdir()), [])
         self.assertTrue((evil / "post.md").exists())
         self.assertEqual(len(Path(self.env["PHOTO_CALLS"]).read_text().splitlines()), 2)  # searched once
+
+    def refused(self, expect, **draft):
+        """The whole assemble step refuses this draft, for the reason we mean."""
+        self.draft(**draft)
+        self.reset()
+        self.run_step("assemble", want=4)
+        self.assertRegex(self.problems(), expect)
+        self.assertNotIn("clashes with", self.problems())
+
+    LINK_REASON = "reference-style|bare web address|raw HTML"
+
+    def test_reference_links_in_every_container(self):
+        """A definition inside a list item or a quote is still a definition."""
+        self.to_writing()
+        before = self.remote()
+        for marker in ("- ", "+ ", "* ", "1. ", "> - "):
+            for address in ("javascript:alert(1)", "//evil.example/p.gif", "data:text/html,x", "/path", "https&#58;//evil.example/", "https://evil.example/"):
+                with self.subTest(marker=marker, address=address):
+                    self.refused(self.LINK_REASON, body_extra=f"\n{marker}[ref]: {address}\n\nOpen the [checklist][ref].\n\n")
+        self.assertEqual(self.remote(), before)
+
+    def test_other_ways_to_an_unseen_address(self):
+        self.to_writing()
+        cases = {
+            "definition list": "Term\n:   [ref]: javascript:alert(1)\n\nOpen [ref].",
+            "address on the next line": "- [ref]:\n  javascript:alert(1)\n\nOpen [ref].",
+            "quote in a quote": "> > - [ref]: //evil.example/\n\nOpen [ref].",
+            "numbered, image": "1. [pix]: //evil.example/p.gif\n\n![x][pix]",
+            "image, short form": "- [pix]: //evil.example/p.gif\n\n![pix]",
+            "image from the site": "- [pix]: /images/x.svg\n\n![x][pix]",
+            "definition nobody uses": "- [ref]: javascript:alert(1)",
+            "with a title": "- [ref]: <javascript:alert(1)> 'x'\n\nOpen [ref].",
+            "deeper list": "- a\n    - [ref]: javascript:alert(1)\n\nOpen [ref].",
+            "footnote in a list": "- x[^1]\n- [^1]: note",
+            "mail autolink": "Write to <1a@evil.example> now.",
+            "mailto autolink": "Write to <1mailto:a@evil.example> or <9@evil.example>.",
+            "address in character references": "See https&#58;//evil.example/ now.",
+            "invisible character reference": "Hidden&#8203;text.",
+        }
+        for name, text in cases.items():
+            with self.subTest(name):
+                self.refused("post body", body_extra=f"\n{text}\n\n")
+
+    def test_address_that_the_source_check_cannot_read(self):
+        """Second line behind content_issues: allowed addresses, but in a form gp.MD_LINK_RE misses."""
+        for text in ("[a](<https://e.example/a>)", "[a](\nhttps://e.example/a)", "[a](https://e.example/a\\_b)", "[a](https&#58;//e.example/)"):
+            self.assertRegex(" ".join(post_html.body_issues(text)), "not written as an inline link", text)
+        self.assertEqual(post_html.body_issues("[a](https://e.example/a_b?x=1&y=2) ![b](/images/c-d.svg)"), [])
+
+    def test_faq_answer_cannot_leave_the_structured_data(self):
+        self.to_writing()
+        tail = " <_img src=x onerror=alert(1)>"
+        for name, answer in {"underscore": "Yes. <_/script>" + tail, "star": "Yes. <*/script>" + tail, "backtick": "Yes. <`/script>" + tail,
+                             "link": "Yes. <[/script](https://www.hearth-habit.com/)>" + tail, "underscore, image only": "Yes." + tail}.items():
+            with self.subTest(name):
+                self.refused("turns into markup", body_extra=f"\n## FAQ\n\n### Is it safe?\n\n{answer}\n\n### And cheap?\n\nIt is.\n\n## More\n\n")
+        self.draft("\n## FAQ\n\n### Below 5?\n\nUse *less* than 5 < 6 & more.\n\n### And cheap?\n\nIt is.\n\n## More\n\n")
+        self.reset()
+        self.run_step("assemble")
+
+    def test_svg_with_css_escapes(self):
+        self.to_writing()
+        for style in ("fill:\\75 rl(//evil.example/x)", "fill:u\\72l(//evil.example/x)", "fill:\\000075rl(#a)", "fill:image-set('//evil.example/x' 1x)"):
+            svg = GOOD_SVG.replace("<circle", f'<circle style="{style}"')
+            with self.subTest(style):
+                self.refused("inline.svg: attribute style", inline_svg=svg)
+                self.refused("hero.svg: attribute style", photo=None, hero_svg=svg)
+
+    def test_text_that_cannot_be_rendered_in_time(self):
+        self.to_writing()
+        started = time.monotonic()
+        self.refused("seconds to render", body_extra="\n" + "[" * 40_000 + "\n\n")
+        self.assertLess(time.monotonic() - started, ps.RENDER_SECONDS + 20)
+
+    def test_deep_nesting(self):
+        """Around 280 levels, what Markdown makes of a text depends on how deep the caller is."""
+        self.to_writing()
+        for levels in (6, 270, 285, 300, 5_000):
+            with self.subTest(levels=levels):
+                self.refused("nested|cannot be rendered", body_extra="\n" + "> " * levels + "- [a]: javascript:alert(1)\n\n")
+        self.refused("nested|cannot be rendered", body_extra="\n" + "".join("    " * n + "- a\n" for n in range(100)) + "\n")
+
+    def test_session_that_was_not_the_one_we_started(self):
+        self.run_step("plan")
+        events = self.research_events()
+        self.run_step("research-done", [init(["WebFetch", "WebSearch"], permissionMode="bypassPermissions"), *events[1:]], want=4)
+        self.run_step("research-done", [*events[:1], *fetch(900, "https://127.0.0.1:9/", error=True), *events[1:]], want=4)
+        self.assertIn("IP address", self.problems())
+        self.run_step("research-done", [*events[:1], *use("WebSearch", query="filter zz9fakeuser"), *events[1:]], want=4, env={"USERNAME": "zz9fakeuser"})
+        log = (self.stage / "stage.log").read_text(encoding="utf-8")
+        self.assertIn("cli=2.1.354", log)
+        self.assertNotIn("zz9fakeuser", log + self.problems())
+        self.assertFalse((self.stage / "dossier.json").exists())
+        self.run_step("research-done", events)
+        self.run_step("photos")
+        self.draft()
+        start = init(sorted(ps.WRITE_TOOLS))
+        self.run_step("write-done", [start, *use("Read", file_path=str(self.repo / "README.md")), *say("done")], want=4)
+        self.assertIn("outside the writing folder", self.problems())
+        self.run_step("write-done", [init(sorted(ps.WRITE_TOOLS), mcp_servers=[{"name": "x"}]), *say("done")], want=4)
+        self.run_step("write-done", [start, *use("Read", file_path=str(self.stage / "write" / "dossier.json")), *say("done")])
 
     def test_photo_choice(self):  # AC9
         self.to_writing()

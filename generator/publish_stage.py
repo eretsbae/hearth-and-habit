@@ -42,6 +42,7 @@ import traceback
 import unicodedata
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 import yaml
 
@@ -64,6 +65,7 @@ MAX_POST = 60 * 1024
 MAX_SVG = 200 * 1024
 MAX_META = 64 * 1024
 MAX_DOSSIER = 1024 * 1024
+RENDER_SECONDS = 30
 
 SLUG_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 URL_RE = re.compile(r"https?://[^\s\"<>()\[\]{}\\]{4,500}")
@@ -115,7 +117,8 @@ RESIDUE = (
 
 
 def content_issues(body: str) -> list[str]:
-    """Anything in the body that could become markup we did not intend."""
+    """Anything in the body that could become markup we did not intend. This gives the
+    writer clear messages; post_html.py, which checks the rendered page, is the real gate."""
     issues = hidden_issue("post body", body)
     rest = LINK_RE.sub(r" \1 ", IMAGE_RE.sub(r" \1 ", body))
     for pattern, what in RESIDUE:
@@ -168,12 +171,14 @@ def svg_text_issues(name: str, text: str) -> list[str]:
             issues.append(f"{name}: element <{tag.rsplit('}', 1)[-1][:40]}> is not allowed")
         for key, value in el.attrib.items():
             local = key.rsplit("}", 1)[-1].lower()
-            flat = re.sub(r"[\s\\]+", "", strip_hidden(value)).lower()
+            flat = re.sub(r"\s+", "", strip_hidden(value)).lower()
+            if "\\" in value:  # CSS reads "\75 rl(" as "url("
+                issues.append(f"{name}: attribute {local[:40]} contains a backslash")
             if local.startswith("on") or local == "base":
                 issues.append(f"{name}: attribute {local[:40]} is not allowed")
             elif local in ("href", "src") and not flat.startswith("#"):
                 issues.append(f"{name}: {local} may only point inside the image (#id)")
-            elif re.search(r"://|javascript:|data:|@import|expression\(|url\((?!['\"]?#|\))", flat):
+            elif re.search(r"//|https?:|javascript:|data:|@import|expression\(|url\((?!['\"]?#|\))", flat):
                 issues.append(f"{name}: attribute {local[:40]} refers to something outside the image")
         if "://" in (el.text or "") + (el.tail or ""):
             issues.append(f"{name}: no web addresses in the text")
@@ -335,10 +340,158 @@ def tool_issues(events: list[dict], allowed: set[str]) -> list[str]:
     return issues
 
 
-def check_tools(events: list[dict], allowed: set[str]) -> None:
-    issues = tool_issues(events, allowed)
+def session_issues(events: list[dict], mode: str) -> list[str]:
+    """What the CLI itself reported at the start: permission mode, connectors, plugins.
+    A missing field counts as wrong, so a CLI update that renames one stops the run."""
+    issues = []
+    for e in events:
+        if e.get("type") != "system" or e.get("subtype") != "init":
+            continue
+        if e.get("permissionMode") != mode:
+            issues.append(f"session had permission mode {str(e.get('permissionMode'))[:40]}, expected {mode}")
+        if e.get("mcp_servers") != []:
+            issues.append("session had MCP servers, or did not report them")
+        plugins = e.get("plugins")
+        if not isinstance(plugins, list) or any(not isinstance(p, dict) or p.get("path") != "builtin" for p in plugins):
+            issues.append("session had plugins that are not built in, or did not report them")
+    return issues
+
+
+# Input fields of the file tools that name a place.
+PATH_FIELDS = {"Read": ("file_path",), "Write": ("file_path",), "Edit": ("file_path",),
+               "Glob": ("path", "pattern"), "Grep": ("path", "glob")}
+
+
+def inside(folder: Path, value) -> bool:
+    """Is this path, with links and .. resolved, in the folder? Relative paths start there."""
+    if not isinstance(value, str) or value.startswith("~") or "\0" in value:
+        return False
+    value = re.sub(r"^/([A-Za-z])(?=/|$)", r"\1:", value)  # /c/x is how Git Bash writes C:\x
+    base = os.path.normcase(os.path.realpath(folder))
+    path = os.path.normcase(os.path.realpath(os.path.join(base, value)))
+    return path == base or path.startswith(base + os.sep)
+
+
+def path_issues(events: list[dict], folder: Path) -> list[str]:
+    """The writing session may use its file tools only in its own folder. Calls the
+    CLI refused did no harm and do not count."""
+    issues = []
+    for n, (name, arg, result, _) in enumerate(tool_calls(events), 1):
+        if result is None or result.get("is_error") is True:
+            continue
+        for field in PATH_FIELDS.get(name, ()):
+            value = arg.get(field)
+            if value is None and field != "file_path":
+                continue
+            if field in ("pattern", "glob") and isinstance(value, str):
+                # Judge the part before the first wildcard, and allow no way up after it.
+                value = ".." if ".." in re.split(r"[\\/]", value) else re.split(r"[*?\[{!]", value, maxsplit=1)[0]
+            if not inside(folder, value):
+                issues.append(f"tool call {n}: {name} {field} is outside the writing folder")
+    return issues
+
+
+# What a page could get the research session to send out. A web address the session
+# opens is a message to that server.
+EMAIL_RE = re.compile(r"[^\s@/:?&=]{1,64}@(?:[a-z0-9-]{1,63}\.){1,8}[a-z]{2,24}")
+DRIVE_RE = re.compile(r"(?<![a-z0-9])[a-z]:[\\/]")
+# 10.x and 172.16.x are left out here: in running text they are also code section numbers.
+LOCAL_RE = re.compile(r"(?<![\d.])(?:127\.\d{1,3}|192\.168|169\.254|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7]))\.\d{1,3}\.\d{1,3}(?![\d.]*\d)"
+                      r"|\.ts\.net\b|\blocalhost\b")
+LOCAL_NAMES = ("localhost", "local", "internal", "intranet", "private", "lan", "home", "corp", "arpa", "test",
+               "invalid", "onion", "ts.net", "nip.io", "sslip.io", "xip.io", "localtest.me", "lvh.me")
+# Account names that identify nobody. "home" is in half the addresses this blog reads.
+GENERIC_NAMES = {"home", "house", "user", "users", "admin", "administrator", "root", "owner", "guest", "test", "info", "mail", "contact"}
+
+
+def fold(text: str) -> str:
+    """Lower case, with %41, &#65; and full-width or invisible disguises undone."""
+    for _ in range(3):
+        text = html.unescape(unquote(text))
+    return unicodedata.normalize("NFKC", strip_hidden(text)).lower()
+
+
+def squeeze(text: str) -> str:
+    return re.sub(r"[\W_]+", "", text)
+
+
+def identity_values(events: list[dict]) -> list[str]:
+    """Names and paths of this computer, read when the script runs. This file is
+    public, so none of them may be written here."""
+    email = subprocess.run(["git", "config", "user.email"], cwd=gp.ROOT, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace").stdout.strip()
+    values = [os.environ.get(k, "") for k in ("USERNAME", "USER", "LOGNAME", "COMPUTERNAME")]
+    values += [email, email.split("@")[0], Path.home().name, str(Path.home()), str(gp.ROOT)]
+    values += [str(e.get("cwd") or "") for e in events if e.get("subtype") == "init"]
+    return sorted({v for v in map(fold, values) if len(squeeze(v)) >= 4 and v not in GENERIC_NAMES})
+
+
+def host_issue(url) -> str | None:
+    if not isinstance(url, str) or len(url) > 4000 or re.search(r"[\s\\]", url.strip()):
+        return "a malformed address"
+    try:
+        parts = urlsplit(url.strip())
+        host = unicodedata.normalize("NFKC", unquote(parts.hostname or "")).replace("\u3002", ".").lower().rstrip(".")
+    except ValueError:
+        return "a malformed address"
+    if parts.scheme.lower() not in ("http", "https"):
+        return "an address that is not http or https"
+    if parts.username is not None or parts.password is not None:
+        return "an address with a user name in it"
+    # Browsers read 2130706433, 0x7f.1 and 127.1 as IP addresses too: the last label decides.
+    if ":" in host or re.fullmatch(r"(?:.*\.)?(?:\d+|0x[0-9a-f]*)", host):
+        return "an IP address instead of a site name"
+    if "." not in host or any(host == n or host.endswith(f".{n}") for n in LOCAL_NAMES):
+        return "a local or private host name"
+    return None if re.fullmatch(r"[a-z0-9._-]+", host) else "a malformed address"
+
+
+def request_issues(events: list[dict]) -> list[str]:
+    """What the research session sent to the web, failed calls included.
+
+    This looks at the transcript afterwards: it cannot take back a request. It
+    keeps such a run from publishing and tells the owner. It does not see values
+    that were encoded (base64, spelled out) or a public name that resolves to a
+    private address. The messages name the kind of value, never the value."""
+    known = identity_values(events)
+    issues = []
+    for n, (name, arg, _, _) in enumerate(tool_calls(events), 1):
+        if name not in RESEARCH_TOOLS:
+            continue
+        found = set()
+        if name == "WebFetch":
+            found.add(host_issue(arg.get("url")))
+        for field, value in arg.items():
+            text = fold(value if isinstance(value, str) else json.dumps(value, ensure_ascii=False))
+            flat = squeeze(text)
+            for v in known:
+                # A short plain word could be part of another word; anything else cannot.
+                short = len(squeeze(v)) < 8 and squeeze(v).isalpha()
+                if re.search(rf"(?<!\w){re.escape(v)}(?!\w)", text) if short else squeeze(v) in flat:
+                    found.add("a user name, computer name, e-mail address or folder of this computer")
+            if field == "prompt":  # stays with the page reader, so page content is normal here
+                continue
+            for pattern, what in ((EMAIL_RE, "an e-mail address"), (DRIVE_RE, "a file path"),
+                                  (LOCAL_RE, "a local or private address")):
+                if pattern.search(text):
+                    found.add(what)
+        issues += [f"tool call {n}: {name} was sent {what}" for what in sorted(found - {None})]
+    return issues
+
+
+def check_session(stage: Path, events: list[dict], allowed: set[str], mode: str) -> None:
+    """Stops the run, without a commit, if the session was not what we started."""
+    issues = tool_issues(events, allowed) + session_issues(events, mode)
+    if allowed == RESEARCH_TOOLS:
+        issues += request_issues(events)
+    else:
+        issues += path_issues(events, stage / "write")
+    versions = sorted({one_line(str(e.get("claude_code_version")), 40) for e in events if e.get("subtype") == "init"})
+    note(stage, f"session check: cli={','.join(versions)} mode={mode} problems={len(issues)}")
     if issues:
-        raise Stop(GATE, f"tool gate: {issues[0]}", issues)
+        for issue in issues[:20]:
+            note(stage, f"session check: {issue}")
+        raise Stop(GATE, f"tool gate: {issues[0]}", issues[:40])
 
 
 def fetched_urls(events: list[dict]) -> dict[str, str]:
@@ -468,7 +621,7 @@ def cmd_plan(stage: Path, _transcript) -> str:
 
 def cmd_research_done(stage: Path, transcript: Path) -> str:
     events = read_events(transcript)
-    check_tools(events, RESEARCH_TOOLS)
+    check_session(stage, events, RESEARCH_TOOLS, "default")
     raw = find_dossier(events)
     if raw is None:
         raise Stop(NO_RESULT, "no dossier in the session's text")
@@ -556,7 +709,7 @@ def cmd_photos(stage: Path, _transcript) -> str:
 
 def cmd_write_done(stage: Path, transcript: Path) -> str:
     events = read_events(transcript)
-    check_tools(events, WRITE_TOOLS)
+    check_session(stage, events, WRITE_TOOLS, "acceptEdits")
     last = [e for e in events if e.get("type") == "result" and not e.get("parent_tool_use_id")][-1:]
     if not last or last[0].get("is_error"):
         raise Stop(NO_RESULT, f"session ended with an error ({last[0].get('subtype') if last else 'no result event'})")
@@ -637,6 +790,19 @@ def fetch_photo(stage: Path, photo_id, slug: str) -> dict:
         if not HTTPS_RE.fullmatch(fields[key]):
             raise ValueError("the photo has no usable credit or license link")
     return {"hero_image": f"/images/{slug}-hero.jpg", **fields}
+
+
+def rendered_issues(stage: Path, slug: str) -> list[str]:
+    """The finished post, rendered as the publisher does it (post_html.py)."""
+    try:
+        proc = run_python(GENERATOR / "post_html.py", slug, timeout=RENDER_SECONDS)
+    except subprocess.TimeoutExpired:
+        return [f"post body: takes more than {RENDER_SECONDS} seconds to render; remove long runs of brackets or symbols"]
+    try:
+        return [str(p) for p in json.loads(proc.stdout)]
+    except ValueError:
+        note(stage, f"post_html rc={proc.returncode}: {proc.stderr[-1500:]}")
+        return ["post body: cannot be rendered; use simple Markdown without deep nesting"]
 
 
 def assemble(stage: Path) -> tuple[list[str], dict]:
@@ -732,6 +898,7 @@ def assemble(stage: Path) -> tuple[list[str], dict]:
     topics = gp.load_yaml(gp.TOPICS_CONFIG)["topics"]
     live_urls = {t["blogger_url"] for t in topics if t.get("blogger_url")}
     problems += check_post.check(slug, gp.load_yaml(gp.SITE_CONFIG), live_urls)
+    problems += rendered_issues(stage, slug)
     state.update(slug=slug, new_topics=clean_topics(meta.get("new_topics"), plan))
     return problems, state
 

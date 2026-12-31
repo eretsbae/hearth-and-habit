@@ -59,6 +59,9 @@ def svg_issues(name: str) -> list[str]:
         issues.append(f"image {name}: viewBox must be '0 0 1200 630'")
     if gp.sanitize_svg(text) != text.strip()[text.strip().find("<svg"):]:
         issues.append(f"image {name}: contains script/foreignObject/event handlers/external hrefs")
+    # CSS reads "\75 rl(" as "url(", so a backslash can hide an outside address.
+    if any("\\" in value for el in root.iter() for value in el.attrib.values()):
+        issues.append(f"image {name}: no backslashes in attributes")
     return issues
 
 

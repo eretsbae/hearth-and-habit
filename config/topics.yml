@@ -1460,7 +1460,9 @@ topics:
   pinterest_pin_design: 2
 - title: How Often Should You Flush a Tank Water Heater, and What Happens If You Never Do?
   pillar: home-maintenance
-  status: pending
+  status: published
+  published_slug: how-often-to-flush-tank-water-heater
+  written_by: claude-code
 - title: Why Does My Washing Machine Leave Gray Lint Spots on Dark Clothes?
   pillar: cleaning-organization
   status: published

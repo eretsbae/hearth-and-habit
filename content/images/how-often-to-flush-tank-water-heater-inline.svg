@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Where sediment causes trouble in electric and gas tank water heaters">
+  <rect x="0" y="0" width="1200" height="630" fill="#F6EFE6"/>
+  <text x="600" y="72" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="38" font-weight="700" fill="#2E2A24">Where sediment causes trouble</text>
+
+  <!-- electric tank -->
+  <text x="190" y="136" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#5C6E58">Electric</text>
+  <rect x="90" y="160" width="200" height="380" rx="26" fill="#FFFFFF" stroke="#2E2A24" stroke-width="5"/>
+  <path d="M93 455 Q140 428 190 440 Q240 450 287 430 L287 512 Q287 537 262 537 L118 537 Q93 537 93 512 Z" fill="#D9A441"/>
+  <rect x="93" y="270" width="140" height="14" rx="7" fill="#E4C7B2" stroke="#2E2A24" stroke-width="2"/>
+  <rect x="93" y="478" width="140" height="14" rx="7" fill="#B85C38" stroke="#2E2A24" stroke-width="2"/>
+  <rect x="290" y="500" width="34" height="20" fill="#5C6E58" stroke="#2E2A24" stroke-width="3"/>
+  <line x1="234" y1="485" x2="350" y2="400" stroke="#2E2A24" stroke-width="3"/>
+  <text x="358" y="384" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#2E2A24">Buried element</text>
+  <text x="358" y="416" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#2E2A24">overheats</text>
+  <line x1="326" y1="510" x2="350" y2="510" stroke="#2E2A24" stroke-width="3"/>
+  <text x="358" y="519" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#2E2A24">Drain valve clogs</text>
+  <text x="358" y="551" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#2E2A24">(gas tanks too)</text>
+
+  <line x1="605" y1="120" x2="605" y2="580" stroke="#E4C7B2" stroke-width="4"/>
+
+  <!-- gas tank -->
+  <text x="750" y="136" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#B85C38">Gas</text>
+  <rect x="650" y="160" width="200" height="330" rx="26" fill="#FFFFFF" stroke="#2E2A24" stroke-width="5"/>
+  <rect x="733" y="160" width="34" height="330" fill="#E4C7B2" stroke="#2E2A24" stroke-width="2"/>
+  <path d="M653 420 Q690 402 732 412 L732 487 L678 487 Q653 487 653 462 Z" fill="#D9A441"/>
+  <path d="M768 410 Q810 400 847 416 L847 462 Q847 487 822 487 L768 487 Z" fill="#D9A441"/>
+  <path d="M700 560 Q688 530 704 506 Q720 530 712 560 Z" fill="#B85C38"/>
+  <path d="M744 560 Q732 530 748 506 Q764 530 756 560 Z" fill="#B85C38"/>
+  <path d="M788 560 Q776 530 792 506 Q808 530 800 560 Z" fill="#B85C38"/>
+  <rect x="680" y="562" width="140" height="14" rx="7" fill="#2E2A24"/>
+  <line x1="830" y1="440" x2="890" y2="364" stroke="#2E2A24" stroke-width="3"/>
+  <text x="898" y="352" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#2E2A24">Sediment blocks</text>
+  <text x="898" y="384" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#2E2A24">burner heat</text>
+  <rect x="616" y="452" width="34" height="20" fill="#5C6E58" stroke="#2E2A24" stroke-width="3"/>
+  <line x1="826" y1="490" x2="890" y2="500" stroke="#2E2A24" stroke-width="3"/>
+  <text x="898" y="502" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#2E2A24">Tank bottom</text>
+  <text x="898" y="534" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#2E2A24">overheats</text>
+</svg>

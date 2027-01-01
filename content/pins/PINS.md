@@ -2,7 +2,7 @@
 
 이 파일은 자동 생성됩니다 (`generator/make_pin.py --manifest`). 수동 편집해도 다음 실행 때 덮어써집니다.
 
-핀 76개 준비됨 · 게시 완료 75개(수동 38 · API 37) · 대기 1개
+핀 77개 준비됨 · 게시 완료 76개(수동 38 · API 38) · 대기 1개
 
 ## 게시 방식
 
@@ -189,7 +189,7 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
 
 ## 보드: Home Maintenance & Repairs
 
-(16개)
+(17개)
 
 - [x] **How Often Should You Change Your Furnace Filter? (And Which MERV Rating to Buy)**
   - 이미지: `content/pins/furnace-filter-basics.png`
@@ -271,6 +271,11 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
   - 링크: https://www.hearth-habit.com/2026/12/why-does-frost-form-on-inside-of-my.html
   - 설명: Attic frost on roof boards and nails is indoor moisture leaking up through the ceiling. How to read where it sits, seal the leak, and why more vents backfire.
 
+- [ ] **How Often Should You Flush a Tank Water Heater, and What Happens If You Never Do?**
+  - 이미지: `content/pins/how-often-to-flush-tank-water-heater.png`
+  - 링크: https://www.hearth-habit.com/2027/01/how-often-should-you-flush-tank-water.html
+  - 설명: Flush a tank water heater yearly, or every six months with hard water. See what skipping it does to gas and electric tanks, and when to leave an old one alone.
+
 ## 보드: Kitchen & Food Habits
 
 (16개)
@@ -350,7 +355,7 @@ API 대상이 아니며 손으로 올리는 선택 사항입니다(docs/PINTERES
   - 링크: https://www.hearth-habit.com/2026/12/how-long-does-homemade-chicken-stock.html
   - 설명: Plan on 2 days for homemade chicken stock at 40°F, 3 at the outside. See why the 3-to-4-day figure is for soup, plus a cooling-depth table by batch size.
 
-- [ ] **Why Does My Stainless Steel Pan Get Rainbow Stains, and Are They Safe?**
+- [x] **Why Does My Stainless Steel Pan Get Rainbow Stains, and Are They Safe?**
   - 이미지: `content/pins/stainless-steel-pan-rainbow-stains.png`
   - 링크: https://www.hearth-habit.com/2026/12/why-does-my-stainless-steel-pan-get.html
   - 설명: Rainbow stains on stainless steel come from high heat and are harmless. See how to wipe them off, what the color says about your burner, and how to stop them.

@@ -2,14 +2,21 @@
 #
 # Why (2026-10-11): the Anthropic API credit balance ran out, so generate_post.py
 # in GitHub Actions can no longer write posts. The owner asked for the scheduled
-# post to run on Claude Code session tokens instead. This script starts a
-# headless `claude -p` that follows generator/CLAUDE_RUN.md: research, write,
-# verify, then `claude_post.py finalize` commits the post and pushes to main.
+# post to run on Claude Code session tokens instead.
 # generate-and-publish.yml (13:17 UTC = 22:17 KST, Mon/Wed/Fri) publishes it.
 #
-# The session runs in its own detached worktree (.claude/worktrees/publish, git-
-# ignored), reset to origin/main each run, so it never touches files another
-# session is editing in the main checkout.
+# Two sessions, and fixed code between them (2026-12-31): a web page can carry
+# hidden instructions, so no session that has seen page text may run commands,
+# read the owner's files or push.
+#   research  web tools only, in an empty folder; hands over its last message
+#   write     file tools only, no web and no commands, in a folder of its own
+#   publish_stage.py  checks both transcripts, copies only the expected files
+#             into the worktree, checks them, commits and pushes (its last step)
+# Both sessions work under StageRoot\<stamp>, outside the repository, so nothing a
+# session writes is ever in a folder that code runs from. Overview:
+# generator/CLAUDE_RUN.md. The code side runs in a detached worktree
+# (.claude/worktrees/publish, git-ignored), reset to origin/main before use, so it
+# never touches files another session is editing in the main checkout.
 #
 # Task: hearth_publish_mwf (Mon/Wed/Fri 20:43 local), registered by
 # scripts/register-claude-publish.ps1. Logs: logs/claude-publish/ (git-ignored).
@@ -20,20 +27,24 @@
 # Approval: C:\workspace\company\decisions\2026-12-17-drive-expert-link.md (R4).
 #
 # Usage-limit retry (2026-12-31): on 2026-12-30 the run died on the plan's 5-hour
-# limit (429) and no post was written. When, and only when, the run ended on the
-# 5-hour window without a RESULT line, wait until resetsAt + RetryBufferSec and run
-# claude once more (at most 1 retry, run.lock held while waiting). finalize pushes
-# to main, so a retry first checks that the failed run left no post commit, pushed
-# or not. No retry if it could not finish inside the task's 2 h limit
-# (TaskLimitMin must match ExecutionTimeLimit in register-claude-publish.ps1).
-# Exit code: 0 done / locked / post already on main, 3 no RESULT line, 999 exception,
-# otherwise claude's own code (also when the retry is skipped).
+# limit (429) and no post was written. When, and only when, a session ended on the
+# 5-hour window without a usable result, wait until resetsAt + RetryBufferSec and
+# start that session once more (1 retry per run, run.lock held while waiting; the
+# research is kept if the writing session hit the limit). A retry first checks that
+# there is no post commit, pushed or not. No retry if it could not finish inside
+# the task's 2 h limit (TaskLimitMin must match ExecutionTimeLimit in
+# register-claude-publish.ps1).
+# Exit code: 0 post pushed / already on main / locked / no topic / not enough
+# evidence, 1 a publish_stage.py step broke, 3 a session ended without a result,
+# 4 a check refused the session or the post, 5 no publish_stage.py on origin/main,
+# 999 exception, otherwise claude's own code (also when the retry is skipped).
 # Tests: scripts/test-claude-publish.ps1 (fake claude, local bare remote).
 #
 # Usage (manual run, any PowerShell):
 #   powershell -NoProfile -ExecutionPolicy Bypass -File C:\workspace\hearth-and-habit\scripts\claude-publish.ps1
-#   ... -DryRun     prepare the worktree and print the command, do not start claude
+#   ... -DryRun     prepare the worktree and print the commands, do not start claude
 #   ... -ClaudeCmd <path>   run this instead of claude, no login wait (tests)
+#   ... -StageRoot <dir>    where the sessions work (default %LOCALAPPDATA%\hearth-publish)
 #
 # ASCII ONLY - PowerShell 5.1 reads BOM-less .ps1 as CP949.
 
@@ -45,7 +56,8 @@ param(
     [int]$RetryBufferSec = 120,
     [int]$TaskLimitMin = 120,
     [int]$RunReserveMin = 40,
-    [int]$MarginMin = 5
+    [int]$MarginMin = 5,
+    [string]$StageRoot = (Join-Path $env:LOCALAPPDATA 'hearth-publish')
 )
 
 # Before the login wait: the task's time limit counts from here.
@@ -55,6 +67,10 @@ $repo    = Split-Path -Parent $PSScriptRoot
 $wt      = Join-Path $repo '.claude\worktrees\publish'
 $logDir  = Join-Path $repo 'logs\claude-publish'
 $stamp   = Get-Date -Format 'yyyy-MM-dd_HHmm'
+$StageRoot = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($StageRoot)
+$stage   = Join-Path $StageRoot $stamp
+$maxFixes = 2        # writing sessions that only repair what publish_stage.py refused
+$fixStartMaxMin = 100 # none of them starts later than this into the run
 $log     = Join-Path $logDir "$stamp.log"
 $utf8    = New-Object System.Text.UTF8Encoding($false)
 
@@ -97,7 +113,21 @@ function Reset-PublishWorktree {
         Log "[worktree] add: $out"
     }
     & git -C $wt checkout --quiet --force --detach origin/main 2>&1 | Out-Null
-    & git -C $wt clean -fdq 2>&1 | Out-Null
+    & git -C $wt clean -fdxq 2>&1 | Out-Null   # -x: ignored files too, the steps run code from here
+}
+
+# This run's folder, new; and folders of earlier runs go after 14 days.
+# A junction inside is removed itself, not what it points to (test item 20).
+function Initialize-Stage {
+    if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction Stop }
+    New-Item -ItemType Directory -Path $stage -Force | Out-Null
+    foreach ($d in Get-ChildItem -LiteralPath $StageRoot -Directory) {
+        $made = [datetime]::MinValue
+        if ([datetime]::TryParseExact($d.Name, 'yyyy-MM-dd_HHmm', [Globalization.CultureInfo]::InvariantCulture, 'None', [ref]$made) -and
+            $made -lt (Get-Date).AddDays(-14)) {
+            try { Remove-Item -LiteralPath $d.FullName -Recurse -Force -ErrorAction Stop } catch { Log "[warn] could not remove $($d.FullName): $($_.Exception.Message)" }
+        }
+    }
 }
 
 # Parsed stream-json events of one type. Lines that do not parse are skipped.
@@ -176,16 +206,40 @@ function Test-RetrySafe([string]$startSha) {
     return @{ Reason = ''; Commit = '' }
 }
 
-# One claude run. $suffix is '' or '.retry1' and goes into the transcript file names.
-function Invoke-ClaudeAttempt([string]$suffix) {
-    # Take the date now: finalize checks it against today, and a retry can pass midnight.
-    $prompt = 'Follow generator/CLAUDE_RUN.md in this directory exactly. Today is ' + (Get-Date -Format 'yyyy-MM-dd') + '. This run is unattended: never ask questions, make the reasonable choice and note it in the report. No later session will continue this one: never checkpoint, hand off, or stop for context size. Run every step through finalize in this session and end with the RESULT line.'
-    $promptFile = Join-Path $logDir "$stamp$suffix.prompt.txt"
-    $stdoutFile = Join-Path $logDir "$stamp$suffix.stdout.jsonl"
-    $stderrFile = Join-Path $logDir "$stamp$suffix.stderr.txt"
-    Set-Content -LiteralPath $promptFile -Value $prompt -Encoding ASCII
+# One step of generator/publish_stage.py. @{ Rc; Line }, Line being its last output line.
+function Invoke-Stage([string]$cmd, [string]$transcript = '') {
+    $argv = @('generator\publish_stage.py', $cmd, '--stage', $stage)
+    if ($transcript) { $argv += @('--transcript', $transcript) }
+    Push-Location -LiteralPath $wt
+    try { $out = @(& python $argv 2>&1); $code = $LASTEXITCODE } finally { Pop-Location }
+    $line = [string]($out | Where-Object { "$_".Trim() } | Select-Object -Last 1)
+    $name = $cmd -replace '-done$', ''
+    Log "$(if ($cmd -eq 'plan') { '[plan]' } else { "[stage] name=$name" }) rc=$code $line"
+    return @{ Rc = $code; Line = $line }
+}
 
-    $proc = Start-Process -FilePath $claudePath -ArgumentList $argList -WorkingDirectory $wt `
+# Arguments of the 'research' or 'write' session. The two sets must not overlap: what
+# has read the web gets no files, what has files gets no web, and neither gets a shell.
+# publish_stage.py checks in the transcript that the session really had only these.
+function Get-SessionArg([string]$name) {
+    $a = @('-p', '--model', $Model, '--restricted', '--strict-mcp-config', '--disallowedTools', '"mcp__*"')
+    if ($name -eq 'research') { $a += @('--tools', '"WebSearch,WebFetch"', '--allowedTools', '"WebSearch,WebFetch"') }
+    # Read, Edit and Write are not in allowedTools: a bare name there would allow every
+    # path. acceptEdits covers the session's own folder and nothing outside it.
+    else { $a += @('--tools', '"Read,Edit,Write,Glob,Grep,Agent"', '--allowedTools', '"Agent"', '--permission-mode', 'acceptEdits') }
+    return $a + @('--permission-prompts', 'none', '--max-turns', "$MaxTurns", '--output-format', 'stream-json', '--verbose')
+}
+
+$script:attempts = 0
+$script:retried  = $false
+$script:cost     = [double]0
+
+# One claude run in <stage>\<name>. $label goes into the log and the transcript names.
+# The prompt goes in through standard input only: it can contain text from web pages.
+function Invoke-ClaudeAttempt([string]$name, [string]$label, [string]$promptFile) {
+    $stdoutFile = Join-Path $logDir "$stamp.$label.stdout.jsonl"
+    $stderrFile = Join-Path $logDir "$stamp.$label.stderr.txt"
+    $proc = Start-Process -FilePath $claudePath -ArgumentList (Get-SessionArg $name) -WorkingDirectory (Join-Path $stage $name) `
               -RedirectStandardInput $promptFile -RedirectStandardOutput $stdoutFile -RedirectStandardError $stderrFile `
               -NoNewWindow -PassThru -ErrorAction Stop
     $null = $proc.Handle   # PS 5.1: keep the handle so ExitCode is not $null later
@@ -193,33 +247,16 @@ function Invoke-ClaudeAttempt([string]$suffix) {
     $proc.WaitForExit()
     $code = $proc.ExitCode
 
-    # The verdict is a line of its own in the session's own text (CLAUDE_RUN.md): the
-    # whole line must be the RESULT. Do not grep the raw transcript: tool calls and
-    # file contents quote the RESULT format mid-sentence, which logged a run that
-    # never committed as COMMITTED (#55). The report is not always the last result
-    # event (a late subagent report or a Stop hook starts another turn), so scan the
-    # assistant text blocks and the result events, and keep the last match.
-    $result = $null
-    $events = Select-String -LiteralPath $stdoutFile -Pattern 'RESULT: ' -SimpleMatch -Encoding UTF8 -ErrorAction SilentlyContinue
-    foreach ($ev in $events) {
-        try {
-            $j = $ev.Line | ConvertFrom-Json
-            $texts = @()
-            if ($j.type -eq 'result') { $texts += [string]$j.result }
-            elseif ($j.type -eq 'assistant') { $texts += @($j.message.content | Where-Object { $_.type -eq 'text' } | ForEach-Object { [string]$_.text }) }
-            foreach ($line in (($texts -join "`n") -split "`r?`n")) {
-                if ($line.Trim() -match '^RESULT: (COMMITTED [a-z0-9-]+|NONE .+)$') { $result = $Matches[0] }
-            }
-        } catch { Log "[warn] could not parse a transcript line: $($_.Exception.Message)" }
-    }
-    $cost = Select-String -LiteralPath $stdoutFile -Pattern '"total_cost_usd":\s*([0-9.]+)' -ErrorAction SilentlyContinue | Select-Object -Last 1
-    # No verdict means the session stopped early: fail the task instead of reporting 0.
-    if (-not $result -and $code -eq 0) { $code = 3 }
-    return @{ Rc = $code; Result = $result; StdoutFile = $stdoutFile
-              Cost = $(if ($cost) { ' cost_usd_equiv=' + $cost.Matches[0].Groups[1].Value } else { '' }) }
+    $script:attempts++
+    $cost = (Get-StreamEvent $stdoutFile 'result' | Select-Object -Last 1).total_cost_usd -as [double]
+    if ($cost) { $script:cost += $cost }
+    Log "[attempt] n=$($script:attempts) stage=$label rc=$code cost_usd_equiv=$(Format-Cost $cost)"
+    return @{ Rc = $code; StdoutFile = $stdoutFile }
 }
 
-# After a failed first run: wait for the limit to reset if a retry is allowed.
+function Format-Cost($usd) { ([double]$usd).ToString('0.####', [Globalization.CultureInfo]::InvariantCulture) }
+
+# After a failed session: wait for the limit to reset if a retry is allowed.
 # Returns 'retry', 'done' (the post is already on main) or 'fail'. Logs why.
 function Wait-ForRetry([string]$file, [string]$startSha) {
     $limit = Get-FiveHourLimit $file
@@ -250,8 +287,77 @@ function Wait-ForRetry([string]$file, [string]$startSha) {
     return @{ Next = $(if ($safe.Reason -eq 'already-committed') { 'done' } else { 'fail' }); Commit = $safe.Commit }
 }
 
+# A session, then publish_stage.py's verdict on its transcript. The verdict decides, not
+# claude's exit code: 3 means there is nothing to use, and only then is a limit retried.
+# Returns @{ Rc; Line } of the verdict, plus Done (a commit) if the post is already on main.
+function Invoke-Session([string]$name, [string]$label, [string]$prompt, [string]$startSha) {
+    $promptFile = Join-Path $stage $prompt
+    $run = Invoke-ClaudeAttempt $name $label $promptFile
+    $r = Invoke-Stage "$name-done" $run.StdoutFile
+    if ($r.Rc -eq 3 -and -not $script:retried) {
+        $w = Wait-ForRetry $run.StdoutFile $startSha
+        if ($w.Next -eq 'done') { return @{ Rc = 0; Line = $r.Line; Done = $w.Commit } }
+        if ($w.Next -eq 'retry') {
+            $script:retried = $true
+            Reset-PublishWorktree
+            Log "[retry] start head=$(& git -C $wt rev-parse --short HEAD) today=$(Get-Date -Format 'yyyy-MM-dd')"
+            # Research starts over, with today's date: a retry can pass midnight. Writing
+            # starts over from the same research in a new folder. A repair continues on
+            # the files that are there, because it was only asked to change parts of them.
+            $again = if ($name -eq 'research') { 'plan' } elseif ($prompt -eq 'write.prompt.txt') { 'photos' } else { '' }
+            if ($again) {
+                $p = Invoke-Stage $again
+                if ($p.Rc) { return @{ Rc = 1; Line = "$again failed before the retry: $($p.Line)" } }
+            }
+            $run = Invoke-ClaudeAttempt $name "$label.retry1" $promptFile
+            $r = Invoke-Stage "$name-done" $run.StdoutFile
+        }
+    }
+    if ($r.Rc -eq 3 -and $run.Rc -and $run.Rc -ne 5) { $r.Rc = $run.Rc }   # 5 means 'thin research' to the caller
+    return $r
+}
+
+# The whole run: @{ Rc; Text }, Text being what follows 'RESULT: '.
+function Invoke-Publish([string]$startSha) {
+    foreach ($label in 'research', 'research2') {
+        $r = Invoke-Stage 'plan'
+        if ($r.Rc -eq 2) { return @{ Rc = 0; Text = "NONE $($r.Line)" } }
+        if ($r.Rc) { return @{ Rc = $r.Rc; Text = "NONE plan: $($r.Line)" } }
+        $r = Invoke-Session 'research' $label 'research.prompt.txt' $startSha
+        if ($r.Rc -ne 5) { break }
+        Reset-PublishWorktree
+    }
+    if ($r.Rc -eq 5) { return @{ Rc = 0; Text = 'NONE not enough evidence, two topics tried' } }
+    if ($r.Done) { return @{ Rc = 0; Text = "COMMITTED (detected $($r.Done))" } }
+    if ($r.Rc) { return @{ Rc = $r.Rc; Text = "NONE research: $($r.Line)" } }
+
+    $r = Invoke-Stage 'photos'
+    if ($r.Rc) { return @{ Rc = $r.Rc; Text = "NONE photos: $($r.Line)" } }
+
+    $r = Invoke-Session 'write' 'write' 'write.prompt.txt' $startSha
+    for ($fix = 1; ; $fix++) {
+        if ($r.Done) { return @{ Rc = 0; Text = "COMMITTED (detected $($r.Done))" } }
+        if ($r.Rc) { return @{ Rc = $r.Rc; Text = "NONE write: $($r.Line)" } }
+        Reset-PublishWorktree
+        $r = Invoke-Stage 'assemble'
+        if (-not $r.Rc) { break }
+        $late = (Get-Date) -gt $scriptStart.AddMinutes($fixStartMaxMin)
+        if ($r.Rc -ne 4 -or $fix -gt $maxFixes -or $late) {
+            return @{ Rc = $r.Rc; Text = "NONE assemble: $($r.Line)$(if ($r.Rc -eq 4 -and $late) { ' (no time left for a repair)' })" }
+        }
+        $r = Invoke-Session 'write' "write.fix$fix" 'fix.prompt.txt' $startSha
+    }
+
+    # The only step that commits and pushes.
+    $r = Invoke-Stage 'commit'
+    if ($r.Rc) { return @{ Rc = $r.Rc; Text = "NONE commit: $($r.Line)" } }
+    return @{ Rc = 0; Text = $r.Line }
+}
+
 $rc = 1
 try {
+    if (("$StageRoot\").StartsWith("$repo\", [StringComparison]::OrdinalIgnoreCase)) { Log '[exit] rc=1 StageRoot is inside the repository'; exit 1 }
+
     # Fresh detached worktree at origin/main.
     & git -C $repo fetch --quiet origin main 2>&1 | Out-Null
     # Baseline for the duplicate check. After a failed fetch origin/main is stale and an
@@ -264,41 +370,29 @@ try {
     $claudePath = if ($ClaudeCmd) { $ClaudeCmd } else { (Get-Command claude -ErrorAction SilentlyContinue).Source }
     if (-not $claudePath) { Log '[exit] claude not on PATH'; exit 1 }
 
-    $tools = 'Read,Edit,Write,Glob,Grep,WebFetch,WebSearch,Agent,Bash(python:*),Bash(git pull:*),Bash(git status:*),Bash(git log:*),Bash(git diff:*)'
+    # origin/main without the step tool: stop. Never fall back to one session with a shell.
+    if (-not (Test-Path -LiteralPath (Join-Path $wt 'generator\publish_stage.py'))) {
+        $rc = 5; Log '[exit] rc=5 stage tool missing on origin/main'; exit 5
+    }
     # Turn off the owner's global Stop hook (~/.claude/hooks/auto_handoff.py) for this
     # run. Above 150K context it blocks the stop and tells the session to write a
     # handoff for "the next session". An unattended run has none: on 2026-11-30 the
     # session wrote the handoff at 166K and exited before finalize (#55).
     $env:AUTO_HANDOFF = '0'
-    $argList = @('-p', '--model', $Model, '--allowedTools', ('"' + $tools + '"'),
-                 '--permission-mode', 'acceptEdits', '--max-turns', "$MaxTurns",
-                 '--output-format', 'stream-json', '--verbose')
-    if ($DryRun) { Log ("[dry-run] " + $claudePath + ' ' + ($argList -join ' ')); $rc = 0; exit 0 }
+    if ($DryRun) {
+        foreach ($n in 'research', 'write') { Log "[dry-run] $claudePath $((Get-SessionArg $n) -join ' ')" }
+        $rc = 0; exit 0
+    }
 
-    $run = Invoke-ClaudeAttempt ''
-    Log "[attempt] n=1 rc=$($run.Rc)$($run.Cost)"
-    $detected = ''
-    if (-not $run.Result) {
-        $w = Wait-ForRetry $run.StdoutFile $startSha
-        if ($w.Next -eq 'done') { $detected = $w.Commit }
-        elseif ($w.Next -eq 'retry') {
-            Reset-PublishWorktree
-            Log "[retry] start head=$(& git -C $wt rev-parse --short HEAD) today=$(Get-Date -Format 'yyyy-MM-dd')"
-            $run = Invoke-ClaudeAttempt '.retry1'
-            Log "[attempt] n=2 rc=$($run.Rc)$($run.Cost)"
-            # generate-and-publish.yml runs at 22:17 KST and does not see a later commit.
-            if ($run.Result -like 'RESULT: COMMITTED *' -and (Get-Date) -ge $scriptStart.Date.AddMinutes(22 * 60 + 17)) {
-                Log '[publish] late: committed after 22:17 KST schedule; check Actions run'
-            }
-        }
+    Initialize-Stage
+    $end = Invoke-Publish $startSha
+    $rc = $end.Rc
+    # generate-and-publish.yml runs at 22:17 KST and does not see a later commit.
+    $cutoff = $scriptStart.Date.AddMinutes(22 * 60 + 17)
+    if ($end.Text -like 'COMMITTED *' -and $end.Text -notlike 'COMMITTED (*' -and (Get-Date) -ge $cutoff -and ($script:retried -or $scriptStart -lt $cutoff)) {
+        Log '[publish] late: committed after 22:17 KST schedule; check Actions run'
     }
-    if ($detected) {
-        $rc = 0
-        Log "[exit] rc=0 RESULT: COMMITTED (detected $detected)"
-    } else {
-        $rc = $run.Rc
-        Log ("[exit] rc=$rc " + $(if ($run.Result) { $run.Result } else { 'RESULT: (none found)' }) + $run.Cost)
-    }
+    Log "[exit] rc=$rc RESULT: $($end.Text) cost_usd_equiv=$(Format-Cost $script:cost)"
 } catch {
     Log "[exception] $($_.Exception.Message)"
     $rc = 999

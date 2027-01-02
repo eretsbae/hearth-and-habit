@@ -1,7 +1,9 @@
 anthropic>=0.40
 PyYAML>=6.0
 Jinja2>=3.1
-Markdown>=3.5
+# One exact version: posts must render the same where they are checked and where they are
+# published. generator/post_html.py refuses to run with any other.
+Markdown==3.11.5
 requests>=2.31
 google-auth-oauthlib>=1.2
 cryptography>=42.0

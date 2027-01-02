@@ -5,7 +5,8 @@ Same checks generate_post.py / enrich_post.py apply before the critic: thin
 content, placeholder links, banned filler, and — when the post has a research
 dossier in data/research/<slug>.json — that every outbound link is a dossier
 source or a registry URL and that "## Sources" cites enough of them. Also
-checks the dossier's shape and any inline SVG the post references.
+checks the dossier's shape, any inline SVG the post references, and the HTML the
+post turns into (post_html.py, the check the publisher repeats before sending).
 
 Used when posts are rewritten outside the API pipeline (e.g. in a Claude Code
 session), and handy before merging any hand edit.
@@ -17,7 +18,9 @@ Usage:
 from __future__ import annotations
 
 import json
+import os
 import re
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
@@ -25,6 +28,7 @@ import generate_post as gp
 import research
 from build_site import parse_frontmatter
 
+RENDER_SECONDS = 30
 IMG_RE = re.compile(r"!\[[^\]]*\]\(/images/([^)\s]+)\)")
 
 
@@ -59,10 +63,29 @@ def svg_issues(name: str) -> list[str]:
         issues.append(f"image {name}: viewBox must be '0 0 1200 630'")
     if gp.sanitize_svg(text) != text.strip()[text.strip().find("<svg"):]:
         issues.append(f"image {name}: contains script/foreignObject/event handlers/external hrefs")
+    # CSS reads "\75 rl(" as "url(", so a backslash can hide an outside address.
+    if any("\\" in value for el in root.iter() for value in el.attrib.values()):
+        issues.append(f"image {name}: no backslashes in attributes")
     return issues
 
 
-def check(slug: str, cfg: dict, live_urls: set[str]) -> list[str]:
+def rendered_issues(slug: str, log=lambda text: print(text, file=sys.stderr)) -> list[str]:
+    """The post rendered as the publisher does it, in a process of its own: a hostile
+    text can keep the Markdown library busy for minutes. log gets the details of a crash."""
+    try:
+        proc = subprocess.run([sys.executable, str(gp.ROOT / "generator" / "post_html.py"), slug], cwd=gp.ROOT,
+                              capture_output=True, timeout=RENDER_SECONDS, encoding="utf-8", errors="replace",
+                              stdin=subprocess.DEVNULL, env={**os.environ, "PYTHONUTF8": "1"})
+    except subprocess.TimeoutExpired:
+        return [f"post body: takes more than {RENDER_SECONDS} seconds to render; remove long runs of brackets or symbols"]
+    try:
+        return [str(p) for p in json.loads(proc.stdout)]
+    except ValueError:
+        log(f"post_html rc={proc.returncode}: {proc.stderr[-1500:]}")
+        return ["post body: cannot be rendered; use simple Markdown without deep nesting"]
+
+
+def check(slug: str, cfg: dict, live_urls: set[str], **render) -> list[str]:
     matches = list(gp.POSTS_DIR.glob(f"*-{slug}.md"))
     if not matches:
         return [f"no post file for slug {slug}"]
@@ -92,7 +115,7 @@ def check(slug: str, cfg: dict, live_urls: set[str]) -> list[str]:
         for tag in tags:
             if tag not in allowed:
                 issues.append(f"frontmatter: tag '{tag}' is not in config/labels.yml")
-    return issues
+    return issues + rendered_issues(slug, **render)
 
 
 def main() -> int:

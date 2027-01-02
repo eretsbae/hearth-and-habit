@@ -1460,7 +1460,13 @@ topics:
   pinterest_pin_design: 2
 - title: How Often Should You Flush a Tank Water Heater, and What Happens If You Never Do?
   pillar: home-maintenance
-  status: pending
+  status: published
+  published_slug: how-often-to-flush-tank-water-heater
+  written_by: claude-code
+  blogger_url: https://www.hearth-habit.com/2027/01/how-often-should-you-flush-tank-water.html
+  blogger_post_id: '210001219421005759'
+  pinterest_pin_id: '1132796112567689522'
+  pinterest_pin_design: 2
 - title: Why Does My Washing Machine Leave Gray Lint Spots on Dark Clothes?
   pillar: cleaning-organization
   status: published
@@ -1507,6 +1513,8 @@ topics:
   written_by: claude-code
   blogger_url: https://www.hearth-habit.com/2026/12/why-does-my-stainless-steel-pan-get.html
   blogger_post_id: '5083623733262354856'
+  pinterest_pin_id: '1132796112567522304'
+  pinterest_pin_design: 2
 - title: When Is the Soil Warm Enough to Plant Vegetable Seeds Outdoors in Spring?
   pillar: yard-outdoor
   status: pending

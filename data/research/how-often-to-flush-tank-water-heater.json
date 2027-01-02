@@ -1,0 +1,150 @@
+{
+  "reader_situation": "A homeowner has read that a tank water heater should be flushed every year, has never done it (or has just moved in and has no idea when it was last done), and wants to know whether the chore matters, how often to do it, and whether touching an old neglected tank will make it leak.",
+  "direct_answer": "Once a year suits most tanks, and every six months is the common advice for hard water. Skipping it mostly risks a burned-out lower element on electric heaters, an overheated tank bottom and modest efficiency loss on gas heaters, noise, and a drain valve that clogs or will not reseal. It does not stop corrosion, which is the anode rod's job. A tank ten or more years old that has never been drained is the one case where leaving it alone is reasonable.",
+  "consensus": [
+    "Rheem, GE Appliances, LADWP and the Great Lakes Water Authority recommend flushing about once a year.",
+    "Rheem suggests every six months with hard water.",
+    "Popping or rumbling is a sign of sediment.",
+    "Power or gas must be off before draining, and the tank must be full before it goes back on."
+  ],
+  "gaps": [
+    "Most guides promise energy savings. NBS tests found loose sediment had relatively little effect on a gas heater's recovery efficiency, and PNNL's review says electric efficiency holds until sediment buries the bottom element.",
+    "NBS found that draining until the water runs clear does not remove large amounts of sediment, so clear water is not proof of a clean tank.",
+    "Electric and gas tanks suffer differently: a buried element overheats on electric, an insulated tank bottom overheats on gas.",
+    "The anode rod, not flushing, is what protects the steel; softened water uses it up faster.",
+    "PNNL says the six-month interval is conservative and probably not required in most locations.",
+    "Few guides admit that paying a plumber every year costs far more than the gas it could save (derived: 70.4/67.4 = 1.045, so about 4.5% more gas; on an example $300 a year of water-heating gas that is about $13)."
+  ],
+  "evidence": [
+    {
+      "claim": "Rheem recommends flushing once a year for most households and every 6 months with hard water.",
+      "detail": "\"For most households, it is recommended to flush your water heater once a year\"; \"If you have hard water, it's recommended to flush your system every 6 months.\" Also lists rumbling or popping noises as a sign of sediment, says tanks not flushed in a while \"may have hardened sediment that's difficult to remove without specialized tools\", and says to call a pro if the drain valve won't open or is leaking.",
+      "source_url": "https://www.rheem.com/water-heating/articles/how-often-to-flush-your-water-heater-and-how-to-do-it/",
+      "source_title": "How Often To Flush Your Water Heater (And How To Do It) - Rheem"
+    },
+    {
+      "claim": "Rheem suggests calling a professional when the unit is 8 to 12 years old or older, and warns that flushing long-neglected tanks yourself could lead to leaks.",
+      "detail": "Under 'When Should You Call a Professional Instead of Flushing It Yourself?': \"Your unit is 8–12 years old or older\"; \"The drain valve won't open or is leaking\"; \"attempting to flush these units yourself could lead to leaks or further damage.\"",
+      "source_url": "https://www.rheem.com/water-heating/articles/how-often-to-flush-your-water-heater-and-how-to-do-it/",
+      "source_title": "How Often To Flush Your Water Heater (And How To Do It) - Rheem"
+    },
+    {
+      "claim": "GE Appliances recommends draining and flushing once a year and warns elements are damaged if run without water.",
+      "detail": "\"it is recommended to drain and flush the water heater tank once a year.\" \"The electric heating elements will become damaged if operated without water.\" Refill until water runs out of a nearby open hot water faucet.",
+      "source_url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=39723",
+      "source_title": "Water Heater - Draining and Flushing the Water Heater Maintenance - GE Appliances"
+    },
+    {
+      "claim": "An electric tank keeps its rated efficiency until sediment buries the bottom element, which then overheats; cleaning the tank and replacing the element restored full efficiency.",
+      "detail": "PNNL-22921 section 2.2.1, reporting Battelle (Paul et al. 2010). Table S.1 lists efficiency effect of hard water on electric storage as negligible and lifetime effect as minimal until sediment covers the bottom element (rare).",
+      "source_url": "https://efiling.energy.ca.gov/GetDocument.aspx?tn=74366",
+      "source_title": "Impacts of Water Quality on Residential Water Heating Equipment (PNNL-22921, 2013)"
+    },
+    {
+      "claim": "A gas tank on very hard water lost 3 points of efficiency, from 70.4 to 67.4 percent, over the equivalent of 2 years.",
+      "detail": "PNNL-22921 p. 2.13, accelerated Battelle test with water of about 444 mg/L hardness. Free sediment at the bottom can overheat tank material underneath it, which can eventually cause failure. p. 2.17: cleaning did not restore full efficiency on gas heaters, but regular flushing and deliming significantly limits the decrease. The report's projection (Fig. 2.6) shows the loss growing with years and hardness.",
+      "source_url": "https://efiling.energy.ca.gov/GetDocument.aspx?tn=74366",
+      "source_title": "Impacts of Water Quality on Residential Water Heating Equipment (PNNL-22921, 2013)"
+    },
+    {
+      "claim": "Draining every 6 months is a conservative recommendation and probably not required in most locations.",
+      "detail": "PNNL-22921 p. 2.17: \"Draining is recommended, conservatively every 6 months, but this frequency is probably not required in most locations.\" p. 3.21 recommends annual tank draining for moderately hard water.",
+      "source_url": "https://efiling.energy.ca.gov/GetDocument.aspx?tn=74366",
+      "source_title": "Impacts of Water Quality on Residential Water Heating Equipment (PNNL-22921, 2013)"
+    },
+    {
+      "claim": "Scale builds far faster at 140°F than at 120°F.",
+      "detail": "PNNL-22921 p. 2.14: with 170 mg/L water, a 50-gallon tank and 66 gallons a day, 0.06 inches of lime scale could accumulate in 4 years at 140°F; at 120°F it takes almost 30 years.",
+      "source_url": "https://efiling.energy.ca.gov/GetDocument.aspx?tn=74366",
+      "source_title": "Impacts of Water Quality on Residential Water Heating Equipment (PNNL-22921, 2013)"
+    },
+    {
+      "claim": "PNNL classes water above 120 mg/L (as calcium carbonate) as hard and above 180 mg/L as very hard.",
+      "detail": "PNNL-22921 p. 2.5: 0 to 60 soft; 61 to 120 moderately hard; 121 to 180 hard; over 180 very hard. p. 2.12: lime scale can also clog the drain valve. p. 2.20: annual anode inspection at first with especially active soft water or artificially softened water.",
+      "source_url": "https://efiling.energy.ca.gov/GetDocument.aspx?tn=74366",
+      "source_title": "Impacts of Water Quality on Residential Water Heating Equipment (PNNL-22921, 2013)"
+    },
+    {
+      "claim": "Tanks often leak because the anode rod deteriorates and the steel then corrodes; softened water speeds this up.",
+      "detail": "PNNL-22921 p. 2.16 and 2.20: inspect sacrificial anodes after 3 to 4 years and annually thereafter with normal water, annually with softened water. Replace if more than 6 inches of bare core wire is visible. p. 2.15: in extremely soft water such as from a softener, tank lifetimes can be reduced by 50 percent or more.",
+      "source_url": "https://efiling.energy.ca.gov/GetDocument.aspx?tn=74366",
+      "source_title": "Impacts of Water Quality on Residential Water Heating Equipment (PNNL-22921, 2013)"
+    },
+    {
+      "claim": "In an insurance study of 700 water-heater claims the average age at failure was 10.7 years (range 1 to 30) and the average cost was $4,444 after the deductible.",
+      "detail": "PNNL-22921 p. 2.15, citing Insurance Institute for Business & Home Safety 2007; 69 percent of claims were leaks or burst tanks.",
+      "source_url": "https://efiling.energy.ca.gov/GetDocument.aspx?tn=74366",
+      "source_title": "Impacts of Water Quality on Residential Water Heating Equipment (PNNL-22921, 2013)"
+    },
+    {
+      "claim": "A deep layer of sand cut a new gas heater's recovery efficiency only from 74 to 69 percent, and that was at least five times the sediment found in any of 26 used heaters.",
+      "detail": "NBSIR 78-1460 p. 25: 9.9 liters of sand (about 2.6 gallons), average depth about 10 cm (about 4 inches). p. 10: the heaters ranged from less than 5 to more than 20 years old and none contained other than slight amounts of sediment or loosened scale. Nearly all were gas. p. 37: no heaters with large quantities of deposits were received for testing.",
+      "source_url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir78-1460.pdf",
+      "source_title": "The Degradation of Gas-Fired Water Heaters (NBSIR 78-1460, National Bureau of Standards, 1978)"
+    },
+    {
+      "claim": "Draining until the water runs clear does not remove large amounts of sediment.",
+      "detail": "NBSIR 78-1460 p. 25: \"The recommended practice of draining the tank 'until the water runs clear' is ineffective because it does not remove large amounts of sand and sediment in the tank.\"",
+      "source_url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir78-1460.pdf",
+      "source_title": "The Degradation of Gas-Fired Water Heaters (NBSIR 78-1460, National Bureau of Standards, 1978)"
+    },
+    {
+      "claim": "New Jersey's health department recommends hiring a plumber, puts the cost at $75 to $250, and warns that neglected valves may not close fully.",
+      "detail": "Valves not recently used can rust and become difficult to completely close once opened, leading to leaking and water damage. People at increased risk (age 50, smokers, weakened immune system, chronic lung disease, underlying conditions) should not take part because of aerosolized water that may contain bacteria. Supplies include a threaded hose cap. Procedure: power or gas off, run hot taps to replace hot water with cold or let it cool (typically overnight), shut the cold inlet, open a top-floor hot tap, attach hose, drain.",
+      "source_url": "https://www.nj.gov/health/cd/documents/topics/legion/water_heater_09.23.25.pdf",
+      "source_title": "Guidance for Draining and Flushing Your Water Heater - New Jersey Department of Health"
+    },
+    {
+      "claim": "LADWP says to flush at least once a year, and to check a bucket of flush water for grit.",
+      "detail": "Also flush if hot water turns yellowish or brownish or contains sand-like material. Fill a bucket, let it stand a minute, see whether sand-like material settles; repeat until clear. A plastic draincock on a heater several years old may break easily if forced.",
+      "source_url": "https://webprod.ladwp.com/sites/default/files/documents/How_to_Flush_a_Water_Heater.pdf",
+      "source_title": "How to Flush a Water Heater - Los Angeles Department of Water and Power"
+    },
+    {
+      "claim": "Great Lakes Water Authority recommends annual flushing depending on the tank, says 30 to 75 gallons are lost, and suggests three 15-second bursts of cold water.",
+      "detail": "If the burner comes on while the tank is empty the heat will ruin the tank. The drain spigot may drip afterward; plumbers often cap it with a garden hose cap.",
+      "source_url": "https://www.glwater.org/wp-content/uploads/2026/08/Water-Heater-Flushing.pdf",
+      "source_title": "How to Flush Your Water Heater Tank - Great Lakes Water Authority"
+    },
+    {
+      "claim": "Bob Vila advises against draining a 10-year-old heater that has never been drained.",
+      "detail": "\"if your water heater is 10 years old and has never been drained, it is generally safer not to drain it, as disturbing the sediment can cause leaks and valve failure.\" The page also says to plan for replacement.",
+      "source_url": "https://www.bobvila.com/interior/how-often-you-should-drain-your-water-heater/",
+      "source_title": "This Is How Often You Should Drain Your Water Heater - Bob Vila"
+    },
+    {
+      "claim": "USGS hardness classes: 0 to 60 mg/L soft, 61 to 120 moderately hard, 121 to 180 hard, over 180 very hard.",
+      "detail": "Measured as calcium carbonate. Unit conversion used in the article: 1 grain per gallon = 17.1 mg/L, so 120 mg/L is about 7 grains per gallon.",
+      "source_url": "https://www.usgs.gov/special-topics/water-science-school/science/hardness-water",
+      "source_title": "Hardness of Water - U.S. Geological Survey"
+    }
+  ],
+  "real_questions": [
+    "My water heater is over ten years old and has never been flushed. Will flushing it make it leak?",
+    "What if the drain valve won't close after I open it?",
+    "Is once a year really necessary?",
+    "Does flushing lower my energy bill?"
+  ],
+  "original_asset": {
+    "type": "ten-year cost comparison",
+    "spec": "Compare yearly DIY, twice-yearly DIY and yearly plumber over ten years for an assumed 50-gallon tank (inside GLWA's 30-75 gallon range). Heat per flush: 50 gal x 8.34 lb x 70°F rise = 29,190 Btu, / 3,412 = 8.6 kWh, x about 17.5 cents (registry electricity_rate 17-18 cents, EIA) = about $1.50. Yearly DIY: 10 flushes, 500 gallons, about $15 heat. Twice yearly: 20 flushes, 1,000 gallons, about $30. Yearly plumber: 10 x $75-$250 (NJ Health) = $750-$2,500, plus about $15 heat. The 70°F rise and $300 gas example are illustrative assumptions and are labelled as such."
+  },
+  "cautions": [
+    "Follow the registry order: power/gas off, run a hot tap to cool the tank, close the cold inlet, drain, flush, close the drain, refill until the hot tap runs air-free, then restore power.",
+    "Do not repeat LADWP's step of leaving the heater and supply on; it conflicts with the registry order.",
+    "The NBS study is from 1978, covers gas heaters and had no heavily scaled specimens; say so.",
+    "The Battelle hard-water result used accelerated testing at about 444 mg/L, well above the very-hard threshold.",
+    "The ten-year rule for neglected tanks is editorial advice from Bob Vila, not a test result."
+  ],
+  "sources": {
+    "https://www.rheem.com/water-heating/articles/how-often-to-flush-your-water-heater-and-how-to-do-it/": "How Often To Flush Your Water Heater (And How To Do It) - Rheem",
+    "https://products.geappliances.com/appliance/gea-support-search-content?contentId=39723": "Water Heater - Draining and Flushing the Water Heater Maintenance - GE Appliances",
+    "https://efiling.energy.ca.gov/GetDocument.aspx?tn=74366": "Impacts of Water Quality on Residential Water Heating Equipment (PNNL-22921, 2013)",
+    "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir78-1460.pdf": "The Degradation of Gas-Fired Water Heaters (NBSIR 78-1460, National Bureau of Standards, 1978)",
+    "https://www.nj.gov/health/cd/documents/topics/legion/water_heater_09.23.25.pdf": "Guidance for Draining and Flushing Your Water Heater - New Jersey Department of Health",
+    "https://webprod.ladwp.com/sites/default/files/documents/How_to_Flush_a_Water_Heater.pdf": "How to Flush a Water Heater - Los Angeles Department of Water and Power",
+    "https://www.glwater.org/wp-content/uploads/2026/08/Water-Heater-Flushing.pdf": "How to Flush Your Water Heater Tank - Great Lakes Water Authority",
+    "https://www.bobvila.com/interior/how-often-you-should-drain-your-water-heater/": "This Is How Often You Should Drain Your Water Heater - Bob Vila",
+    "https://www.usgs.gov/special-topics/water-science-school/science/hardness-water": "Hardness of Water - U.S. Geological Survey"
+  }
+}
